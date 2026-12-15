@@ -1,5 +1,5 @@
-import fr.schaller.diceroller.DiceType;
-import fr.schaller.diceroller.domain.Dice;
+package fr.schaller.diceroller.domain;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;

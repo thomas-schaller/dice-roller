@@ -1,7 +1,5 @@
 package fr.schaller.diceroller.domain;
 
-import fr.schaller.diceroller.DiceType;
-
 import java.util.Objects;
 import java.util.random.RandomGenerator;
 
