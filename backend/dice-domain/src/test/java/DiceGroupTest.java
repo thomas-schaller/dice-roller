@@ -1,6 +1,7 @@
 import fr.schaller.diceroller.DiceType;
 import fr.schaller.diceroller.domain.Dice;
 import fr.schaller.diceroller.domain.DiceGroup;
+import fr.schaller.diceroller.domain.DiceResult;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -19,9 +20,10 @@ public class DiceGroupTest {
         Dice dice = mock(Dice.class);
         when(dice.roll()).thenReturn(3,2,5);
         DiceGroup diceGroup = new DiceGroup(dice, 3);
-        int [] result = diceGroup.roll();
+        DiceResult result = diceGroup.roll();
 
-        assertArrayEquals(new int[]{3, 2, 5},result);
+        assertArrayEquals(new int[]{3, 2, 5},result.results());
+        assertEquals(10,result.sum());
         verify(dice,times(3)).roll();
     }
 

@@ -13,12 +13,12 @@ public class DiceGroup {
         this.quantity=quantity;
     }
 
-    public int[] roll() {
+    public DiceResult roll() {
         int [] results = new int[quantity];
         for (int i=0; i<quantity;i++)
         {
             results[i]=dice.roll();
         }
-        return results;
+        return new DiceResult(results);
     }
 }
