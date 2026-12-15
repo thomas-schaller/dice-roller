@@ -1,6 +1,7 @@
 import fr.schaller.diceroller.DiceType;
 import fr.schaller.diceroller.domain.Dice;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.random.RandomGenerator;
 
@@ -9,35 +10,23 @@ import static org.mockito.Mockito.*;
 
 public class DiceTest {
 
-    @Test
-    void shouldRollD6() {
+    @ParameterizedTest
+    @CsvSource({
+            "D6, 7, 4",
+            "D20, 21, 17"
+    })
+    void shouldRoll(DiceType diceType, int maxValue, int expectedValue ) {
         // Given
         RandomGenerator randomGenerator = mock(RandomGenerator.class);
-        when(randomGenerator.nextInt(1, 7)).thenReturn(4);
+        when(randomGenerator.nextInt(1, maxValue)).thenReturn(expectedValue);
 
-        Dice dice = new Dice(randomGenerator,DiceType.D6);
+        Dice dice = new Dice(randomGenerator,diceType);
 
         // When
         int result = dice.roll();
 
         // Then
-        assertEquals(4, result);
-        verify(randomGenerator).nextInt(1, 7);
-    }
-
-    @Test
-    void shouldRollD20() {
-        // Given
-        RandomGenerator randomGenerator = mock(RandomGenerator.class);
-        when(randomGenerator.nextInt(1, 21)).thenReturn(10);
-
-        Dice dice = new Dice(randomGenerator,DiceType.D20);
-
-        // When
-        int result = dice.roll();
-
-        // Then
-        assertEquals(10, result);
-        verify(randomGenerator).nextInt(1, 21);
+        assertEquals(expectedValue, result);
+        verify(randomGenerator).nextInt(1, maxValue);
     }
 }
