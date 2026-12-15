@@ -1,11 +1,13 @@
 import fr.schaller.diceroller.DiceType;
 import fr.schaller.diceroller.domain.Dice;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.random.RandomGenerator;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
 public class DiceTest {
@@ -33,5 +35,21 @@ public class DiceTest {
         // Then
         assertEquals(expectedValue, result);
         verify(randomGenerator).nextInt(1, maxValue);
+    }
+
+    @Test
+    void shouldRejectNullRandomGenerator() {
+        assertThrows(
+                NullPointerException.class,
+                () -> new Dice(null, DiceType.D6)
+        );
+    }
+
+    @Test
+    void shouldRejectNullDiceType() {
+        assertThrows(
+                NullPointerException.class,
+                () -> new Dice( mock(RandomGenerator.class) , null)
+        );
     }
 }
