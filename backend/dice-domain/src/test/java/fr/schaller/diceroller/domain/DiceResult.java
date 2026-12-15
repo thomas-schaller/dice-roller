@@ -44,4 +44,5 @@ public record DiceResult(int[] results) {
     public int hashCode() {
         return Arrays.hashCode(sortedResults());
     }
+
 }

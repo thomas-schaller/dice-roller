@@ -62,6 +62,13 @@ void shouldRejectZeroResults() {
     }
 
     @Test
+    void shouldCalculateSumOfResults() {
+        DiceResult result = new DiceResult(new int[]{3, 2, 5});
+
+        Assertions.assertEquals(10, result.sum());
+    }
+
+    @Test
     void shouldNotBeEqualWhenOnlySumIsIdentical() {
         DiceResult result1 = new DiceResult(new int[]{1, 2, 3});
         DiceResult result2 = new DiceResult(new int[]{2, 2, 2});
