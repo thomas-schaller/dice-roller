@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "dice-contracts": {
+      "projectType": "library",
+      "root": "projects/dice-contracts",
+      "sourceRoot": "projects/dice-contracts/src",
+      "prefix": "dice"
+    },
+    "dice-ui": {
+      "projectType": "library",
+      "root": "projects/dice-ui",
+      "sourceRoot": "projects/dice-ui/src",
+      "prefix": "dice"
+    },
+    "dice-animation": {
+      "projectType": "library",
+      "root": "projects/dice-animation",
+      "sourceRoot": "projects/dice-animation/src",
+      "prefix": "dice"
+    },
+    "dice-adapter-http": {
+      "projectType": "library",
+      "root": "projects/dice-adapter-http",
+      "sourceRoot": "projects/dice-adapter-http/src",
+      "prefix": "dice"
+    },
+    "dice-adapter-capacitor": {
+      "projectType": "library",
+      "root": "projects/dice-adapter-capacitor",
+      "sourceRoot": "projects/dice-adapter-capacitor/src",
+      "prefix": "dice"
+    },
+    "dice-app": {
+      "projectType": "application",
+      "root": "projects/dice-app",
+      "sourceRoot": "projects/dice-app/src",
+      "prefix": "dice"
+    }
+  }
+}

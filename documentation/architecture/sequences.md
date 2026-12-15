@@ -1,0 +1,82 @@
+# Séquences de lancer
+
+## Test depuis une application Angular
+
+L’hôte conserve le contexte du test et la difficulté. Il transmet uniquement les dés et le bonus. Le mode libre autorise la saisie, le mode préconfiguré verrouille les champs et le mode automatique déclenche une fois le lancer dès l’ouverture.
+
+```mermaid
+sequenceDiagram
+    participant H as Carnet ou fiche personnage
+    participant U as DiceRollerComponent
+    participant A as Adaptateur HTTP
+    participant C as Contrôleur REST
+    participant M as RollDiceUseCase
+    H->>U: request = 1d20 + 4, mode préconfiguré
+    U->>U: Clic et verrouillage du bouton
+    U->>A: roll(request)
+    A->>C: POST /api/v1/rolls
+    C->>M: roll(expression)
+    M-->>C: Face 16, bonus 4, total 20
+    C-->>A: 200 RollResult
+    A-->>U: RollResult
+    U->>U: Afficher le D20 sur 16 et le total 20
+    U-->>H: rolled(result)
+    H->>H: Comparer au seuil et écrire le journal
+```
+
+```html
+<dice-roller [request]="test" mode="PRECONFIGURED"
+  (rolled)="resoudreTest($event)" (cancelled)="fermer()">
+</dice-roller>
+```
+
+L’annulation avant envoi ferme le sélecteur. Une fois la requête partie, ignorer les doubles clics. L’hôte peut dédupliquer les écritures avec l’identifiant du résultat.
+
+## Android hors connexion
+
+```mermaid
+sequenceDiagram
+    participant U as dice-app et dice-ui
+    participant A as Adaptateur Capacitor
+    participant P as DicePlugin
+    participant S as RollDiceService
+    participant R as RandomNumberPort
+    U->>A: roll(2d6)
+    A->>P: DicePlugin.roll(request)
+    P->>S: roll(expression)
+    loop Pour chaque dé
+        S->>R: generate(6)
+        R-->>S: Valeur entre 1 et 6
+    end
+    S-->>P: Groupes et total
+    P-->>A: Résolution de l’appel natif
+    A-->>U: RollResult
+    U->>U: Animer et afficher le résultat local
+```
+
+## Échec du tirage ou du rendu
+
+```mermaid
+sequenceDiagram
+    participant H as Hôte
+    participant U as Composant
+    participant P as DiceRollerPort
+    participant V as DiceAnimationPort
+    U->>P: roll(request)
+    alt Erreur de validation ou de transport
+        P-->>U: Erreur
+        U->>U: Afficher le message et réactiver la saisie
+    else Résultat reçu
+        P-->>U: Résultat définitif
+        U->>V: animate(result)
+        alt Animation terminée
+            V-->>U: Fin
+        else WebGL indisponible ou interruption
+            V-->>U: Échec
+            U->>U: Présenter les mêmes valeurs en 2D ou en texte
+        end
+        U-->>H: rolled(result) une seule fois
+    end
+```
+
+Après une coupure réseau, le serveur a pu effectuer le tirage. Ne pas répéter automatiquement le POST. Une nouvelle tentative explicite crée un nouveau lancer.
