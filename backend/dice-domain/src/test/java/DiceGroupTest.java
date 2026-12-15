@@ -15,16 +15,14 @@ import static org.mockito.Mockito.times;
 public class DiceGroupTest {
 
     @Test
-    void shouldRoll3D6()
+    void shouldRollThreeDice()
     {
-        RandomGenerator randomGenerator = mock(RandomGenerator.class);
-        when(randomGenerator.nextInt(1, 7)).thenReturn(2,5,3);
-
-        Dice dice = new Dice(randomGenerator, DiceType.D6);
+        Dice dice = mock(Dice.class);
+        when(dice.roll()).thenReturn(3,2,5);
         DiceGroup diceGroup = new DiceGroup(dice, 3);
         int result = diceGroup.roll();
         assertEquals(10, result);
-        verify(randomGenerator,times(3)).nextInt(1, 7);
+        verify(dice,times(3)).roll();
     }
 
     @Test
