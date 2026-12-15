@@ -46,9 +46,9 @@ void shouldRejectZeroResults() {
     }
 
     @Test
-    void shouldNotBeEqualWhenResultsAreDifferent() {
-        DiceResult result1 = new DiceResult(new int[]{1, 2, 3});
-        DiceResult result2 = new DiceResult(new int[]{2, 2, 2});
+    void shouldNotBeEqualWhenOccurrencesAreDifferent() {
+        DiceResult result1 = new DiceResult(new int[]{1, 1, 2});
+        DiceResult result2 = new DiceResult(new int[]{1, 2, 2});
 
         Assertions.assertNotEquals(result1, result2);
     }
