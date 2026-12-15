@@ -25,7 +25,7 @@ public class DiceResultTest {
         void shouldRejectNegativeResults() {
         assertThrows(
                 IllegalArgumentException.class,
-                () -> new DiceResult(new int[]{ -1,-2,3})
+                () -> new DiceResult(new int[]{ 1,-2,3})
         );
     }
 
@@ -33,7 +33,47 @@ public class DiceResultTest {
 void shouldRejectZeroResults() {
     assertThrows(
             IllegalArgumentException.class,
-            () -> new DiceResult(new int[]{ 0,2,3})
+            () -> new DiceResult(new int[]{ 2,0,3})
     );
 }
+
+    @Test
+    void shouldRejectEmptyArray() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new DiceResult(new int[]{})
+        );
+    }
+
+    @Test
+    void shouldNotBeEqualWhenResultsAreDifferent() {
+        DiceResult result1 = new DiceResult(new int[]{1, 2, 3});
+        DiceResult result2 = new DiceResult(new int[]{2, 2, 2});
+
+        Assertions.assertNotEquals(result1, result2);
+    }
+
+    @Test
+    void shouldBeEqualRegardlessOfResultsOrder() {
+        DiceResult result1 = new DiceResult(new int[]{1, 2, 3});
+        DiceResult result2 = new DiceResult(new int[]{3, 2, 1});
+
+        Assertions.assertEquals(result1, result2);
+    }
+
+    @Test
+    void shouldNotBeEqualWhenOnlySumIsIdentical() {
+        DiceResult result1 = new DiceResult(new int[]{1, 2, 3});
+        DiceResult result2 = new DiceResult(new int[]{2, 2, 2});
+
+        Assertions.assertNotEquals(result1, result2);
+    }
+
+    @Test
+    void shouldHaveSameHashCodeRegardlessOfResultsOrder() {
+        DiceResult result1 = new DiceResult(new int[]{1, 2, 3});
+        DiceResult result2 = new DiceResult(new int[]{3, 2, 1});
+
+        Assertions.assertEquals(result1.hashCode(), result2.hashCode());
+    }
 }
