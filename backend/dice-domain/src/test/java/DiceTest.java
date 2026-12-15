@@ -12,8 +12,13 @@ public class DiceTest {
 
     @ParameterizedTest
     @CsvSource({
-            "D6, 7, 4",
-            "D20, 21, 17"
+            "D4,   5,   3",
+            "D6,   7,   4",
+            "D8,   9,   5",
+            "D10,  11,  7",
+            "D12,  13,  9",
+            "D20,  21,  17",
+            "D100, 101, 82"
     })
     void shouldRoll(DiceType diceType, int maxValue, int expectedValue ) {
         // Given
