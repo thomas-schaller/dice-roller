@@ -7,8 +7,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.random.RandomGenerator;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 import static org.mockito.Mockito.times;
 
@@ -20,8 +19,9 @@ public class DiceGroupTest {
         Dice dice = mock(Dice.class);
         when(dice.roll()).thenReturn(3,2,5);
         DiceGroup diceGroup = new DiceGroup(dice, 3);
-        int result = diceGroup.roll();
-        assertEquals(10, result);
+        int [] result = diceGroup.roll();
+
+        assertArrayEquals(new int[]{3, 2, 5},result);
         verify(dice,times(3)).roll();
     }
 

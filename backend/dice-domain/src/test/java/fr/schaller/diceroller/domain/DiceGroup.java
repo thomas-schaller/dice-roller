@@ -6,22 +6,19 @@ public class DiceGroup {
     private final int quantity;
     private final Dice dice;
     public DiceGroup(Dice dice, int quantity) {
-        if (Objects.isNull(dice)) {
-            throw new NullPointerException(" object Dice is null");
-        }
+        this.dice = Objects.requireNonNull(dice, "un dé ne doit pas être null");
         if ( quantity<= 0) {
-         throw new IllegalArgumentException("quantity must be bigger thant 0");
+         throw new IllegalArgumentException("la quantité doit être strictement supérieur à 0");
         }
         this.quantity=quantity;
-        this.dice=dice;
     }
 
-    public int roll() {
-        int sum =0;
+    public int[] roll() {
+        int [] results = new int[quantity];
         for (int i=0; i<quantity;i++)
         {
-            sum+=dice.roll();
+            results[i]=dice.roll();
         }
-        return sum;
+        return results;
     }
 }
