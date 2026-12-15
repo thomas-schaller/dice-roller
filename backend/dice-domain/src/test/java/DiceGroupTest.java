@@ -25,6 +25,7 @@ public class DiceGroupTest {
         assertArrayEquals(new int[]{3, 2, 5},result.results());
         assertEquals(10,result.sum());
         verify(dice,times(3)).roll();
+        assertEquals(0, result.modifier());
     }
 
     @Test
@@ -45,4 +46,22 @@ public class DiceGroupTest {
                 () -> new DiceGroup(dice, quantity)
         );
     }
+
+    @ParameterizedTest
+    @ValueSource(ints = {2, -5, 0})
+    void shouldRollThreeDiceWithModifier(int modifier) {
+        Dice dice = mock(Dice.class);
+        when(dice.roll()).thenReturn(3, 2, 5);
+
+        DiceGroup diceGroup = new DiceGroup(dice, 3, modifier);
+
+        DiceResult result = diceGroup.roll();
+
+        assertArrayEquals(new int[]{3, 2, 5}, result.results());
+        assertEquals(modifier, result.modifier());
+
+        verify(dice, times(3)).roll();
+    }
+
+
 }

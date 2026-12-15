@@ -3,7 +3,7 @@ package fr.schaller.diceroller.domain;
 import java.util.Arrays;
 import java.util.Objects;
 
-public record DiceResult(int[] results) {
+public record DiceResult(int[] results,int modifier) {
 
     public DiceResult
     {
@@ -24,11 +24,15 @@ public record DiceResult(int[] results) {
         return Arrays.stream(results).sum();
     }
 
+    public int total(){
+        return sum()+modifier();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         DiceResult that = (DiceResult) o;
-        return Arrays.equals(sortedResults(), that.sortedResults());
+        return this.modifier == that.modifier && Arrays.equals(sortedResults(), that.sortedResults());
     }
 
     @Override
@@ -42,7 +46,6 @@ public record DiceResult(int[] results) {
 
     @Override
     public int hashCode() {
-        return Arrays.hashCode(sortedResults());
+        return Objects.hash(Arrays.hashCode(sortedResults()), modifier());
     }
-
 }
