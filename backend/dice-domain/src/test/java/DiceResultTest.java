@@ -76,4 +76,25 @@ void shouldRejectZeroResults() {
 
         Assertions.assertEquals(result1.hashCode(), result2.hashCode());
     }
+
+    @Test
+    void shouldProtectResultsFromConstructorArrayModification() {
+        int[] values = {1, 2, 3};
+        DiceResult result = new DiceResult(values);
+
+        values[0] = 6;
+
+        Assertions.assertArrayEquals(
+                new int[]{1, 2, 3}, result.results());
+    }
+
+    @Test
+    void shouldProtectResultsFromAccessorArrayModification() {
+        DiceResult result = new DiceResult(new int[]{1, 2, 3});
+
+        result.results()[0] = 6;
+
+        Assertions.assertArrayEquals(
+                new int[]{1, 2, 3}, result.results());
+    }
 }

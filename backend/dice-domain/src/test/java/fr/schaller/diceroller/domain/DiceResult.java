@@ -28,11 +28,20 @@ public record DiceResult(int[] results) {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         DiceResult that = (DiceResult) o;
-        return Objects.deepEquals(Arrays.stream(results().clone()).sorted().toArray(), Arrays.stream(that.results().clone()).sorted().toArray());
+        return Arrays.equals(sortedResults(), that.sortedResults());
+    }
+
+    @Override
+    public int[] results() {
+        return results.clone();
+    }
+
+    private int[] sortedResults(){
+        return Arrays.stream(results).sorted().toArray();
     }
 
     @Override
     public int hashCode() {
-        return Arrays.hashCode(Arrays.stream(results().clone()).sorted().toArray());
+        return Arrays.hashCode(sortedResults());
     }
 }
