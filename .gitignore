@@ -1,0 +1,13 @@
+target/
+node_modules/
+dist/
+.angular/
+.gradle/
+build/
+local.properties
+*.jks
+*.keystore
+.env
+.idea/
+*.iml
+.DS_Store
