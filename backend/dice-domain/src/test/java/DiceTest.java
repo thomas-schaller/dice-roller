@@ -1,5 +1,6 @@
 import fr.schaller.diceroller.DiceType;
 import fr.schaller.diceroller.domain.Dice;
+import fr.schaller.diceroller.domain.DiceGroup;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -51,5 +52,18 @@ public class DiceTest {
                 NullPointerException.class,
                 () -> new Dice( mock(RandomGenerator.class) , null)
         );
+    }
+
+    @Test
+    void shouldRoll3D6()
+    {
+        RandomGenerator randomGenerator = mock(RandomGenerator.class);
+        when(randomGenerator.nextInt(1, 7)).thenReturn(2,5,3);
+
+        Dice dice = new Dice(randomGenerator,DiceType.D6);
+        DiceGroup diceGroup = new DiceGroup(dice, 3);
+        int result = diceGroup.roll();
+        assertEquals(10, result);
+        verify(randomGenerator,times(3)).nextInt(1, 7);
     }
 }
