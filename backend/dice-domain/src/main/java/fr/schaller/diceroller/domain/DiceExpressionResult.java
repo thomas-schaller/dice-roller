@@ -9,8 +9,8 @@ public record DiceExpressionResult(List<DiceGroupResult> results) {
         Objects.requireNonNull(
                 results,
                 "La liste des groupes de dés ne doit pas être nulle");
-        if (results.isEmpty() || results.size()>DiceExpression.MAX_GROUP){
-            throw new IllegalArgumentException("Il faut au moins un résultat et au plus " + DiceExpression.MAX_GROUP);
+        if (results.isEmpty() || results.size()>DiceExpression.MAX_GROUPS){
+            throw new IllegalArgumentException("Le nombre de groupes de résultats doit être compris entre 1 et " + DiceExpression.MAX_GROUPS);
         }
         results=List.copyOf(results);
     }

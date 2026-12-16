@@ -8,9 +8,9 @@ import org.junit.jupiter.params.provider.ValueSource;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.mock;
 
 public class DiceExpressionResultTest {
 
@@ -149,18 +149,20 @@ public class DiceExpressionResultTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {DiceExpression.MAX_GROUP+1, 1000})
+    @ValueSource(ints = {21, 1000})
     void shouldRejectExcessiveGroup(int groupQuantity) {
-        List<DiceGroupResult> groups= new ArrayList<>();
-        for (int i=0;i<groupQuantity;i++)
-        {
-            groups.add(mock(DiceGroupResult.class));
-        }
+        DiceGroupResult group = new DiceGroupResult(new int[]{2}, 0, DiceType.D6);
+        List<DiceGroupResult> groups = Collections.nCopies(groupQuantity, group);
 
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> new DiceExpressionResult(groups)
-        );
+        assertThrows(IllegalArgumentException.class,
+                () -> new DiceExpressionResult(groups));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {1, 20})
+    void shouldAcceptBoundaryGroupCounts(int groupQuantity) {
+        DiceGroupResult group = new DiceGroupResult(new int[]{2}, 0, DiceType.D6);
+        List<DiceGroupResult> groups = Collections.nCopies(groupQuantity, group);
+        Assertions.assertEquals(groupQuantity, new DiceExpressionResult(groups).results().size());
     }
 }
-

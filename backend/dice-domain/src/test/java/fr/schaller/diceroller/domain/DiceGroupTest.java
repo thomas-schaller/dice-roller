@@ -122,4 +122,11 @@ public class DiceGroupTest {
                 () -> new DiceGroup(dice, quantity)
         );
     }
+
+    @ParameterizedTest
+    @ValueSource(ints = {1, 100})
+    void shouldAcceptBoundaryQuantities(int quantity) {
+        Dice dice = new Dice(mock(RandomGenerator.class), DiceType.D6);
+        assertDoesNotThrow(() -> new DiceGroup(dice, quantity));
+    }
 }

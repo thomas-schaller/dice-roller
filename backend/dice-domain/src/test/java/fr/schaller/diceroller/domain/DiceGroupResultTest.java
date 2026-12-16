@@ -7,8 +7,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import java.util.ArrayList;
-import java.util.List;
+
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -205,21 +205,21 @@ void shouldRejectZeroResults() {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {DiceGroup.MAX_QUANTITY+1, 1000})
+    @ValueSource(ints = {101, 1000})
     void shouldRejectExcessiveQuantity(int quantity) {
-        List<Integer> results = new ArrayList<>();
-                for (int i= 0; i <quantity;i++)
-                {
-                    results.add(2);
-                }
+        int[] results = new int[quantity];
+        Arrays.fill(results, 2);
 
+        assertThrows(IllegalArgumentException.class,
+                () -> new DiceGroupResult(results, 0, DiceType.D6));
+    }
 
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> new DiceGroupResult(
-                results.stream().mapToInt(Integer::intValue).toArray(),
-                0,
-                DiceType.D6)
-        );
+    @ParameterizedTest
+    @ValueSource(ints = {1, 100})
+    void shouldAcceptBoundaryResultCounts(int quantity) {
+        int[] results = new int[quantity];
+        Arrays.fill(results, 2);
+        DiceGroupResult result = new DiceGroupResult(results, 0, DiceType.D6);
+        Assertions.assertEquals(quantity, result.results().length);
     }
 }

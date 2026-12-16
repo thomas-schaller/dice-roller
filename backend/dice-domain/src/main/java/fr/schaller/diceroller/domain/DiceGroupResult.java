@@ -9,10 +9,10 @@ public record DiceGroupResult(int[] results, int modifier, DiceType type) {
     {
         Objects.requireNonNull(results,"les résultats ne doivent pas être null");
         Objects.requireNonNull(type,"le type de dé ne doit pas être null");
-        results = results.clone();
         if (results.length < 1 || results.length > DiceGroup.MAX_QUANTITY){
-            throw new IllegalArgumentException("Il doit avoir au moins un résultat et au plus "+DiceGroup.MAX_QUANTITY);
+            throw new IllegalArgumentException("Le nombre de résultats doit être compris entre 1 et "+DiceGroup.MAX_QUANTITY);
         }
+        results = results.clone();
         if (Arrays.stream(results).anyMatch(i -> i<= 0 || i > type.getFaces()))
         {
             throw new IllegalArgumentException( "Les résultats doivent être compris entre 1 et "

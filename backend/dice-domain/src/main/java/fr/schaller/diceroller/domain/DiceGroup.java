@@ -14,7 +14,7 @@ public class DiceGroup {
     public DiceGroup(Dice dice, int quantity, int modifier) {
         this.dice = Objects.requireNonNull(dice, "un dé ne doit pas être null");
         if ( quantity<= 0 || quantity > MAX_QUANTITY) {
-            throw new IllegalArgumentException("la quantité doit être strictement supérieur à 0 et inférieur à "+MAX_QUANTITY);
+            throw new IllegalArgumentException("La quantité doit être comprise entre 1 et "+MAX_QUANTITY);
         }
         this.quantity=quantity;
         this.modifier=modifier;
