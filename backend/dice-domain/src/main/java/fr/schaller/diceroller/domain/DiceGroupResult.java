@@ -20,7 +20,7 @@ public record DiceGroupResult(int[] results, int modifier, DiceType type) {
     }
 
     public long sum() {
-        return Arrays.stream(results).sum();
+        return Arrays.stream(results).asLongStream().sum();
     }
 
     public long total(){
