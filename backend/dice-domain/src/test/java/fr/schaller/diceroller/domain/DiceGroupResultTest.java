@@ -138,14 +138,23 @@ void shouldRejectZeroResults() {
         Assertions.assertEquals(expectedTotal, result.total());
     }
 
-    @Test
-    void shouldRejectResultsGreaterThanDiceFaces() {
+    @ParameterizedTest
+    @CsvSource({
+            "7, D6",
+            "5, D4",
+            "9, D8",
+            "15, D10",
+            "22, D20",
+            "123, D100"
+
+    })
+    void shouldRejectResultsGreaterThanDiceFaces(int result, DiceType diceType ) {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new DiceGroupResult(
-                        new int[]{3, 7, 5},
+                        new int[]{1, result, 2},
                         0,
-                        DiceType.D6
+                        diceType
                 )
         );
     }
