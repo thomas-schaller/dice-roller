@@ -159,4 +159,15 @@ void shouldRejectZeroResults() {
         );
     }
 
+    @Test
+    void shouldRejectNullDiceType() {
+        assertThrows(
+                NullPointerException.class,
+                () -> new DiceGroupResult(
+                        new int[]{1, 2, 3},
+                        0,
+                        null
+                )
+        );
+    }
 }
