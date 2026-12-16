@@ -30,10 +30,10 @@ public class DiceRollResultTest {
     @Test
     void shouldCalculateTotalOfMultipleGroups() {
         DiceResult result1 = new DiceResult(
-                new int[]{3, 2, 5}, 2);
+                new int[]{3, 2, 5}, 2,DiceType.D6);
 
         DiceResult result2 = new DiceResult(
-                new int[]{7, 4}, -1);
+                new int[]{7, 4}, -1,DiceType.D8);
 
         DiceRollResult result = new DiceRollResult(
                 List.of(result1, result2));
@@ -44,7 +44,7 @@ public class DiceRollResultTest {
     @Test
     void shouldRejectNullResult() {
         DiceResult result = new DiceResult(
-                new int[]{3, 5}, 0);
+                new int[]{3, 5}, 0,DiceType.D6);
 
         List<DiceResult> results = Arrays.asList(result, null);
 
@@ -57,7 +57,7 @@ public class DiceRollResultTest {
     @Test
     void shouldProtectResultsFromConstructorListModification() {
         DiceResult groupResult = new DiceResult(
-                new int[]{3, 5}, 0);
+                new int[]{3, 5}, 0,DiceType.D6);
 
         List<DiceResult> results = new ArrayList<>();
         results.add(groupResult);
@@ -72,7 +72,7 @@ public class DiceRollResultTest {
     @Test
     void shouldRejectAccessorListModification() {
         DiceResult groupResult = new DiceResult(
-                new int[]{3, 5}, 0);
+                new int[]{3, 5}, 0,DiceType.D6);
 
         DiceRollResult result = new DiceRollResult(
                 List.of(groupResult));

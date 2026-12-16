@@ -35,6 +35,7 @@ public class DiceTest {
         // Then
         assertEquals(expectedValue, result);
         verify(randomGenerator).nextInt(1, maxValue);
+        assertEquals(diceType,dice.getDiceType());
     }
 
     @Test

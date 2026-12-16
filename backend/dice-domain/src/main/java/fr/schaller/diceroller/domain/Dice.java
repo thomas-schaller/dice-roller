@@ -15,6 +15,10 @@ public class Dice {
         }
     }
 
+    public DiceType getDiceType()
+    {
+        return diceType;
+    }
     public int roll( ) {
         return randomGenerator.nextInt(1,diceType.getFaces()+1);
     }

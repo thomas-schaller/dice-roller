@@ -17,6 +17,7 @@ public class DiceGroupTest {
     {
         Dice dice = mock(Dice.class);
         when(dice.roll()).thenReturn(3,2,5);
+        when(dice.getDiceType()).thenReturn(DiceType.D8);
         DiceGroup diceGroup = new DiceGroup(dice, 3);
         DiceResult result = diceGroup.roll();
 
@@ -50,7 +51,7 @@ public class DiceGroupTest {
     void shouldRollThreeDiceWithModifier(int modifier) {
         Dice dice = mock(Dice.class);
         when(dice.roll()).thenReturn(3, 2, 5);
-
+        when(dice.getDiceType()).thenReturn(DiceType.D8);
         DiceGroup diceGroup = new DiceGroup(dice, 3, modifier);
 
         DiceResult result = diceGroup.roll();

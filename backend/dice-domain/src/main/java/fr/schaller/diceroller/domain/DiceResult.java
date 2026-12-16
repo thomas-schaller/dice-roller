@@ -3,13 +3,12 @@ package fr.schaller.diceroller.domain;
 import java.util.Arrays;
 import java.util.Objects;
 
-public record DiceResult(int[] results,int modifier) {
+public record DiceResult(int[] results,int modifier,DiceType type) {
 
     public DiceResult
     {
-        if (Objects.isNull(results)){
-            throw new NullPointerException("les résultats ne doivent pas être null");
-        }
+        Objects.requireNonNull(results,"les résultats ne doivent pas être null");
+        Objects.requireNonNull(type,"le type de dé ne doit pas être null");
         if (results.length < 1){
             throw new IllegalArgumentException("Il doit avoir au moins un résultat");
         }

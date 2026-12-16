@@ -25,6 +25,6 @@ public class DiceGroup {
         {
             results[i]=dice.roll();
         }
-        return new DiceResult(results,modifier);
+        return new DiceResult(results,modifier,dice.getDiceType());
     }
 }
