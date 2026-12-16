@@ -27,4 +27,16 @@ public class DiceGroup {
         }
         return new DiceGroupResult(results,modifier,dice.getDiceType());
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        DiceGroup diceGroup = (DiceGroup) o;
+        return quantity == diceGroup.quantity && modifier == diceGroup.modifier && Objects.equals(dice, diceGroup.dice);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(quantity, dice, modifier);
+    }
 }

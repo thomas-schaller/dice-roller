@@ -17,4 +17,16 @@ public class DiceExpression {
     public DiceExpressionResult roll() {
         return new DiceExpressionResult(diceGroups.stream().map(DiceGroup::roll).toList());
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        DiceExpression that = (DiceExpression) o;
+        return Objects.equals(diceGroups, that.diceGroups);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(diceGroups);
+    }
 }

@@ -6,7 +6,20 @@ import java.util.random.RandomGenerator;
 public class Dice {
     private final RandomGenerator randomGenerator;
     private final DiceType diceType;
-    public Dice(RandomGenerator randomGenerator,DiceType diceType) {
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Dice dice = (Dice) o;
+        return getDiceType() == dice.getDiceType();
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(getDiceType());
+    }
+
+    public Dice(RandomGenerator randomGenerator, DiceType diceType) {
         Objects.requireNonNull(diceType,"le type de dé ne doit pas être null");
         Objects.requireNonNull(randomGenerator,"Le générateur aléatoire ne doit pas être null");
         this.diceType=diceType;
@@ -21,4 +34,6 @@ public class Dice {
     public int roll( ) {
         return randomGenerator.nextInt(1,diceType.getFaces()+1);
     }
+
+
 }
