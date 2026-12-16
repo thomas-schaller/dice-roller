@@ -19,4 +19,12 @@ public class DiceExpressionServiceTest {
         DiceExpressionResult result = useCase.roll(command);
         Assertions.assertEquals(DiceType.D6,result.results().get(0).type());
     }
+    @Test
+    public void roll1D12()
+    {
+        DiceExpressionUseCase useCase = new DiceExpressionService();
+        DiceExpressionCommand command = new DiceExpressionCommand(List.of(new DiceGroupCommand(DiceType.D12,1,0)));
+        DiceExpressionResult result = useCase.roll(command);
+        Assertions.assertEquals(DiceType.D12,result.results().get(0).type());
+    }
 }
