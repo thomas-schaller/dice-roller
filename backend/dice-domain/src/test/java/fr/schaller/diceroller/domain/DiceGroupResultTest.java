@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -168,6 +169,34 @@ void shouldRejectZeroResults() {
                         0,
                         null
                 )
+        );
+    }
+
+    @ParameterizedTest
+    @EnumSource(DiceType.class)
+    void shouldAcceptBoundaryValues(DiceType type) {
+        int[] values = {1, type.getFaces()};
+
+        DiceGroupResult result =
+                new DiceGroupResult(values, 0, type);
+
+        Assertions.assertArrayEquals(
+                values,
+                result.results()
+        );
+    }
+
+    @Test
+    void shouldCalculateTotalBeyondIntegerMaxValue() {
+        DiceGroupResult result = new DiceGroupResult(
+                new int[]{6},
+                Integer.MAX_VALUE,
+                DiceType.D6
+        );
+
+        Assertions.assertEquals(
+                2_147_483_653L,
+                result.total()
         );
     }
 }
