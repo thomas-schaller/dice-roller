@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.random.RandomGenerator;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
@@ -107,4 +108,51 @@ public class DiceExpressionTest {
     }
 
 
+
+    private DiceGroup group(DiceType type, int quantity, int modifier) {
+        return new DiceGroup(new Dice(mock(RandomGenerator.class), type),
+                quantity, modifier);
+    }
+
+    @Test
+    void shouldBeEqualWhenGroupsAreEquivalent() {
+        DiceExpression first = new DiceExpression(List.of(
+                group(DiceType.D6, 3, 2), group(DiceType.D8, 2, -1)));
+        DiceExpression second = new DiceExpression(List.of(
+                group(DiceType.D6, 3, 2), group(DiceType.D8, 2, -1)));
+        Assertions.assertEquals(first, second);
+    }
+
+    @Test
+    void shouldNotBeEqualWhenGroupOrderIsDifferent() {
+        DiceExpression first = new DiceExpression(List.of(
+                group(DiceType.D6, 3, 2), group(DiceType.D8, 2, -1)));
+        DiceExpression second = new DiceExpression(List.of(
+                group(DiceType.D8, 2, -1), group(DiceType.D6, 3, 2)));
+        Assertions.assertNotEquals(first, second);
+    }
+
+    @Test
+    void shouldNotBeEqualWhenGroupCountsAreDifferent() {
+        DiceExpression first = new DiceExpression(List.of(group(DiceType.D6, 3, 2)));
+        DiceExpression second = new DiceExpression(List.of(
+                group(DiceType.D6, 3, 2), group(DiceType.D6, 3, 2)));
+        Assertions.assertNotEquals(first, second);
+    }
+
+    @Test
+    void shouldNotBeEqualWhenGroupsAreDifferent() {
+        DiceExpression first = new DiceExpression(List.of(group(DiceType.D6, 3, 2)));
+        DiceExpression second = new DiceExpression(List.of(group(DiceType.D6, 3, -2)));
+        Assertions.assertNotEquals(first, second);
+    }
+
+    @Test
+    void shouldHaveSameHashCodeWhenExpressionsAreEquivalent() {
+        DiceExpression first = new DiceExpression(List.of(
+                group(DiceType.D6, 3, 2), group(DiceType.D8, 2, -1)));
+        DiceExpression second = new DiceExpression(List.of(
+                group(DiceType.D6, 3, 2), group(DiceType.D8, 2, -1)));
+        Assertions.assertEquals(first.hashCode(), second.hashCode());
+    }
 }

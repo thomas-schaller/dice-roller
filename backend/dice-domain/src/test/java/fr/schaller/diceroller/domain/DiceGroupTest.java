@@ -78,4 +78,34 @@ public class DiceGroupTest {
         assertEquals(diceType, result.type());
     }
 
+
+    private DiceGroup group(DiceType type, int quantity, int modifier) {
+        return new DiceGroup(new Dice(mock(RandomGenerator.class), type), quantity, modifier);
+    }
+
+    @Test
+    void shouldBeEqualWhenGroupsAreEquivalent() {
+        assertEquals(group(DiceType.D6, 3, 2), group(DiceType.D6, 3, 2));
+    }
+
+    @Test
+    void shouldNotBeEqualWhenQuantitiesAreDifferent() {
+        assertNotEquals(group(DiceType.D6, 3, 2), group(DiceType.D6, 4, 2));
+    }
+
+    @Test
+    void shouldNotBeEqualWhenDiceTypesAreDifferent() {
+        assertNotEquals(group(DiceType.D6, 3, 2), group(DiceType.D8, 3, 2));
+    }
+
+    @Test
+    void shouldNotBeEqualWhenModifiersAreDifferent() {
+        assertNotEquals(group(DiceType.D6, 3, 2), group(DiceType.D6, 3, -2));
+    }
+
+    @Test
+    void shouldHaveSameHashCodeWhenGroupsAreEquivalent() {
+        assertEquals(group(DiceType.D6, 3, 2).hashCode(),
+                group(DiceType.D6, 3, 2).hashCode());
+    }
 }

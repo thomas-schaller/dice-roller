@@ -7,6 +7,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import java.util.random.RandomGenerator;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
@@ -54,4 +55,30 @@ public class DiceTest {
         );
     }
 
+
+    @Test
+    void shouldBeEqualWhenDiceTypesAreIdentical() {
+        RandomGenerator generator = mock(RandomGenerator.class);
+        assertEquals(new Dice(generator, DiceType.D6), new Dice(generator, DiceType.D6));
+    }
+
+    @Test
+    void shouldNotBeEqualWhenDiceTypesAreDifferent() {
+        RandomGenerator generator = mock(RandomGenerator.class);
+        assertNotEquals(
+                new Dice(generator, DiceType.D6), new Dice(generator, DiceType.D8));
+    }
+
+    @Test
+    void shouldBeEqualRegardlessOfRandomGenerator() {
+        assertEquals(new Dice(mock(RandomGenerator.class), DiceType.D6),
+                new Dice(mock(RandomGenerator.class), DiceType.D6));
+    }
+
+    @Test
+    void shouldHaveSameHashCodeWhenDiceTypesAreIdentical() {
+        Dice first = new Dice(mock(RandomGenerator.class), DiceType.D6);
+        Dice second = new Dice(mock(RandomGenerator.class), DiceType.D6);
+        assertEquals(first.hashCode(), second.hashCode());
+    }
 }
