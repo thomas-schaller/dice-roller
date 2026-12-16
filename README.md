@@ -1,25 +1,27 @@
 # Dice Roller
 
-Lanceur de dés pour le Web et Android hors connexion. Carnet d’aventure et Gestion-personnage pourront intégrer le sélecteur Angular ou appeler directement le service REST.
+Lanceur de dés Web et Android hors connexion, intégrable dans Carnet d’aventure et Gestion-personnage.
 
-**État du projet** — Squelette et contrats de conception. Les modules Maven et les projets Angular sont déclarés. Le moteur, les dépendances des frameworks, les cibles de compilation Angular et le projet Gradle restent à implémenter. Aucun serveur ni APK à lancer à ce stade.
+## État du projet
 
-## Lire la conception
+Le module Java 17 `dice-domain` implémente les dés standard, les groupes, les expressions et leurs résultats. Les tests unitaires du domaine ont été validés localement. Les autres modules, le frontend et Android restent à implémenter. Aucun serveur ni APK disponible à ce stade.
 
-1. [Composants et dépendances](documentation/architecture/composants.md) — où brancher HTTP ou Capacitor.
-2. [Modèle de classes et règles](documentation/architecture/modele.md) — calcul de chaque face et du total.
-3. [Séquences](documentation/architecture/sequences.md) — intégration Angular, Android et gestion des erreurs.
-4. [ADR 0001](documentation/adr/0001-resultat-avant-animation.md) — pourquoi le moteur fixe le résultat avant le rendu.
-5. [Contrat OpenAPI proposé](documentation/openapi/dice-roller.yaml) — requête et réponse de la première version.
+## Documentation
 
-## Parcourir le dépôt
+- [Composants et dépendances](documentation/architecture/composants.md)
+- [Modèle métier et diagramme de classes](documentation/architecture/modele.md)
+- [Diagrammes de séquence](documentation/architecture/sequences.md)
+- [Compilation et tests Maven](backend/README.md)
+- [ADR 0001 — Résultat avant animation](documentation/adr/0001-resultat-avant-animation.md)
+- [Contrat OpenAPI proposé](documentation/openapi/dice-roller.yaml)
 
-| Répertoire | Contenu prévu |
-| --- | --- |
-| [backend](backend) | Cœur Java 17, adaptateurs et démarrage Spring Boot |
-| [frontend](frontend) | Bibliothèques Angular partagées et application autonome |
-| [android](android) | Application et plugin Capacitor en Java |
+## Développement
 
-Avec Maven et un JDK 17, exécuter `mvn -f backend/pom.xml validate` depuis la racine pour vérifier le réacteur. Cette commande ne teste aucune règle métier.
+Prérequis : JDK 17 et Maven. Depuis la racine :
 
-Premier cas à développer en TDD — injecter les valeurs 4, 5 et 7 pour **2d6 + 1d8 + 3**. Vérifier les sous-totaux 9 et 7, le total 19 et la conservation de l’ordre des dés.
+```bash
+mvn -f backend/pom.xml -pl dice-domain test
+mvn -f backend/pom.xml clean verify
+```
+
+Le backend contient le domaine et les modules hexagonaux prévus. Le frontend Angular et le plugin Android Capacitor partageront le même contrat de lancer.

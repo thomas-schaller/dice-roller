@@ -16,7 +16,9 @@ Le moteur Java fixe toutes les valeurs. Le rendu associe chaque valeur à une or
 | D6, D8, D12, D20 | Cube, octaèdre, dodécaèdre, icosaèdre | Face supérieure |
 | D10 | Trapézoèdre pentagonal | 0 représente 10 sur un dé isolé |
 | D100 | Deux D10 | Dizaines et unités, 00 et 0 représentent 100 |
-| Autre | Affichage numérique | Valeur métier |
+
+
+Les seuls types métier autorisés en V1 sont D4, D6, D8, D10, D12, D20 et D100. Le D100 produit une seule valeur métier.
 
 ## Vérification
 
