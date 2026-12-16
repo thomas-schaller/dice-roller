@@ -4,8 +4,12 @@ import java.util.List;
 
 public class DiceRoll {
     private final List<DiceGroup> diceGroups;
-    public DiceRoll(List<DiceGroup> group1) {
-        diceGroups= List.copyOf(group1);
+
+    public DiceRoll( List<DiceGroup> groups) {
+        if (groups.isEmpty()){
+            throw new IllegalArgumentException("la liste de DiceGroup ne doit pas etre vide");
+        }
+        diceGroups= List.copyOf(groups);
     }
 
     public DiceRollResult roll() {

@@ -3,23 +3,19 @@ package fr.schaller.diceroller.domain;
 import java.util.List;
 import java.util.Objects;
 
-public record DiceRollResult(List<DiceResult> diceResults) {
+public record DiceRollResult(List<DiceResult> results) {
 
-    public DiceRollResult(List<DiceResult> diceResults) {
-        if (Objects.isNull(diceResults)){
+    public DiceRollResult(List<DiceResult> results) {
+        if (Objects.isNull(results)){
             throw new NullPointerException("La liste des résultats de dé ne doit pas être nulle");
         }
-        if (diceResults.isEmpty()){
+        if (results.isEmpty()){
             throw new IllegalArgumentException("Il faut au moins un résultat");
         }
-        this.diceResults=List.copyOf(diceResults);
-    }
-
-    public  List<DiceResult> results() {
-        return List.copyOf(diceResults);
+        this.results=List.copyOf(results);
     }
 
     public int total() {
-        return diceResults.stream().mapToInt(DiceResult::total).sum();
+        return results.stream().mapToInt(DiceResult::total).sum();
     }
 }
