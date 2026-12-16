@@ -1,4 +1,7 @@
 package fr.schaller.diceroller.application.command;
 
-public record DiceGroupCommand() {
+import fr.schaller.diceroller.domain.DiceType;
+
+public record DiceGroupCommand(DiceType type, int quantity, int modifier) {
+
 }
