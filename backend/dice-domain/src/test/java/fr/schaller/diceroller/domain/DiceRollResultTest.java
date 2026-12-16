@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class DiceRollResultTest {
 
     @Test
-    void shouldRejectNullArray() {
+    void shouldRejectNull() {
         assertThrows(
                 NullPointerException.class,
                 () -> new DiceRollResult(null)
@@ -20,7 +20,7 @@ public class DiceRollResultTest {
     }
 
     @Test
-    void shouldRejectEmptyArray() {
+    void shouldRejectEmpty() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new DiceRollResult(new ArrayList<>())
