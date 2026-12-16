@@ -1,0 +1,32 @@
+# Backend Maven
+
+## Réacteur
+
+Le POM parent `dice-parent` (0.1.0-SNAPSHOT) cible Java 17 et UTF-8. Il déclare les modules suivants :
+
+| Module | Responsabilité | État |
+| --- | --- | --- |
+| dice-domain | Modèle métier et lancer | Implémenté |
+| dice-application | Cas d'utilisation | À concevoir |
+| dice-adapter-random | Adaptateur aléatoire éventuel | Squelette, nécessité à confirmer |
+| dice-adapter-rest | API REST | Squelette |
+| dice-adapter-persistence | Historique éventuel | Squelette, hors V1 |
+| dice-bootstrap | Assemblage Spring Boot | Squelette |
+
+Le domaine utilise uniquement le JDK en production. JUnit Jupiter 5.13.4, Mockito 5.20.0 (core et intégration Jupiter) sont déclarés avec la portée test. Surefire 3.5.4 exécute les tests ; le compilateur Maven est en version 3.13.0.
+
+## Commandes depuis la racine
+
+```bash
+mvn -f backend/pom.xml validate
+mvn -f backend/pom.xml -pl dice-domain test
+mvn -f backend/pom.xml -pl dice-domain -am clean verify
+mvn -f backend/pom.xml clean verify
+mvn -f backend/pom.xml -pl dice-domain -am install
+```
+
+Respectivement : validation du réacteur, tests du domaine, vérification du domaine et de ses dépendances du réacteur, vérification complète, installation locale des artefacts. `-pl` sélectionne un module ; `-am` ajoute ses dépendances du réacteur. Les rapports Surefire se trouvent dans `dice-domain/target/surefire-reports` sous backend.
+
+Les tests du domaine sont déterministes : le RandomGenerator est injecté et mocké lorsque nécessaire. Un test de collaboration du domaine peut être exécuté par Surefire s'il suit la convention *Test. Les tests de caractérisation déjà GREEN ne nécessitent pas de fabriquer artificiellement une phase RED.
+
+La compatibilité de RandomGenerator et des autres API Java 17 avec Android reste à vérifier avant de fixer la version Android minimale. Aucun changement de POM n'est requis pour cette mise à jour documentaire.

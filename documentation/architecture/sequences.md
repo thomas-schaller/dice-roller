@@ -1,5 +1,7 @@
 # Séquences de lancer
 
+Les séquences d'intégration Web et Android ci-dessous sont des cibles, non des fonctionnalités déjà implémentées.
+
 ## Test depuis une application Angular
 
 L’hôte conserve le contexte du test et la difficulté. Il transmet uniquement les dés et le bonus. Le mode libre autorise la saisie, le mode préconfiguré verrouille les champs et le mode automatique déclenche une fois le lancer dès l’ouverture.
@@ -30,7 +32,7 @@ sequenceDiagram
 </dice-roller>
 ```
 
-L’annulation avant envoi ferme le sélecteur. Une fois la requête partie, ignorer les doubles clics. L’hôte peut dédupliquer les écritures avec l’identifiant du résultat.
+L’annulation avant envoi ferme le sélecteur. Une fois la requête partie, ignorer les doubles clics. La stratégie de déduplication et un éventuel identifiant de lancer restent à définir.
 
 ## Android hors connexion
 
@@ -40,14 +42,14 @@ sequenceDiagram
     participant A as Adaptateur Capacitor
     participant P as DicePlugin
     participant S as RollDiceService
-    participant R as RandomNumberPort
+    participant E as DiceExpression
+    participant R as RandomGenerator
     U->>A: roll(2d6)
     A->>P: DicePlugin.roll(request)
     P->>S: roll(expression)
-    loop Pour chaque dé
-        S->>R: generate(6)
-        R-->>S: Valeur entre 1 et 6
-    end
+    S->>E: roll()
+    Note over E,R: DiceGroup et Dice effectuent les tirages
+    E-->>S: DiceExpressionResult
     S-->>P: Groupes et total
     P-->>A: Résolution de l’appel natif
     A-->>U: RollResult
@@ -80,3 +82,30 @@ sequenceDiagram
 ```
 
 Après une coupure réseau, le serveur a pu effectuer le tirage. Ne pas répéter automatiquement le POST. Une nouvelle tentative explicite crée un nouveau lancer.
+
+## Lancer dans le domaine (implémenté)
+
+```mermaid
+sequenceDiagram
+    participant E as DiceExpression
+    participant G as DiceGroup
+    participant D as Dice
+    participant R as RandomGenerator
+    participant GR as DiceGroupResult
+    participant ER as DiceExpressionResult
+    loop Pour chaque groupe dans l'ordre
+        E->>G: roll()
+        loop quantity fois
+            G->>D: roll()
+            D->>R: nextInt(1, faces + 1)
+            R-->>D: valeur
+            D-->>G: valeur
+        end
+        G->>GR: new(results, modifier, type)
+        GR-->>G: résultat validé
+        G-->>E: DiceGroupResult
+    end
+    E->>ER: new(liste des résultats)
+    ER-->>E: DiceExpressionResult
+    Note over ER,GR: total() additionne les totaux des groupes à la demande
+```

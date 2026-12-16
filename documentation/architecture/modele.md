@@ -1,65 +1,91 @@
 # Modèle métier
 
-## Valeurs et résultats
+## Domaine implémenté
 
 ```mermaid
 classDiagram
-    class DiceExpression {
-        +int modifier
+    class DiceType {
+        <<enumeration>>
+        D4
+        D6
+        D8
+        D10
+        D12
+        D20
+        D100
+        +getFaces() int
+    }
+    class RandomGenerator {
+        <<interface>>
+        +nextInt(int origin, int bound) int
+    }
+    class Dice {
+        +getDiceType() DiceType
+        +roll() int
     }
     class DiceGroup {
-        +int quantity
+        -int quantity
+        -int modifier
+        +MAX_QUANTITY = 100
+        +roll() DiceGroupResult
     }
-    class DiceType {
-        +int faces
-    }
-    class RollResult {
-        +UUID id
-        +int modifier
-        +long total()
+    class DiceExpression {
+        +MAX_GROUPS = 20
+        +roll() DiceExpressionResult
     }
     class DiceGroupResult {
-        +List~Integer~ values
-        +long subtotal()
+        <<record>>
+        +results() int[]
+        +modifier() int
+        +type() DiceType
+        +sum() long
+        +total() long
     }
-    DiceExpression "1" *-- "1..*" DiceGroup : groups
-    DiceGroup --> "1" DiceType : type
-    RollResult "1" *-- "1..*" DiceGroupResult : groups
-    DiceGroupResult --> "1" DiceType : type
+    class DiceExpressionResult {
+        <<record>>
+        +results() List~DiceGroupResult~
+        +total() long
+    }
+    Dice --> DiceType
+    Dice --> RandomGenerator : injecté
+    DiceGroup --> Dice
+    DiceExpression "1" --> "1..20" DiceGroup : liste ordonnée
+    DiceGroup ..> DiceGroupResult : produit
+    DiceExpression ..> DiceExpressionResult : produit
+    DiceExpressionResult "1" --> "1..20" DiceGroupResult : liste ordonnée
+    DiceGroupResult --> DiceType
 ```
 
-Les collections sont immuables et ordonnées. Chaque groupe produit exactement autant de valeurs que sa quantité. Une valeur appartient à l’intervalle fermé de 1 au nombre de faces. Les adaptateurs exposent le champ faces à plat. Le service crée un identifiant par lancer.
+## Invariants
 
-Le sous-total est la somme des faces du groupe. Le total additionne les sous-totaux et applique le modificateur signé une seule fois. Un total négatif reste valide.
+- Types autorisés : D4, D6, D8, D10, D12, D20 et D100. Le D100 est un seul dé logique de 1 à 100.
+- Chaque groupe contient de 1 à 100 dés du même type et un modificateur signé int (0 par défaut).
+- Une expression contient de 1 à 20 groupes, soit au plus 2 000 dés.
+- Chaque valeur appartient à [1, faces]. Le générateur reçoit les bornes 1 et faces + 1 (borne supérieure exclusive).
+- Les résultats respectent les mêmes limites quantitatives. Les références obligatoires et les éléments nuls sont rejetés.
+- Les listes sont copiées et non modifiables ; les tableaux de résultats sont copiés à la construction et à la lecture.
+- La somme brute et le total sont des long. Le total d'un groupe vaut somme + modificateur ; le total de l'expression additionne les totaux des groupes. Zéro et les totaux négatifs sont valides.
 
-## Cas d’utilisation
+## Égalité structurelle
 
-```mermaid
-classDiagram
-    class RollDiceUseCase {
-        <<interface>>
-        +roll(DiceExpression expression) RollResult
-    }
-    class RollDiceService
-    class RandomNumberPort {
-        <<interface>>
-        +generate(int faces) int
-    }
-    class SecureRandomAdapter
-    RollDiceUseCase <|.. RollDiceService
-    RollDiceService --> RandomNumberPort
-    RandomNumberPort <|.. SecureRandomAdapter
-    RollDiceUseCase ..> DiceExpression
-    RollDiceUseCase ..> RollResult
-```
+| Classe | Critères |
+| --- | --- |
+| Dice | Type uniquement ; générateur exclu |
+| DiceGroup | Dé, quantité et modificateur |
+| DiceExpression | Liste ordonnée des groupes |
+| DiceGroupResult | Type, modificateur et multiensemble des valeurs (ordre ignoré, occurrences conservées) |
+| DiceExpressionResult | Liste ordonnée des résultats de groupes |
 
-## Exemples de validation
+Les valeurs individuelles restent dans l'ordre du tirage pour l'animation. Deux groupes de résultats de même somme ne sont pas nécessairement égaux. Les hashCode respectent les contrats d'égalité.
 
-| Demande | Tirage imposé | Attendu |
+## Exemples
+
+| Expression | Valeurs | Total |
 | --- | --- | --- |
-| 2d6 + 1d8 + 3 | 4, 5, 7 | Groupes [4, 5] et [7], total 19 |
-| 1d4 − 3 | 1 | Total −2 |
-| 1d100 | 100 | Valeur 100, affichage 00 et 0 |
-| Aucun groupe ou 0d6 | Aucun | Rejet avant tout tirage |
+| (3D6 + 2) + (2D8 - 1) | [3,2,5], [7,4] | 22 |
+| 1D4 - 3 | [1] | -2 |
+| 1D100 | [100] | 100 |
 
-Les bornes proposées dans le contrat limitent le travail à 20 groupes de 100 dés chacun. Le rendu peut regrouper les dés par lots sans modifier le tirage.
+## Couche application (à concevoir)
+
+Le cas d'utilisation de lancer orchestrera la création de l'expression et son exécution. Le contrat du port entrant, la fabrique éventuelle, la fourniture du RandomGenerator et un éventuel identifiant de lancer restent à valider. Aucun UUID ni modificateur global n'existe dans le domaine actuel.
