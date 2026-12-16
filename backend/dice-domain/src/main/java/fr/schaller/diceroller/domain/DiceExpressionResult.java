@@ -3,9 +3,9 @@ package fr.schaller.diceroller.domain;
 import java.util.List;
 import java.util.Objects;
 
-public record DiceRollResult(List<DiceGroupResult> results) {
+public record DiceExpressionResult(List<DiceGroupResult> results) {
 
-    public DiceRollResult(List<DiceGroupResult> results) {
+    public DiceExpressionResult(List<DiceGroupResult> results) {
         Objects.requireNonNull(
                 results,
                 "La liste des groupes de dés ne doit pas être nulle");

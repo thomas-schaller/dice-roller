@@ -25,10 +25,10 @@ public class DiceRollTest {
         when(group1.roll()).thenReturn(result1);
         when(group2.roll()).thenReturn(result2);
 
-        DiceRoll diceRoll = new DiceRoll(
+        DiceExpression diceExpression = new DiceExpression(
                 List.of(group1, group2));
 
-        DiceRollResult result = diceRoll.roll();
+        DiceExpressionResult result = diceExpression.roll();
 
         Assertions.assertEquals(
                 List.of(result1, result2),
@@ -43,7 +43,7 @@ public class DiceRollTest {
     void shouldRejectNullGroups() {
         assertThrows(
                 NullPointerException.class,
-                () -> new DiceRoll(null)
+                () -> new DiceExpression(null)
         );
     }
 
@@ -51,7 +51,7 @@ public class DiceRollTest {
     void shouldRejectEmptyGroups() {
         assertThrows(
                 IllegalArgumentException.class,
-                () -> new DiceRoll(List.of())
+                () -> new DiceExpression(List.of())
         );
     }
 
@@ -62,7 +62,7 @@ public class DiceRollTest {
 
         assertThrows(
                 NullPointerException.class,
-                () -> new DiceRoll(groups)
+                () -> new DiceExpression(groups)
         );
     }
 
@@ -74,9 +74,9 @@ public class DiceRollTest {
 
         when(group.roll()).thenReturn(groupResult);
 
-        DiceRoll diceRoll = new DiceRoll(List.of(group));
+        DiceExpression diceExpression = new DiceExpression(List.of(group));
 
-        DiceRollResult result = diceRoll.roll();
+        DiceExpressionResult result = diceExpression.roll();
 
         Assertions.assertEquals(List.of(groupResult), result.results());
 
@@ -94,13 +94,13 @@ public class DiceRollTest {
         List<DiceGroup> groups = new ArrayList<>();
         groups.add(group);
 
-        DiceRoll diceRoll = new DiceRoll(groups);
+        DiceExpression diceExpression = new DiceExpression(groups);
 
         groups.clear();
 
         Assertions.assertEquals(
                 List.of(groupResult),
-                diceRoll.roll().results()
+                diceExpression.roll().results()
         );
 
         verify(group).roll();

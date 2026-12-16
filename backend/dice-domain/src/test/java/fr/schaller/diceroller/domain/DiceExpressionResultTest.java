@@ -9,13 +9,13 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public class DiceRollResultTest {
+public class DiceExpressionResultTest {
 
     @Test
     void shouldRejectNull() {
         assertThrows(
                 NullPointerException.class,
-                () -> new DiceRollResult(null)
+                () -> new DiceExpressionResult(null)
         );
     }
 
@@ -23,7 +23,7 @@ public class DiceRollResultTest {
     void shouldRejectEmpty() {
         assertThrows(
                 IllegalArgumentException.class,
-                () -> new DiceRollResult(new ArrayList<>())
+                () -> new DiceExpressionResult(new ArrayList<>())
         );
     }
 
@@ -35,7 +35,7 @@ public class DiceRollResultTest {
         DiceGroupResult result2 = new DiceGroupResult(
                 new int[]{7, 4}, -1,DiceType.D8);
 
-        DiceRollResult result = new DiceRollResult(
+        DiceExpressionResult result = new DiceExpressionResult(
                 List.of(result1, result2));
 
         Assertions.assertEquals(22, result.total());
@@ -50,7 +50,7 @@ public class DiceRollResultTest {
 
         assertThrows(
                 NullPointerException.class,
-                () -> new DiceRollResult(results)
+                () -> new DiceExpressionResult(results)
         );
     }
 
@@ -62,7 +62,7 @@ public class DiceRollResultTest {
         List<DiceGroupResult> results = new ArrayList<>();
         results.add(groupResult);
 
-        DiceRollResult result = new DiceRollResult(results);
+        DiceExpressionResult result = new DiceExpressionResult(results);
 
         results.clear();
 
@@ -74,7 +74,7 @@ public class DiceRollResultTest {
         DiceGroupResult groupResult = new DiceGroupResult(
                 new int[]{3, 5}, 0,DiceType.D6);
 
-        DiceRollResult result = new DiceRollResult(
+        DiceExpressionResult result = new DiceExpressionResult(
                 List.of(groupResult));
 
         assertThrows(
