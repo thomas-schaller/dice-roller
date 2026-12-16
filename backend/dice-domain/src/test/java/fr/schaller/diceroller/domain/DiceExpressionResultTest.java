@@ -82,5 +82,67 @@ public class DiceExpressionResultTest {
                 () -> result.results().clear()
         );
     }
+
+    @Test
+    void shouldBeEqualWhenGroupsAreEquivalent() {
+        DiceExpressionResult result1 = new DiceExpressionResult(
+                List.of(
+                        new DiceGroupResult(
+                                new int[]{3, 5}, 0, DiceType.D6),
+                        new DiceGroupResult(
+                                new int[]{7}, 0, DiceType.D8)
+                )
+        );
+
+        DiceExpressionResult result2 = new DiceExpressionResult(
+                List.of(
+                        new DiceGroupResult(
+                                new int[]{5, 3}, 0, DiceType.D6),
+                        new DiceGroupResult(
+                                new int[]{7}, 0, DiceType.D8)
+                )
+        );
+
+        Assertions.assertEquals(result1, result2);
+    }
+
+    @Test
+    void shouldNotBeEqualWhenGroupOrderIsDifferent() {
+        DiceGroupResult group1 = new DiceGroupResult(
+                new int[]{3, 5}, 0, DiceType.D6);
+
+        DiceGroupResult group2 = new DiceGroupResult(
+                new int[]{7}, 0, DiceType.D8);
+
+        DiceExpressionResult result1 =
+                new DiceExpressionResult(List.of(group1, group2));
+
+        DiceExpressionResult result2 =
+                new DiceExpressionResult(List.of(group2, group1));
+
+        Assertions.assertNotEquals(result1, result2);
+    }
+
+    @Test
+    void shouldHaveSameHashCodeWhenGroupsAreEquivalent() {
+        DiceExpressionResult result1 = new DiceExpressionResult(
+                List.of(
+                        new DiceGroupResult(
+                                new int[]{3, 5}, 0, DiceType.D6)
+                )
+        );
+
+        DiceExpressionResult result2 = new DiceExpressionResult(
+                List.of(
+                        new DiceGroupResult(
+                                new int[]{5, 3}, 0, DiceType.D6)
+                )
+        );
+
+        Assertions.assertEquals(
+                result1.hashCode(),
+                result2.hashCode()
+        );
+    }
 }
 
