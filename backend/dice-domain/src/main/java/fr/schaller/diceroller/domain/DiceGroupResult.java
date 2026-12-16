@@ -19,11 +19,11 @@ public record DiceGroupResult(int[] results, int modifier, DiceType type) {
         results = results.clone();
     }
 
-    public int sum() {
+    public long sum() {
         return Arrays.stream(results).sum();
     }
 
-    public int total(){
+    public long total(){
         return sum()+modifier();
     }
 

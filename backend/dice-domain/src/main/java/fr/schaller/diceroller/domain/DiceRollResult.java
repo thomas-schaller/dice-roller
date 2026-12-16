@@ -15,7 +15,7 @@ public record DiceRollResult(List<DiceGroupResult> results) {
         this.results=List.copyOf(results);
     }
 
-    public int total() {
-        return results.stream().mapToInt(DiceGroupResult::total).sum();
+    public long total() {
+        return results.stream().mapToLong(DiceGroupResult::total).sum();
     }
 }
