@@ -99,6 +99,13 @@ void shouldRejectZeroResults() {
     }
 
     @Test
+    void shouldNotBeEqualWhenDiceTypeAreDifferent(){
+        DiceGroupResult result1 = new DiceGroupResult(new int[]{1, 2, 3}, 2,DiceType.D6);
+        DiceGroupResult result2 = new DiceGroupResult(new int[]{1, 2, 3}, 2,DiceType.D8);
+
+        Assertions.assertNotEquals(result1, result2);
+    }
+    @Test
     void shouldProtectResultsFromAccessorArrayModification() {
         DiceGroupResult result = new DiceGroupResult(new int[]{1, 2, 3},0,DiceType.D6);
 

@@ -31,7 +31,7 @@ public record DiceGroupResult(int[] results, int modifier, DiceType type) {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         DiceGroupResult that = (DiceGroupResult) o;
-        return this.modifier == that.modifier && Arrays.equals(sortedResults(), that.sortedResults());
+        return this.type() == that.type() && this.modifier() == that.modifier() && Arrays.equals(sortedResults(), that.sortedResults());
     }
 
     @Override
@@ -45,6 +45,6 @@ public record DiceGroupResult(int[] results, int modifier, DiceType type) {
 
     @Override
     public int hashCode() {
-        return Objects.hash(Arrays.hashCode(sortedResults()), modifier());
+        return Objects.hash(Arrays.hashCode(sortedResults()), modifier(),type());
     }
 }
