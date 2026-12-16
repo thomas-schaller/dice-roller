@@ -10,7 +10,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
-public class DiceRollTest {
+public class DiceExpressionTest {
     @Test
     void shouldRollMultipleDiceGroups() {
         DiceGroup group1 = mock(DiceGroup.class);
