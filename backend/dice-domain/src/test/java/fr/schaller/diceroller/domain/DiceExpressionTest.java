@@ -159,10 +159,10 @@ public class DiceExpressionTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {21, 1000})
-    void shouldRejectExcessiveQuantity(int quantity) {
+    @ValueSource(ints = {DiceExpression.MAX_GROUP+1, 1000})
+    void shouldRejectExcessiveGroup(int groupQuantity) {
         List<DiceGroup> groups= new ArrayList<>();
-        for (int i=0;i<quantity;i++)
+        for (int i=0;i<groupQuantity;i++)
         {
             groups.add(group(DiceType.D6,5,0));
         }
