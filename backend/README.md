@@ -29,4 +29,4 @@ Respectivement : validation du réacteur, tests du domaine, vérification du dom
 
 Les tests du domaine sont déterministes : le RandomGenerator est injecté et mocké lorsque nécessaire. Un test de collaboration du domaine peut être exécuté par Surefire s'il suit la convention *Test. Les tests de caractérisation déjà GREEN ne nécessitent pas de fabriquer artificiellement une phase RED.
 
-La compatibilité de RandomGenerator et des autres API Java 17 avec Android reste à vérifier avant de fixer la version Android minimale. Aucun changement de POM n'est requis pour cette mise à jour documentaire.
+La compatibilité de RandomGenerator et des autres API Java 17 avec Android reste à vérifier avant de fixer la version Android minimale. Les versions des modules internes et des bibliothèques de test sont centralisées dans dependencyManagement du POM parent. Les modules déclarent uniquement les dépendances nécessaires, sans version. Les versions des plugins Compiler et Surefire sont centralisées dans pluginManagement et les plugins sont déclarés dans le build parent. Dice-domain et dice-application déclarent JUnit et Mockito avec la portée test.
