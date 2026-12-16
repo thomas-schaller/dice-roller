@@ -6,9 +6,9 @@ import java.util.Objects;
 public record DiceRollResult(List<DiceResult> results) {
 
     public DiceRollResult(List<DiceResult> results) {
-        if (Objects.isNull(results)){
-            throw new NullPointerException("La liste des résultats de dé ne doit pas être nulle");
-        }
+        Objects.requireNonNull(
+                results,
+                "La liste des groupes de dés ne doit pas être nulle");
         if (results.isEmpty()){
             throw new IllegalArgumentException("Il faut au moins un résultat");
         }
