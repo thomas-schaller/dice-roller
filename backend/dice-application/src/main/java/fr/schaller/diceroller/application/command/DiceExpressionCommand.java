@@ -2,8 +2,8 @@ package fr.schaller.diceroller.application.command;
 
 import java.util.List;
 
-public record ExpressionDiceCommand(List<DiceGroupCommand> groups) {
-    public ExpressionDiceCommand {
+public record DiceExpressionCommand(List<DiceGroupCommand> groups) {
+    public DiceExpressionCommand {
         groups = List.copyOf(groups);
     }
 }

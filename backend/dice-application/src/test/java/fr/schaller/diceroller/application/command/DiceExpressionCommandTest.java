@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
 
-class ExpressionDiceCommandTest {
+class DiceExpressionCommandTest {
     @Test
     void shouldDescribeDiceExpression() {
         DiceGroupCommand group1 =
@@ -16,8 +16,8 @@ class ExpressionDiceCommandTest {
         DiceGroupCommand group2 =
                 new DiceGroupCommand(DiceType.D8, 2, -1);
 
-        ExpressionDiceCommand command =
-                new ExpressionDiceCommand(List.of(group1, group2));
+        DiceExpressionCommand command =
+                new DiceExpressionCommand(List.of(group1, group2));
 
         Assertions.assertEquals(List.of(group1, group2), command.groups());
     }
@@ -26,7 +26,7 @@ class ExpressionDiceCommandTest {
     void shouldProtectGroupsFromConstructorListModification() {
         DiceGroupCommand group = new DiceGroupCommand(DiceType.D6, 3, 2);
         List<DiceGroupCommand> groups = new ArrayList<>(List.of(group));
-        ExpressionDiceCommand command = new ExpressionDiceCommand(groups);
+        DiceExpressionCommand command = new DiceExpressionCommand(groups);
 
         groups.clear();
 
@@ -36,8 +36,8 @@ class ExpressionDiceCommandTest {
     @Test
     void shouldRejectAccessorListModification() {
         DiceGroupCommand group = new DiceGroupCommand(DiceType.D6, 3, 2);
-        ExpressionDiceCommand command =
-                new ExpressionDiceCommand(new ArrayList<>(List.of(group)));
+        DiceExpressionCommand command =
+                new DiceExpressionCommand(new ArrayList<>(List.of(group)));
 
         Assertions.assertThrows(UnsupportedOperationException.class,
                 () -> command.groups().clear());
