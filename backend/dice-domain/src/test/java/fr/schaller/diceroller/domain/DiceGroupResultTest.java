@@ -141,13 +141,13 @@ void shouldRejectZeroResults() {
 
     @ParameterizedTest
     @CsvSource({
-            "7, D6",
             "5, D4",
+            "7, D6",
             "9, D8",
-            "15, D10",
-            "22, D20",
-            "123, D100"
-
+            "11, D10",
+            "13, D12",
+            "21, D20",
+            "101, D100"
     })
     void shouldRejectResultsGreaterThanDiceFaces(int result, DiceType diceType ) {
         assertThrows(

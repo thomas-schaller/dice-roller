@@ -14,7 +14,9 @@ public record DiceGroupResult(int[] results, int modifier, DiceType type) {
         }
         if (Arrays.stream(results).anyMatch(i -> i<= 0 || i > type.getFaces()))
         {
-            throw new IllegalArgumentException("les résultats ne doivent pas être inférieur ou égal à 0");
+            throw new IllegalArgumentException( "Les résultats doivent être compris entre 1 et "
+                    + type.getFaces()
+            );
         }
         results = results.clone();
     }

@@ -5,14 +5,14 @@ import java.util.Objects;
 
 public record DiceExpressionResult(List<DiceGroupResult> results) {
 
-    public DiceExpressionResult(List<DiceGroupResult> results) {
+    public DiceExpressionResult {
         Objects.requireNonNull(
                 results,
                 "La liste des groupes de dés ne doit pas être nulle");
         if (results.isEmpty()){
             throw new IllegalArgumentException("Il faut au moins un résultat");
         }
-        this.results=List.copyOf(results);
+        results=List.copyOf(results);
     }
 
     public long total() {
