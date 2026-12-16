@@ -108,4 +108,18 @@ public class DiceGroupTest {
         assertEquals(group(DiceType.D6, 3, 2).hashCode(),
                 group(DiceType.D6, 3, 2).hashCode());
     }
+
+    @ParameterizedTest
+    @ValueSource(ints = {101, 1000, Integer.MAX_VALUE})
+    void shouldRejectExcessiveQuantity(int quantity) {
+        Dice dice = new Dice(
+                mock(RandomGenerator.class),
+                DiceType.D6
+        );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new DiceGroup(dice, quantity)
+        );
+    }
 }

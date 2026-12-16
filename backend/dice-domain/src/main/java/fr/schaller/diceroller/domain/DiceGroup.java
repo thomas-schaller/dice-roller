@@ -6,14 +6,15 @@ public class DiceGroup {
     private final int quantity;
     private final Dice dice;
     private final int modifier ;
+    public static final int MAX_QUANTITY=100;
     public DiceGroup(Dice dice, int quantity) {
         this(dice,quantity,0);
     }
 
     public DiceGroup(Dice dice, int quantity, int modifier) {
         this.dice = Objects.requireNonNull(dice, "un dé ne doit pas être null");
-        if ( quantity<= 0) {
-            throw new IllegalArgumentException("la quantité doit être strictement supérieur à 0");
+        if ( quantity<= 0 || quantity > MAX_QUANTITY) {
+            throw new IllegalArgumentException("la quantité doit être strictement supérieur à 0 et inférieur à "+MAX_QUANTITY);
         }
         this.quantity=quantity;
         this.modifier=modifier;
