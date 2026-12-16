@@ -11,7 +11,7 @@ public class Dice {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Dice dice = (Dice) o;
-        return getDiceType() == dice.getDiceType();
+        return diceType== dice.diceType;
     }
 
     @Override

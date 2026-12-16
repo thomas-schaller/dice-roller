@@ -9,6 +9,7 @@ public record DiceGroupResult(int[] results, int modifier, DiceType type) {
     {
         Objects.requireNonNull(results,"les résultats ne doivent pas être null");
         Objects.requireNonNull(type,"le type de dé ne doit pas être null");
+        results = results.clone();
         if (results.length < 1){
             throw new IllegalArgumentException("Il doit avoir au moins un résultat");
         }
@@ -18,7 +19,6 @@ public record DiceGroupResult(int[] results, int modifier, DiceType type) {
                     + type.getFaces()
             );
         }
-        results = results.clone();
     }
 
     public long sum() {
@@ -32,6 +32,7 @@ public record DiceGroupResult(int[] results, int modifier, DiceType type) {
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) return true;
         DiceGroupResult that = (DiceGroupResult) o;
         return this.type() == that.type() && this.modifier() == that.modifier() && Arrays.equals(sortedResults(), that.sortedResults());
     }
