@@ -2,6 +2,7 @@ package fr.schaller.diceroller.domain;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.random.RandomGenerator;
@@ -62,5 +63,19 @@ public class DiceGroupTest {
         verify(dice, times(3)).roll();
     }
 
+    @ParameterizedTest
+    @EnumSource(DiceType.class)
+    void shouldPreserveDiceType(DiceType diceType) {
+        Dice dice = mock(Dice.class);
+
+        when(dice.getDiceType()).thenReturn(diceType);
+        when(dice.roll()).thenReturn(1);
+
+        DiceGroup group = new DiceGroup(dice, 3);
+
+        DiceGroupResult result = group.roll();
+
+        assertEquals(diceType, result.type());
+    }
 
 }
