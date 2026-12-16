@@ -5,8 +5,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.random.RandomGenerator;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
 
 public class DiceGroupResultTest {
     @Test
@@ -197,6 +203,25 @@ void shouldRejectZeroResults() {
         Assertions.assertEquals(
                 2_147_483_653L,
                 result.total()
+        );
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {DiceGroup.MAX_QUANTITY+1, 1000})
+    void shouldRejectExcessiveQuantity(int quantity) {
+        List<Integer> results = new ArrayList<>();
+                for (int i= 0; i <quantity;i++)
+                {
+                    results.add(2);
+                }
+
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new DiceGroupResult(
+                results.stream().mapToInt(Integer::intValue).toArray(),
+                0,
+                DiceType.D6)
         );
     }
 }

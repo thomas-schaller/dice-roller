@@ -10,8 +10,8 @@ public record DiceGroupResult(int[] results, int modifier, DiceType type) {
         Objects.requireNonNull(results,"les résultats ne doivent pas être null");
         Objects.requireNonNull(type,"le type de dé ne doit pas être null");
         results = results.clone();
-        if (results.length < 1){
-            throw new IllegalArgumentException("Il doit avoir au moins un résultat");
+        if (results.length < 1 || results.length > DiceGroup.MAX_QUANTITY){
+            throw new IllegalArgumentException("Il doit avoir au moins un résultat et au plus "+DiceGroup.MAX_QUANTITY);
         }
         if (Arrays.stream(results).anyMatch(i -> i<= 0 || i > type.getFaces()))
         {
