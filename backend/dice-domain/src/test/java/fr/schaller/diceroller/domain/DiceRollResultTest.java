@@ -29,10 +29,10 @@ public class DiceRollResultTest {
 
     @Test
     void shouldCalculateTotalOfMultipleGroups() {
-        DiceResult result1 = new DiceResult(
+        DiceGroupResult result1 = new DiceGroupResult(
                 new int[]{3, 2, 5}, 2,DiceType.D6);
 
-        DiceResult result2 = new DiceResult(
+        DiceGroupResult result2 = new DiceGroupResult(
                 new int[]{7, 4}, -1,DiceType.D8);
 
         DiceRollResult result = new DiceRollResult(
@@ -43,10 +43,10 @@ public class DiceRollResultTest {
 
     @Test
     void shouldRejectNullResult() {
-        DiceResult result = new DiceResult(
+        DiceGroupResult result = new DiceGroupResult(
                 new int[]{3, 5}, 0,DiceType.D6);
 
-        List<DiceResult> results = Arrays.asList(result, null);
+        List<DiceGroupResult> results = Arrays.asList(result, null);
 
         assertThrows(
                 NullPointerException.class,
@@ -56,10 +56,10 @@ public class DiceRollResultTest {
 
     @Test
     void shouldProtectResultsFromConstructorListModification() {
-        DiceResult groupResult = new DiceResult(
+        DiceGroupResult groupResult = new DiceGroupResult(
                 new int[]{3, 5}, 0,DiceType.D6);
 
-        List<DiceResult> results = new ArrayList<>();
+        List<DiceGroupResult> results = new ArrayList<>();
         results.add(groupResult);
 
         DiceRollResult result = new DiceRollResult(results);
@@ -71,7 +71,7 @@ public class DiceRollResultTest {
 
     @Test
     void shouldRejectAccessorListModification() {
-        DiceResult groupResult = new DiceResult(
+        DiceGroupResult groupResult = new DiceGroupResult(
                 new int[]{3, 5}, 0,DiceType.D6);
 
         DiceRollResult result = new DiceRollResult(

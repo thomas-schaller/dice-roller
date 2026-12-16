@@ -19,7 +19,7 @@ public class DiceGroupTest {
         when(dice.roll()).thenReturn(3,2,5);
         when(dice.getDiceType()).thenReturn(DiceType.D8);
         DiceGroup diceGroup = new DiceGroup(dice, 3);
-        DiceResult result = diceGroup.roll();
+        DiceGroupResult result = diceGroup.roll();
 
         assertArrayEquals(new int[]{3, 2, 5},result.results());
         assertEquals(10,result.sum());
@@ -54,7 +54,7 @@ public class DiceGroupTest {
         when(dice.getDiceType()).thenReturn(DiceType.D8);
         DiceGroup diceGroup = new DiceGroup(dice, 3, modifier);
 
-        DiceResult result = diceGroup.roll();
+        DiceGroupResult result = diceGroup.roll();
 
         assertArrayEquals(new int[]{3, 2, 5}, result.results());
         assertEquals(modifier, result.modifier());

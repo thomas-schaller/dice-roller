@@ -7,11 +7,11 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public class DiceResultTest {
+public class DiceGroupResultTest {
     @Test
     void verifyEquality() {
-        DiceResult result1 = new DiceResult(new int []{1,2,3},0,DiceType.D6);
-        DiceResult result2 = new DiceResult(new int[]{1,2,3},0,DiceType.D6);
+        DiceGroupResult result1 = new DiceGroupResult(new int []{1,2,3},0,DiceType.D6);
+        DiceGroupResult result2 = new DiceGroupResult(new int[]{1,2,3},0,DiceType.D6);
         Assertions.assertEquals(result1, result2);
     }
 
@@ -20,7 +20,7 @@ public class DiceResultTest {
     void shouldRejectNullArray() {
         assertThrows(
                 NullPointerException.class,
-                () -> new DiceResult(null,0,DiceType.D6)
+                () -> new DiceGroupResult(null,0,DiceType.D6)
         );
     }
 
@@ -28,7 +28,7 @@ public class DiceResultTest {
         void shouldRejectNegativeResults() {
         assertThrows(
                 IllegalArgumentException.class,
-                () -> new DiceResult(new int[]{ 1,-2,3},0,DiceType.D6)
+                () -> new DiceGroupResult(new int[]{ 1,-2,3},0,DiceType.D6)
         );
     }
 
@@ -36,7 +36,7 @@ public class DiceResultTest {
 void shouldRejectZeroResults() {
     assertThrows(
             IllegalArgumentException.class,
-            () -> new DiceResult(new int[]{ 2,0,3},0,DiceType.D6)
+            () -> new DiceGroupResult(new int[]{ 2,0,3},0,DiceType.D6)
     );
 }
 
@@ -44,45 +44,45 @@ void shouldRejectZeroResults() {
     void shouldRejectEmptyArray() {
         assertThrows(
                 IllegalArgumentException.class,
-                () -> new DiceResult(new int[]{},0,DiceType.D6)
+                () -> new DiceGroupResult(new int[]{},0,DiceType.D6)
         );
     }
 
     @Test
     void shouldNotBeEqualWhenOccurrencesAreDifferent() {
-        DiceResult result1 = new DiceResult(new int[]{1, 1, 2},0,DiceType.D6);
-        DiceResult result2 = new DiceResult(new int[]{1, 2, 2},0,DiceType.D6);
+        DiceGroupResult result1 = new DiceGroupResult(new int[]{1, 1, 2},0,DiceType.D6);
+        DiceGroupResult result2 = new DiceGroupResult(new int[]{1, 2, 2},0,DiceType.D6);
 
         Assertions.assertNotEquals(result1, result2);
     }
 
     @Test
     void shouldBeEqualRegardlessOfResultsOrder() {
-        DiceResult result1 = new DiceResult(new int[]{1, 2, 3},0,DiceType.D6);
-        DiceResult result2 = new DiceResult(new int[]{3, 2, 1},0,DiceType.D6);
+        DiceGroupResult result1 = new DiceGroupResult(new int[]{1, 2, 3},0,DiceType.D6);
+        DiceGroupResult result2 = new DiceGroupResult(new int[]{3, 2, 1},0,DiceType.D6);
 
         Assertions.assertEquals(result1, result2);
     }
 
     @Test
     void shouldCalculateSumOfResults() {
-        DiceResult result = new DiceResult(new int[]{3, 2, 5},0,DiceType.D6);
+        DiceGroupResult result = new DiceGroupResult(new int[]{3, 2, 5},0,DiceType.D6);
 
         Assertions.assertEquals(10, result.sum());
     }
 
     @Test
     void shouldNotBeEqualWhenOnlySumIsIdentical() {
-        DiceResult result1 = new DiceResult(new int[]{1, 2, 3},0,DiceType.D6);
-        DiceResult result2 = new DiceResult(new int[]{2, 2, 2},0,DiceType.D6);
+        DiceGroupResult result1 = new DiceGroupResult(new int[]{1, 2, 3},0,DiceType.D6);
+        DiceGroupResult result2 = new DiceGroupResult(new int[]{2, 2, 2},0,DiceType.D6);
 
         Assertions.assertNotEquals(result1, result2);
     }
 
     @Test
     void shouldHaveSameHashCodeRegardlessOfResultsOrder() {
-        DiceResult result1 = new DiceResult(new int[]{1, 2, 3},3,DiceType.D6);
-        DiceResult result2 = new DiceResult(new int[]{3, 2, 1},3,DiceType.D6);
+        DiceGroupResult result1 = new DiceGroupResult(new int[]{1, 2, 3},3,DiceType.D6);
+        DiceGroupResult result2 = new DiceGroupResult(new int[]{3, 2, 1},3,DiceType.D6);
 
         Assertions.assertEquals(result1.hashCode(), result2.hashCode());
     }
@@ -90,7 +90,7 @@ void shouldRejectZeroResults() {
     @Test
     void shouldProtectResultsFromConstructorArrayModification() {
         int[] values = {1, 2, 3};
-        DiceResult result = new DiceResult(values,0,DiceType.D6);
+        DiceGroupResult result = new DiceGroupResult(values,0,DiceType.D6);
 
         values[0] = 6;
 
@@ -100,7 +100,7 @@ void shouldRejectZeroResults() {
 
     @Test
     void shouldProtectResultsFromAccessorArrayModification() {
-        DiceResult result = new DiceResult(new int[]{1, 2, 3},0,DiceType.D6);
+        DiceGroupResult result = new DiceGroupResult(new int[]{1, 2, 3},0,DiceType.D6);
 
         result.results()[0] = 6;
 
@@ -110,8 +110,8 @@ void shouldRejectZeroResults() {
 
     @Test
     void shouldNotBeEqualWhenModifiersAreDifferent() {
-        DiceResult result1 = new DiceResult(new int[]{1, 2, 3}, 2,DiceType.D6);
-        DiceResult result2 = new DiceResult(new int[]{1, 2, 3}, -2,DiceType.D6);
+        DiceGroupResult result1 = new DiceGroupResult(new int[]{1, 2, 3}, 2,DiceType.D6);
+        DiceGroupResult result2 = new DiceGroupResult(new int[]{1, 2, 3}, -2,DiceType.D6);
 
         Assertions.assertNotEquals(result1, result2);
     }
@@ -125,7 +125,7 @@ void shouldRejectZeroResults() {
             "-12, -2"
     })
     void shouldCalculateTotalWithModifier(int modifier, int expectedTotal) {
-        DiceResult result = new DiceResult(new int[]{3, 2, 5}, modifier,DiceType.D6);
+        DiceGroupResult result = new DiceGroupResult(new int[]{3, 2, 5}, modifier,DiceType.D6);
 
         Assertions.assertEquals(10, result.sum());
         Assertions.assertEquals(expectedTotal, result.total());

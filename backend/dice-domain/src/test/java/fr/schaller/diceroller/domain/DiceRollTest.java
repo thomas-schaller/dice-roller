@@ -16,10 +16,10 @@ public class DiceRollTest {
         DiceGroup group1 = mock(DiceGroup.class);
         DiceGroup group2 = mock(DiceGroup.class);
 
-        DiceResult result1 = new DiceResult(
+        DiceGroupResult result1 = new DiceGroupResult(
                 new int[]{3, 2, 5}, 2,DiceType.D6);
 
-        DiceResult result2 = new DiceResult(
+        DiceGroupResult result2 = new DiceGroupResult(
                 new int[]{7, 4}, -1,DiceType.D8);
 
         when(group1.roll()).thenReturn(result1);
@@ -69,7 +69,7 @@ public class DiceRollTest {
     @Test
     void shouldRollSingleDiceGroup() {
         DiceGroup group = mock(DiceGroup.class);
-        DiceResult groupResult = new DiceResult(
+        DiceGroupResult groupResult = new DiceGroupResult(
                 new int[]{3, 5}, 2,DiceType.D6);
 
         when(group.roll()).thenReturn(groupResult);
@@ -86,7 +86,7 @@ public class DiceRollTest {
     @Test
     void shouldProtectGroupsFromConstructorListModification() {
         DiceGroup group = mock(DiceGroup.class);
-        DiceResult groupResult = new DiceResult(
+        DiceGroupResult groupResult = new DiceGroupResult(
                 new int[]{3, 5}, 2,DiceType.D6);
 
         when(group.roll()).thenReturn(groupResult);

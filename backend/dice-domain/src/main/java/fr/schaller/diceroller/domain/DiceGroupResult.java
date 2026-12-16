@@ -3,9 +3,9 @@ package fr.schaller.diceroller.domain;
 import java.util.Arrays;
 import java.util.Objects;
 
-public record DiceResult(int[] results,int modifier,DiceType type) {
+public record DiceGroupResult(int[] results, int modifier, DiceType type) {
 
-    public DiceResult
+    public DiceGroupResult
     {
         Objects.requireNonNull(results,"les résultats ne doivent pas être null");
         Objects.requireNonNull(type,"le type de dé ne doit pas être null");
@@ -30,7 +30,7 @@ public record DiceResult(int[] results,int modifier,DiceType type) {
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        DiceResult that = (DiceResult) o;
+        DiceGroupResult that = (DiceGroupResult) o;
         return this.modifier == that.modifier && Arrays.equals(sortedResults(), that.sortedResults());
     }
 

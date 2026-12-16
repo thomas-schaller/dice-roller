@@ -19,12 +19,12 @@ public class DiceGroup {
         this.modifier=modifier;
     }
 
-    public DiceResult roll() {
+    public DiceGroupResult roll() {
         int [] results = new int[quantity];
         for (int i=0; i<quantity;i++)
         {
             results[i]=dice.roll();
         }
-        return new DiceResult(results,modifier,dice.getDiceType());
+        return new DiceGroupResult(results,modifier,dice.getDiceType());
     }
 }
