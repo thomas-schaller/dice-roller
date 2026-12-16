@@ -5,10 +5,10 @@ import java.util.Objects;
 
 public class DiceExpression {
     private final List<DiceGroup> diceGroups;
-
+    public static final int MAX_GROUP = 20;
     public DiceExpression(List<DiceGroup> groups) {
         Objects.requireNonNull(groups,"la liste des groupes de dé ne doit pas etre nulle");
-        if (groups.isEmpty()){
+        if (groups.isEmpty() || groups.size() > MAX_GROUP){
             throw new IllegalArgumentException("la liste de DiceGroup ne doit pas etre vide");
         }
         diceGroups= List.copyOf(groups);

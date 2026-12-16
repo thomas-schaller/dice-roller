@@ -2,6 +2,8 @@ package fr.schaller.diceroller.domain;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -154,5 +156,20 @@ public class DiceExpressionTest {
         DiceExpression second = new DiceExpression(List.of(
                 group(DiceType.D6, 3, 2), group(DiceType.D8, 2, -1)));
         Assertions.assertEquals(first.hashCode(), second.hashCode());
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {21, 1000})
+    void shouldRejectExcessiveQuantity(int quantity) {
+        List<DiceGroup> groups= new ArrayList<>();
+        for (int i=0;i<quantity;i++)
+        {
+            groups.add(group(DiceType.D6,5,0));
+        }
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new DiceExpression(groups)
+        );
     }
 }
