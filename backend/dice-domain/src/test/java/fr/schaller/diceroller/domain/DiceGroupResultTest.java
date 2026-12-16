@@ -137,4 +137,17 @@ void shouldRejectZeroResults() {
         Assertions.assertEquals(10, result.sum());
         Assertions.assertEquals(expectedTotal, result.total());
     }
+
+    @Test
+    void shouldRejectResultsGreaterThanDiceFaces() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new DiceGroupResult(
+                        new int[]{3, 7, 5},
+                        0,
+                        DiceType.D6
+                )
+        );
+    }
+
 }

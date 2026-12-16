@@ -12,7 +12,7 @@ public record DiceGroupResult(int[] results, int modifier, DiceType type) {
         if (results.length < 1){
             throw new IllegalArgumentException("Il doit avoir au moins un résultat");
         }
-        if (Arrays.stream(results).anyMatch(i -> i<= 0))
+        if (Arrays.stream(results).anyMatch(i -> i<= 0 || i > type.getFaces()))
         {
             throw new IllegalArgumentException("les résultats ne doivent pas être inférieur ou égal à 0");
         }
