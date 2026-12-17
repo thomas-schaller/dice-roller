@@ -8,7 +8,6 @@ Le POM parent `dice-parent` (0.1.0-SNAPSHOT) cible Java 17 et UTF-8. Il déclare
 | --- | --- | --- |
 | dice-domain | Modèle métier et lancer | Implémenté |
 | dice-application | Commandes, port entrant et orchestration du lancer | Implémenté |
-| dice-adapter-random | Adaptateur aléatoire éventuel | Squelette, nécessité à confirmer |
 | dice-adapter-rest | API REST | Squelette |
 | dice-adapter-persistence | Historique éventuel | Squelette, hors V1 |
 | dice-bootstrap | Assemblage Spring Boot | Squelette |
@@ -38,4 +37,4 @@ Le module dépend uniquement de dice-domain et du JDK en production. Le port ent
 
 Les tests applicatifs comprennent 19 méthodes, soit 22 exécutions attendues avec les quatre valeurs du test paramétré. Ils couvrent les commandes, l'immutabilité, les lancers simples et multiples, les modificateurs, la propagation des erreurs et l'absence de tirage sur une commande invalide. Seul le générateur est mocké dans les tests de lancer ; les objets métier sont réels. La suite Maven a été confirmée verte par le développeur avant cette mise à jour documentaire.
 
-Le choix du générateur de production, notamment sa sûreté en concurrence côté REST, reste à définir dans l'assemblage. Aucun framework n'est requis dans la couche application.
+Le générateur de production sera fourni directement par l'assemblage serveur ou Android, sans module adaptateur aléatoire dédié. Le choix de son implémentation, notamment sa sûreté en concurrence côté REST, reste à définir. Aucun framework n'est requis dans la couche application.

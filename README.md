@@ -13,6 +13,7 @@ Le module Java 17 `dice-domain` implémente les dés standard, les groupes, les 
 - [Diagrammes de séquence](documentation/architecture/sequences.md)
 - [Compilation et tests Maven](backend/README.md)
 - [ADR 0001 — Résultat avant animation](documentation/adr/0001-resultat-avant-animation.md)
+- [ADR 0002 — Injection directe du générateur JDK](documentation/adr/0002-injection-generateur-jdk.md)
 - [Contrat OpenAPI proposé](documentation/openapi/dice-roller.yaml)
 
 ## Développement

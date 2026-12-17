@@ -53,6 +53,6 @@ flowchart TD
 
 Le port entrant reçoit une commande applicative et retourne le résultat du domaine. Le service construit les objets métier et leur transmet le générateur injecté. Les règles métier restent dans dice-domain. Les deux modules ne dépendent ni de Spring, ni de Jackson, ni du SDK Android.
 
-Le choix du générateur de production et la nécessité d'un adaptateur aléatoire spécifique restent à confirmer. Aucun RandomNumberPort personnalisé n'est implémenté. Pour REST, le générateur fourni devra être compatible avec les appels concurrents.
+Le générateur de production sera fourni directement par dice-bootstrap côté serveur et par l'assemblage du plugin côté Android. Aucun module adaptateur aléatoire dédié n'est nécessaire. Le choix de l'implémentation reste à confirmer. Aucun RandomNumberPort personnalisé n'est implémenté. Pour REST, le générateur fourni devra être compatible avec les appels concurrents.
 
 Sur le serveur, dice-bootstrap assemblera les composants Spring Boot. Sur Android, le plugin Capacitor utilisera le domaine et la couche application sans serveur local. La compatibilité des API Java avec Android reste à vérifier. L'historique est facultatif et hors V1.

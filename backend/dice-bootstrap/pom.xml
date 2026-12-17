@@ -14,10 +14,6 @@
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>dice-adapter-random</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>${project.groupId}</groupId>
       <artifactId>dice-adapter-persistence</artifactId>
     </dependency>
   </dependencies>

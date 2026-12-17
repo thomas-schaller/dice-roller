@@ -17,7 +17,6 @@
   <modules>
     <module>dice-domain</module>
     <module>dice-application</module>
-    <module>dice-adapter-random</module>
     <module>dice-adapter-rest</module>
     <module>dice-adapter-persistence</module>
     <module>dice-bootstrap</module>
@@ -34,11 +33,6 @@
       <dependency>
         <groupId>${project.groupId}</groupId>
         <artifactId>dice-application</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>${project.groupId}</groupId>
-        <artifactId>dice-adapter-random</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
