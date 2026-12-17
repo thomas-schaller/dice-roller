@@ -29,7 +29,7 @@ class DiceExpressionRestMapperTest {
     }
 
     @Test
-    void shouldMapDoubleDiceGroupToCommand() {
+    void shouldMapMultipleDiceGroupsToCommand() {
         DiceExpressionRestMapper mapper = new DiceExpressionRestMapper();
 
 
