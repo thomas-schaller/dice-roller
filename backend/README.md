@@ -2,17 +2,17 @@
 
 ## Réacteur
 
-Le POM parent `dice-parent` (0.1.0-SNAPSHOT) cible Java 17 et UTF-8. Il déclare les modules suivants :
+Le POM parent `dice-parent` (0.1.0-SNAPSHOT) cible Java 25 par défaut et UTF-8 ; dice-domain et dice-application surchargent la cible à Java 17. Il déclare les modules suivants :
 
 | Module | Responsabilité | État |
 | --- | --- | --- |
 | dice-domain | Modèle métier et lancer | Implémenté |
 | dice-application | Commandes, port entrant et orchestration du lancer | Implémenté |
-| dice-adapter-rest | API REST | Squelette |
+| dice-adapter-rest | API REST | Classes initialisées, sans comportement |
 | dice-adapter-persistence | Historique éventuel | Squelette, hors V1 |
 | dice-bootstrap | Assemblage Spring Boot | Squelette |
 
-Le domaine utilise uniquement le JDK en production. JUnit Jupiter 5.13.4, Mockito 5.20.0 (core et intégration Jupiter) sont déclarés avec la portée test. Surefire 3.5.4 exécute les tests ; le compilateur Maven est en version 3.13.0.
+Le domaine utilise uniquement le JDK en production. JUnit Jupiter et Mockito (versions gérées par le BOM Spring Boot 4.2.0) sont déclarés avec la portée test. Surefire 3.5.4 exécute les tests ; le compilateur Maven est en version 3.14.1.
 
 ## Commandes depuis la racine
 
@@ -38,3 +38,12 @@ Le module dépend uniquement de dice-domain et du JDK en production. Le port ent
 Les tests applicatifs comprennent 19 méthodes, soit 22 exécutions attendues avec les quatre valeurs du test paramétré. Ils couvrent les commandes, l'immutabilité, les lancers simples et multiples, les modificateurs, la propagation des erreurs et l'absence de tirage sur une commande invalide. Seul le générateur est mocké dans les tests de lancer ; les objets métier sont réels. La suite Maven a été confirmée verte par le développeur avant cette mise à jour documentaire.
 
 Le générateur de production sera fourni directement par l'assemblage serveur ou Android, sans module adaptateur aléatoire dédié. Le choix de son implémentation, notamment sa sûreté en concurrence côté REST, reste à définir. Aucun framework n'est requis dans la couche application.
+
+## Initialisation REST
+
+Le build complet utilise un JDK 25. Les modules partagés utilisent --release 17. Le BOM Spring Boot 4.2.0 est importé dans le dependencyManagement parent ; il gère également les versions cohérentes de JUnit et Mockito. Le module REST déclare spring-boot-starter-webmvc et spring-boot-starter-webmvc-test (test). Les classes et records REST sont vides pour démarrer le TDD. Aucun serveur exécutable ni configuration Spring Boot n'est encore créé.
+
+```bash
+mvn -version
+mvn -f backend/pom.xml -pl dice-adapter-rest -am test
+```

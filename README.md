@@ -18,7 +18,7 @@ Le module Java 17 `dice-domain` implémente les dés standard, les groupes, les 
 
 ## Développement
 
-Prérequis : JDK 17 et Maven. Depuis la racine :
+Prérequis : JDK 25 et Maven. Les modules partagés restent compilés pour Java 17. Depuis la racine :
 
 ```bash
 mvn -f backend/pom.xml -pl dice-domain test

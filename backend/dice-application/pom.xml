@@ -7,6 +7,10 @@
   </parent>
   <artifactId>dice-application</artifactId>
 
+  <properties>
+    <maven.compiler.release>${java.shared.version}</maven.compiler.release>
+  </properties>
+
   <dependencies>
     <dependency>
       <groupId>${project.groupId}</groupId>
