@@ -27,4 +27,24 @@ class DiceExpressionRestMapperTest {
 
         Assertions.assertEquals(expected, result);
     }
+
+    @Test
+    void shouldMapDoubleDiceGroupToCommand() {
+        DiceExpressionRestMapper mapper = new DiceExpressionRestMapper();
+
+
+        DiceExpressionRequest request = new DiceExpressionRequest(
+                List.of(new DiceGroupRequest(6, 3, 2),
+                        new DiceGroupRequest(8, 2, -2))
+        );
+
+        DiceExpressionCommand expected = new DiceExpressionCommand(
+                List.of(new DiceGroupCommand(DiceType.D6, 3, 2),
+                        new DiceGroupCommand(DiceType.D8, 2, -2))
+        );
+
+        DiceExpressionCommand result = mapper.toCommand(request);
+
+        Assertions.assertEquals(expected, result);
+    }
 }
