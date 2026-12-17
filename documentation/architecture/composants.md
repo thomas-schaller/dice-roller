@@ -22,26 +22,37 @@ Le projet `dice-contracts` porte les deux ports TypeScript, les jetons d’injec
 
 ## Moteur Java
 
-Le domaine est implémenté ; les autres composants du diagramme représentent la cible à concevoir.
+Le domaine et la couche application sont implémentés. Les adaptateurs et l'assemblage représentent la cible.
 
 ```mermaid
 flowchart TD
     W["dice-adapter-rest (prévu)"] --> I
     P["android/dice-plugin (prévu)"] --> I
-    subgraph APP["dice-application (prévu)"]
-        I["Port entrant à définir"] --> S["Service de lancer"]
+    subgraph APP["dice-application (implémenté)"]
+        I["DiceExpressionUseCase"]
+        S["DiceExpressionService"] -. implémente .-> I
+        I --> C["DiceExpressionCommand"]
+        C --> GC["DiceGroupCommand"]
+        S --> C
     end
     S --> E
+    S --> G
+    S --> D
     subgraph DOM["dice-domain (implémenté)"]
         E["DiceExpression"] --> G["DiceGroup"]
         G --> D["Dice"]
-        D --> R["RandomGenerator (JDK)"]
         E --> ER["DiceExpressionResult"]
         G --> GR["DiceGroupResult"]
     end
-    B["Assemblage serveur ou Android (prévu)"] -. injection .-> D
+    I --> ER
+    S --> R["RandomGenerator (JDK)"]
+    D --> R
+    B["Assemblage serveur ou Android (prévu)"] -. injection .-> S
+    B -. fournit .-> R
 ```
 
-Le domaine ne dépend ni de Spring, ni de Jackson, ni du SDK Android. RandomGenerator est une interface du JDK injectée dans Dice. La nécessité d'un adaptateur aléatoire spécifique reste à confirmer ; aucun RandomNumberPort personnalisé n'est implémenté.
+Le port entrant reçoit une commande applicative et retourne le résultat du domaine. Le service construit les objets métier et leur transmet le générateur injecté. Les règles métier restent dans dice-domain. Les deux modules ne dépendent ni de Spring, ni de Jackson, ni du SDK Android.
+
+Le choix du générateur de production et la nécessité d'un adaptateur aléatoire spécifique restent à confirmer. Aucun RandomNumberPort personnalisé n'est implémenté. Pour REST, le générateur fourni devra être compatible avec les appels concurrents.
 
 Sur le serveur, dice-bootstrap assemblera les composants Spring Boot. Sur Android, le plugin Capacitor utilisera le domaine et la couche application sans serveur local. La compatibilité des API Java avec Android reste à vérifier. L'historique est facultatif et hors V1.

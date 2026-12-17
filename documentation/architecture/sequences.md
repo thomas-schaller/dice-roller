@@ -1,6 +1,6 @@
 # Séquences de lancer
 
-Les séquences d'intégration Web et Android ci-dessous sont des cibles, non des fonctionnalités déjà implémentées.
+Les séquences d'intégration Web et Android ci-dessous sont des cibles. Les séquences du domaine et de la couche application décrivent le code implémenté.
 
 ## Test depuis une application Angular
 
@@ -12,12 +12,12 @@ sequenceDiagram
     participant U as DiceRollerComponent
     participant A as Adaptateur HTTP
     participant C as Contrôleur REST
-    participant M as RollDiceUseCase
+    participant M as DiceExpressionUseCase
     H->>U: request = 1d20 + 4, mode préconfiguré
     U->>U: Clic et verrouillage du bouton
     U->>A: roll(request)
     A->>C: POST /api/v1/rolls
-    C->>M: roll(expression)
+    C->>M: roll(DiceExpressionCommand)
     M-->>C: Face 16, bonus 4, total 20
     C-->>A: 200 RollResult
     A-->>U: RollResult
@@ -41,12 +41,12 @@ sequenceDiagram
     participant U as dice-app et dice-ui
     participant A as Adaptateur Capacitor
     participant P as DicePlugin
-    participant S as RollDiceService
+    participant S as DiceExpressionService
     participant E as DiceExpression
     participant R as RandomGenerator
     U->>A: roll(2d6)
     A->>P: DicePlugin.roll(request)
-    P->>S: roll(expression)
+    P->>S: roll(DiceExpressionCommand)
     S->>E: roll()
     Note over E,R: DiceGroup et Dice effectuent les tirages
     E-->>S: DiceExpressionResult
@@ -109,3 +109,43 @@ sequenceDiagram
     ER-->>E: DiceExpressionResult
     Note over ER,GR: total() additionne les totaux des groupes à la demande
 ```
+
+## Cas d'utilisation applicatif (implémenté)
+
+```mermaid
+sequenceDiagram
+    participant A as Appelant du port entrant
+    participant S as DiceExpressionService
+    participant D as Dice
+    participant G as DiceGroup
+    participant E as DiceExpression
+    participant R as RandomGenerator
+    Note over S,R: Générateur fourni au constructeur du service
+    A->>S: roll(DiceExpressionCommand)
+    loop Pour chaque commande de groupe dans l'ordre
+        S->>D: new(randomGenerator, type)
+        S->>G: new(dice, quantity, modifier)
+    end
+    S->>E: new(liste des groupes)
+    S->>E: roll()
+    Note over E,R: Tirages via DiceGroup et Dice (voir séquence domaine)
+    E-->>S: DiceExpressionResult
+    S-->>A: DiceExpressionResult
+```
+
+## Commande invalide (implémenté)
+
+```mermaid
+sequenceDiagram
+    participant A as Appelant
+    participant S as DiceExpressionService
+    participant M as Constructeurs du domaine
+    participant R as RandomGenerator
+    A->>S: roll(commande invalide)
+    S->>M: Construire les dés, groupes et expression
+    M-->>S: NullPointerException ou IllegalArgumentException
+    S-->>A: Propagation de l'exception
+    Note over S,R: Aucun appel au générateur
+```
+
+Une liste nulle ou contenant un élément nul est rejetée dès la construction de DiceExpressionCommand. Une commande nulle est rejetée dans le service avant tout tirage. Les futurs adaptateurs devront traduire ces erreurs selon leur contrat de transport.

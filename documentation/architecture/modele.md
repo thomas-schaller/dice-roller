@@ -86,6 +86,49 @@ Les valeurs individuelles restent dans l'ordre du tirage pour l'animation. Deux 
 | 1D4 - 3 | [1] | -2 |
 | 1D100 | [100] | 100 |
 
-## Couche application (à concevoir)
+## Couche application (implémentée)
 
-Le cas d'utilisation de lancer orchestrera la création de l'expression et son exécution. Le contrat du port entrant, la fabrique éventuelle, la fourniture du RandomGenerator et un éventuel identifiant de lancer restent à valider. Aucun UUID ni modificateur global n'existe dans le domaine actuel.
+```mermaid
+classDiagram
+    class DiceExpressionUseCase {
+        <<interface>>
+        +roll(DiceExpressionCommand command) DiceExpressionResult
+    }
+    class DiceExpressionService {
+        -RandomGenerator randomGenerator
+        +DiceExpressionService(RandomGenerator randomGenerator)
+        +roll(DiceExpressionCommand command) DiceExpressionResult
+        -toDiceGroup(DiceGroupCommand command) DiceGroup
+    }
+    class DiceExpressionCommand {
+        <<record>>
+        +groups() List~DiceGroupCommand~
+    }
+    class DiceGroupCommand {
+        <<record>>
+        +type() DiceType
+        +quantity() int
+        +modifier() int
+    }
+    class DiceExpression
+    class DiceGroup
+    class Dice
+    class DiceType
+    class DiceExpressionResult
+    class RandomGenerator {
+        <<interface>>
+    }
+    DiceExpressionService ..|> DiceExpressionUseCase
+    DiceExpressionUseCase ..> DiceExpressionCommand
+    DiceExpressionUseCase ..> DiceExpressionResult
+    DiceExpressionCommand "1" --> "0..*" DiceGroupCommand : liste ordonnée
+    DiceGroupCommand --> DiceType
+    DiceExpressionService --> RandomGenerator : injecté
+    DiceExpressionService ..> DiceExpression : construit
+    DiceExpressionService ..> DiceGroup : construit
+    DiceExpressionService ..> Dice : construit
+```
+
+Les commandes sont des records. DiceExpressionCommand effectue une copie défensive de sa liste avec List.copyOf, qui rejette les listes et éléments nuls. Son égalité est structurelle et ordonnée ; DiceGroupCommand utilise l'égalité des trois composants du record. Les contraintes métier (type obligatoire, quantité, nombre de groupes) sont vérifiées par les objets du domaine lors de leur construction, pas dupliquées dans les commandes.
+
+DiceExpressionService rejette un générateur nul à la construction. Une commande nulle est rejetée lors de son utilisation. Le service construit tous les groupes et l'expression avant le premier tirage ; une commande invalide ne consomme donc aucune valeur aléatoire. Les exceptions du domaine sont propagées sans transformation. Aucun UUID ni modificateur global n'existe dans le modèle actuel.

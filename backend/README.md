@@ -7,7 +7,7 @@ Le POM parent `dice-parent` (0.1.0-SNAPSHOT) cible Java 17 et UTF-8. Il déclare
 | Module | Responsabilité | État |
 | --- | --- | --- |
 | dice-domain | Modèle métier et lancer | Implémenté |
-| dice-application | Cas d'utilisation | À concevoir |
+| dice-application | Commandes, port entrant et orchestration du lancer | Implémenté |
 | dice-adapter-random | Adaptateur aléatoire éventuel | Squelette, nécessité à confirmer |
 | dice-adapter-rest | API REST | Squelette |
 | dice-adapter-persistence | Historique éventuel | Squelette, hors V1 |
@@ -20,13 +20,22 @@ Le domaine utilise uniquement le JDK en production. JUnit Jupiter 5.13.4, Mockit
 ```bash
 mvn -f backend/pom.xml validate
 mvn -f backend/pom.xml -pl dice-domain test
+mvn -f backend/pom.xml -pl dice-application -am test
 mvn -f backend/pom.xml -pl dice-domain -am clean verify
 mvn -f backend/pom.xml clean verify
 mvn -f backend/pom.xml -pl dice-domain -am install
 ```
 
-Respectivement : validation du réacteur, tests du domaine, vérification du domaine et de ses dépendances du réacteur, vérification complète, installation locale des artefacts. `-pl` sélectionne un module ; `-am` ajoute ses dépendances du réacteur. Les rapports Surefire se trouvent dans `dice-domain/target/surefire-reports` sous backend.
+Respectivement : validation du réacteur, tests du domaine, tests de l'application et du domaine, vérification du domaine et de ses dépendances du réacteur, vérification complète, installation locale des artefacts. `-pl` sélectionne un module ; `-am` ajoute ses dépendances du réacteur. Les rapports Surefire se trouvent dans `dice-domain/target/surefire-reports` et `dice-application/target/surefire-reports` sous backend.
 
 Les tests du domaine sont déterministes : le RandomGenerator est injecté et mocké lorsque nécessaire. Un test de collaboration du domaine peut être exécuté par Surefire s'il suit la convention *Test. Les tests de caractérisation déjà GREEN ne nécessitent pas de fabriquer artificiellement une phase RED.
 
 La compatibilité de RandomGenerator et des autres API Java 17 avec Android reste à vérifier avant de fixer la version Android minimale. Les versions des modules internes et des bibliothèques de test sont centralisées dans dependencyManagement du POM parent. Les modules déclarent uniquement les dépendances nécessaires, sans version. Les versions des plugins Compiler et Surefire sont centralisées dans pluginManagement et les plugins sont déclarés dans le build parent. Dice-domain et dice-application déclarent JUnit et Mockito avec la portée test.
+
+## Couche application V1
+
+Le module dépend uniquement de dice-domain et du JDK en production. Le port entrant DiceExpressionUseCase expose roll(DiceExpressionCommand) et retourne DiceExpressionResult. DiceExpressionService reçoit un RandomGenerator par constructeur et construit tous les groupes avant de lancer l'expression.
+
+Les tests applicatifs comprennent 19 méthodes, soit 22 exécutions attendues avec les quatre valeurs du test paramétré. Ils couvrent les commandes, l'immutabilité, les lancers simples et multiples, les modificateurs, la propagation des erreurs et l'absence de tirage sur une commande invalide. Seul le générateur est mocké dans les tests de lancer ; les objets métier sont réels. La suite Maven a été confirmée verte par le développeur avant cette mise à jour documentaire.
+
+Le choix du générateur de production, notamment sa sûreté en concurrence côté REST, reste à définir dans l'assemblage. Aucun framework n'est requis dans la couche application.
