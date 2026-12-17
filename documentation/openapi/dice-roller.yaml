@@ -27,8 +27,8 @@ paths:
                 $ref: '#/components/schemas/RollResult'
               example:
                 groups:
-                  - {faces: 6, values: [3, 2, 5], modifier: 2, subtotal: 10, total: 12}
-                  - {faces: 8, values: [7, 4], modifier: -1, subtotal: 11, total: 10}
+                  - {faces: 6, values: [3, 2, 5], modifier: 2, total: 12}
+                  - {faces: 8, values: [7, 4], modifier: -1, total: 10}
                 total: 22
         '400':
           description: Demande invalide
@@ -63,7 +63,7 @@ components:
           maxItems: 20
           items:
             type: object
-            required: [faces, values, modifier, subtotal, total]
+            required: [faces, values, modifier, total]
             properties:
               faces:
                 $ref: '#/components/schemas/DiceFaces'
@@ -74,6 +74,5 @@ components:
                 description: Valeurs ordonnées, chacune entre 1 et faces inclus. La borne dépendante du type est vérifiée par le domaine.
                 items: {type: integer, minimum: 1, maximum: 100}
               modifier: {type: integer, format: int32}
-              subtotal: {type: integer, format: int64, description: Somme brute des valeurs}
               total: {type: integer, format: int64, description: Somme brute plus modificateur}
         total: {type: integer, format: int64, description: Somme des totaux des groupes}
