@@ -52,4 +52,64 @@ class DiceExpressionServiceTest {
         Assertions.assertThrows(NullPointerException.class,
                 () -> new DiceExpressionService(null));
     }
+
+    @Test
+    void roll3D6(){
+        RandomGenerator generator = mock(RandomGenerator.class);
+        when(generator.nextInt(1, 7)).thenReturn(5,3,2);
+        DiceExpressionUseCase useCase = new DiceExpressionService(generator);
+        DiceExpressionCommand command = new DiceExpressionCommand(
+                List.of(new DiceGroupCommand(DiceType.D6, 3, 0)));
+        DiceExpressionResult result = useCase.roll(command);
+        Assertions.assertEquals(DiceType.D6, result.results().get(0).type());
+        Assertions.assertArrayEquals(new int[]{5,3,2}, result.results().get(0).results());
+        Assertions.assertEquals(10L, result.total());
+        verify(generator,times(3)).nextInt(1, 7);
+    }
+
+    @Test
+    void roll3D6WithPositiveModifier(){
+        RandomGenerator generator = mock(RandomGenerator.class);
+        when(generator.nextInt(1, 7)).thenReturn(5,3,2);
+        DiceExpressionUseCase useCase = new DiceExpressionService(generator);
+        DiceExpressionCommand command = new DiceExpressionCommand(
+                List.of(new DiceGroupCommand(DiceType.D6, 3, 2)));
+        DiceExpressionResult result = useCase.roll(command);
+        Assertions.assertEquals(DiceType.D6, result.results().get(0).type());
+        Assertions.assertArrayEquals(new int[]{5,3,2}, result.results().get(0).results());
+        Assertions.assertEquals(12L, result.total());
+        verify(generator,times(3)).nextInt(1, 7);
+    }
+
+    @Test
+    void roll3D6WithNegativeModifier(){
+        RandomGenerator generator = mock(RandomGenerator.class);
+        when(generator.nextInt(1, 7)).thenReturn(5,3,2);
+        DiceExpressionUseCase useCase = new DiceExpressionService(generator);
+        DiceExpressionCommand command = new DiceExpressionCommand(
+                List.of(new DiceGroupCommand(DiceType.D6, 3, -2)));
+        DiceExpressionResult result = useCase.roll(command);
+        Assertions.assertEquals(DiceType.D6, result.results().get(0).type());
+        Assertions.assertArrayEquals(new int[]{5,3,2}, result.results().get(0).results());
+        Assertions.assertEquals(8L, result.total());
+        verify(generator,times(3)).nextInt(1, 7);
+    }
+
+    @Test
+    void rollMultipleDiceGroups(){
+        RandomGenerator generator = mock(RandomGenerator.class);
+        when(generator.nextInt(1, 7)).thenReturn(5,3,2);
+        when(generator.nextInt(1, 9)).thenReturn(7,4);
+        DiceExpressionUseCase useCase = new DiceExpressionService(generator);
+        DiceExpressionCommand command = new DiceExpressionCommand(
+                List.of(new DiceGroupCommand(DiceType.D6, 3, 2),
+                        new DiceGroupCommand(DiceType.D8, 2, -1)));
+        DiceExpressionResult result = useCase.roll(command);
+        Assertions.assertEquals(DiceType.D6, result.results().get(0).type());
+        Assertions.assertArrayEquals(new int[]{5,3,2}, result.results().get(0).results());
+        Assertions.assertArrayEquals(new int[]{7,4}, result.results().get(1).results());
+        Assertions.assertEquals(22L, result.total());
+        verify(generator,times(3)).nextInt(1, 7);
+        verify(generator,times(2)).nextInt(1, 9);
+    }
 }
