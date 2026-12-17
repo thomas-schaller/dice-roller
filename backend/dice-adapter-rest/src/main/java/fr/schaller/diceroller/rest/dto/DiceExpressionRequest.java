@@ -1,4 +1,7 @@
 package fr.schaller.diceroller.rest.dto;
 
-public record DiceExpressionRequest() {
+import java.util.List;
+
+public record DiceExpressionRequest(List<DiceGroupRequest> groups) {
+
 }
