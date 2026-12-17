@@ -1,4 +1,6 @@
 package fr.schaller.diceroller.rest.dto;
 
-public record DiceExpressionResponse() {
+import java.util.List;
+
+public record DiceExpressionResponse(List<DiceGroupResponse> groups,long total) {
 }
