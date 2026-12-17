@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 class DiceExpressionCommandTest {
@@ -42,5 +43,18 @@ class DiceExpressionCommandTest {
         Assertions.assertThrows(UnsupportedOperationException.class,
                 () -> command.groups().clear());
         Assertions.assertEquals(List.of(group), command.groups());
+    }
+
+    @Test
+    void shouldRejectNullGroups() {
+        Assertions.assertThrows(NullPointerException.class,
+                () -> new DiceExpressionCommand(null));
+    }
+
+    @Test
+    void shouldRejectNullGroup() {
+        DiceGroupCommand group = new DiceGroupCommand(DiceType.D6, 1, 0);
+        Assertions.assertThrows(NullPointerException.class,
+                () -> new DiceExpressionCommand(Arrays.asList(group, null)));
     }
 }
