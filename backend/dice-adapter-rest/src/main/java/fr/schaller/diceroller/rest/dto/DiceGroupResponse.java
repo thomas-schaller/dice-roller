@@ -1,4 +1,7 @@
 package fr.schaller.diceroller.rest.dto;
 
-public record DiceGroupResponse() {
+import java.util.List;
+
+public record DiceGroupResponse(int faces, List<Integer> values, int modifier, long total) {
+
 }
