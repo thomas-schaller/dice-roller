@@ -4,8 +4,6 @@ import fr.schaller.diceroller.domain.DiceType;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-
 class DiceGroupCommandTest {
     @Test
     void shouldDescribeDiceGroup() {
