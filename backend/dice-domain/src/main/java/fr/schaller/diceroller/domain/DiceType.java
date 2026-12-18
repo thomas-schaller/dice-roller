@@ -16,7 +16,7 @@ public enum DiceType {
                 .filter(type -> type.getFaces() == faces)
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Unsupported number of dice faces: " + faces));
+                        "Nombre de faces de dé non supporté: " + faces));
     }
 
     public int getFaces() {
