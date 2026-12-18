@@ -93,4 +93,36 @@ class DiceExpressionRestMapperTest {
 
         Assertions.assertEquals(expected, mapper.toResponse(result));
     }
+
+    @Test
+    void shouldMapMultipleDiceGroupResultsToResponse(){
+        DiceExpressionRestMapper mapper =
+                new DiceExpressionRestMapper();
+
+        DiceGroupResult group1 = new DiceGroupResult(
+                new int[]{5, 3, 2},
+                2,
+                DiceType.D6
+        );
+        DiceGroupResult group2 = new DiceGroupResult(
+                new int[]{8,  2},
+                -2,
+                DiceType.D8
+        );
+        DiceExpressionResult result =
+                new DiceExpressionResult(List.of(group1,group2));
+
+        DiceExpressionResponse expected =
+                new DiceExpressionResponse(
+                        List.of(new DiceGroupResponse(
+                                6, List.of(5, 3, 2), 2, 12L
+                        ),
+                                new DiceGroupResponse(
+                                        8, List.of(8, 2), -2, 8L
+                                )                                ),
+                        20L
+                );
+
+        Assertions.assertEquals(expected, mapper.toResponse(result));
+    }
 }
