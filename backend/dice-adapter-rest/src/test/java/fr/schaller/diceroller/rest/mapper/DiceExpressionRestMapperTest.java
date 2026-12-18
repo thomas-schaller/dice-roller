@@ -127,28 +127,81 @@ class DiceExpressionRestMapperTest {
     }
 
     @Test
-    void shouldPreserveDiceValuesOrder()
-    {
-        DiceExpressionRestMapper mapper =
-                new DiceExpressionRestMapper();
-
+    void shouldPreserveDiceValuesOrder() {
+        DiceExpressionRestMapper mapper = new DiceExpressionRestMapper();
         DiceGroupResult group = new DiceGroupResult(
-                new int[]{5, 3, 2},
-                2,
-                DiceType.D6
-        );
+                new int[]{5, 2, 5, 3}, 0, DiceType.D6);
+        DiceExpressionResult result = new DiceExpressionResult(List.of(group));
 
-        DiceExpressionResult result =
-                new DiceExpressionResult(List.of(group));
+        DiceExpressionResponse response = mapper.toResponse(result);
 
-        DiceExpressionResponse expected =
-                new DiceExpressionResponse(
-                        List.of(new DiceGroupResponse(
-                                6, List.of(5, 3, 2), 2, 12L
-                        )),
-                        12L
-                );
+        Assertions.assertEquals(List.of(5, 2, 5, 3),
+                response.groups().getFirst().values());
+    }
+
+    @Test
+    void shouldMapNegativeTotalToResponse() {
+        DiceExpressionRestMapper mapper = new DiceExpressionRestMapper();
+        DiceExpressionResult result = new DiceExpressionResult(List.of(
+                new DiceGroupResult(new int[]{1, 2}, -5, DiceType.D6)));
+
+        DiceExpressionResponse expected = new DiceExpressionResponse(
+                List.of(new DiceGroupResponse(6, List.of(1, 2), -5, -2L)),
+                -2L);
+
         Assertions.assertEquals(expected, mapper.toResponse(result));
-        Assertions.assertEquals( List.of(5, 3, 2),mapper.toResponse(result).groups().getFirst().values());
+    }
+
+    @Test
+    void shouldMapZeroTotalToResponse() {
+        DiceExpressionRestMapper mapper = new DiceExpressionRestMapper();
+        DiceExpressionResult result = new DiceExpressionResult(List.of(
+                new DiceGroupResult(new int[]{3}, -3, DiceType.D6)));
+
+        DiceExpressionResponse expected = new DiceExpressionResponse(
+                List.of(new DiceGroupResponse(6, List.of(3), -3, 0L)),
+                0L);
+
+        Assertions.assertEquals(expected, mapper.toResponse(result));
+    }
+
+    @Test
+    void shouldMapTotalBeyondIntegerMaxValue() {
+        DiceExpressionRestMapper mapper = new DiceExpressionRestMapper();
+        DiceExpressionResult result = new DiceExpressionResult(List.of(
+                new DiceGroupResult(new int[]{6}, Integer.MAX_VALUE, DiceType.D6),
+                new DiceGroupResult(new int[]{8}, Integer.MAX_VALUE, DiceType.D8)));
+
+        DiceExpressionResponse expected = new DiceExpressionResponse(
+                List.of(
+                        new DiceGroupResponse(6, List.of(6), Integer.MAX_VALUE, 2147483653L),
+                        new DiceGroupResponse(8, List.of(8), Integer.MAX_VALUE, 2147483655L)),
+                4294967308L);
+
+        Assertions.assertEquals(expected, mapper.toResponse(result));
+    }
+
+    @Test
+    void shouldMapTotalBelowIntegerMinValue() {
+        DiceExpressionRestMapper mapper = new DiceExpressionRestMapper();
+        DiceExpressionResult result = new DiceExpressionResult(List.of(
+                new DiceGroupResult(new int[]{1}, Integer.MIN_VALUE, DiceType.D6),
+                new DiceGroupResult(new int[]{1}, Integer.MIN_VALUE, DiceType.D8)));
+
+        DiceExpressionResponse expected = new DiceExpressionResponse(
+                List.of(
+                        new DiceGroupResponse(6, List.of(1), Integer.MIN_VALUE, -2147483647L),
+                        new DiceGroupResponse(8, List.of(1), Integer.MIN_VALUE, -2147483647L)),
+                -4294967294L);
+
+        Assertions.assertEquals(expected, mapper.toResponse(result));
+    }
+
+    @Test
+    void shouldRejectNullResult() {
+        DiceExpressionRestMapper mapper = new DiceExpressionRestMapper();
+
+        Assertions.assertThrows(NullPointerException.class,
+                () -> mapper.toResponse(null));
     }
 }
