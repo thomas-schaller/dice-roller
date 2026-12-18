@@ -2,7 +2,6 @@ package fr.schaller.diceroller.rest.mapper;
 
 import fr.schaller.diceroller.application.command.DiceExpressionCommand;
 import fr.schaller.diceroller.application.command.DiceGroupCommand;
-import fr.schaller.diceroller.domain.Dice;
 import fr.schaller.diceroller.domain.DiceType;
 import fr.schaller.diceroller.rest.dto.DiceExpressionRequest;
 
