@@ -52,7 +52,12 @@ components:
               faces:
                 $ref: '#/components/schemas/DiceFaces'
               quantity: {type: integer, minimum: 1, maximum: 100}
-              modifier: {type: integer, format: int32, default: 0}
+              modifier:
+                type: integer
+                format: int32
+                nullable: true
+                default: 0
+                description: Un modificateur absent ou nul est interprété comme zéro.
     RollResult:
       type: object
       required: [groups, total]

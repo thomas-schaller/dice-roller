@@ -80,6 +80,25 @@ class DiceExpressionControllerHttpTest {
     }
 
     @Test
+    void shouldDefaultExplicitNullModifierToZero() throws Exception {
+        var command = new DiceExpressionCommand(List.of(new DiceGroupCommand(DiceType.D6, 1, 0)));
+        when(useCase.roll(command)).thenReturn(new DiceExpressionResult(List.of(
+                new DiceGroupResult(new int[]{4}, 0, DiceType.D6))));
+
+        mockMvc.perform(post(PATH).contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"groups":[{"faces":6,"quantity":1,"modifier":null}]}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(content().json("""
+                        {"groups":[{"faces":6,"values":[4],"modifier":0,"total":4}],"total":4}
+                        """, org.springframework.test.json.JsonCompareMode.STRICT));
+
+        verify(useCase).roll(command);
+        verifyNoMoreInteractions(useCase);
+    }
+
+    @Test
     void shouldRejectMalformedJson() throws Exception {
         mockMvc.perform(post(PATH).contentType(MediaType.APPLICATION_JSON)
                         .content("{"))
