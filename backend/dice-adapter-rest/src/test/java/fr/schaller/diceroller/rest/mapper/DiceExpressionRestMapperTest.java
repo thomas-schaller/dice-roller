@@ -32,7 +32,6 @@ class DiceExpressionRestMapperTest {
     void shouldMapMultipleDiceGroupsToCommand() {
         DiceExpressionRestMapper mapper = new DiceExpressionRestMapper();
 
-
         DiceExpressionRequest request = new DiceExpressionRequest(
                 List.of(new DiceGroupRequest(6, 3, 2),
                         new DiceGroupRequest(8, 2, -2))
@@ -46,5 +45,23 @@ class DiceExpressionRestMapperTest {
         DiceExpressionCommand result = mapper.toCommand(request);
 
         Assertions.assertEquals(expected, result);
+    }
+    @Test
+    void shouldRejectUnsupportedDiceFaces() {
+        DiceExpressionRestMapper mapper = new DiceExpressionRestMapper();
+        DiceExpressionRequest request = new DiceExpressionRequest(
+                List.of(new DiceGroupRequest(7, 3, 2))
+        );
+
+        Assertions.assertThrows(IllegalArgumentException.class,
+                () -> mapper.toCommand(request));
+    }
+
+    @Test
+    void shouldRejectNullRequest() {
+        DiceExpressionRestMapper mapper = new DiceExpressionRestMapper();
+
+        Assertions.assertThrows(NullPointerException.class,
+                () -> mapper.toCommand(null));
     }
 }
