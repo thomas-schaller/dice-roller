@@ -7,6 +7,10 @@
   </parent>
   <artifactId>dice-domain</artifactId>
 
+  <properties>
+    <maven.compiler.release>${java.shared.version}</maven.compiler.release>
+  </properties>
+
   <dependencies>
     <dependency>
       <groupId>org.junit.jupiter</groupId>

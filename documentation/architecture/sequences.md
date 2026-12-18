@@ -148,4 +148,41 @@ sequenceDiagram
     Note over S,R: Aucun appel au générateur
 ```
 
-Une liste nulle ou contenant un élément nul est rejetée dès la construction de DiceExpressionCommand. Une commande nulle est rejetée dans le service avant tout tirage. Les futurs adaptateurs devront traduire ces erreurs selon leur contrat de transport.
+Une liste nulle ou contenant un élément nul est rejetée dès la construction de DiceExpressionCommand. Une commande nulle est rejetée dans le service avant tout tirage. L'adaptateur REST traduit les erreurs de requête prises en charge en HTTP 400 ; une NullPointerException interne inattendue n'est pas convertie globalement en 400.
+
+## Lancer HTTP (adaptateur implémenté)
+
+```mermaid
+sequenceDiagram
+    participant H as Client HTTP
+    participant W as Spring MVC et Jackson
+    participant C as DiceExpressionController
+    participant M as DiceExpressionRestMapper
+    participant S as DiceExpressionUseCase
+    participant E as RestExceptionHandler
+    H->>W: POST /api/v1/rolls
+    alt JSON absent ou illisible
+        W->>E: HttpMessageNotReadableException
+        E-->>W: ProblemDetail 400
+        W-->>H: application/problem+json
+    else DTO construit
+        W->>C: roll(request)
+        C->>M: toCommand(request)
+        alt Commande valide
+            M-->>C: DiceExpressionCommand
+            C->>S: roll(command)
+            S-->>C: DiceExpressionResult
+            C->>M: toResponse(result)
+            M-->>C: DiceExpressionResponse
+            C-->>W: réponse
+            W-->>H: 200 application/json
+        else IllegalArgumentException du mapper ou du domaine
+            Note over C,S: Exception propagée à Spring MVC
+            W->>E: IllegalArgumentException
+            E-->>W: ProblemDetail 400
+            W-->>H: application/problem+json
+        end
+    end
+```
+
+Le corps ProblemDetail contient title, status et detail ; type et instance sont facultatifs. L'assemblage Spring Boot réel reste à implémenter.
