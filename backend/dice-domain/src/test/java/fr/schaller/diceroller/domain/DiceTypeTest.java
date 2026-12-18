@@ -1,6 +1,7 @@
 package fr.schaller.diceroller.domain;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -15,8 +16,21 @@ class DiceTypeTest {
     "D20,20",
     "D100,100"
     })
-    void facesEqualsDiceType(DiceType diceType, int faces)
+    void shouldFindAllDiceTypesFromFaces(DiceType diceType, int faces)
     {
         Assertions.assertEquals(diceType,DiceType.fromFaces(faces));
+    }
+    @ParameterizedTest
+    @CsvSource({
+            "0",
+            "1",
+            "-1",
+            "3",
+            "11",
+            "21"
+    })
+    void shouldRejectUnsupportedFaces()
+    {
+        Assertions.assertThrows(IllegalArgumentException.class,()-> DiceType.fromFaces(1));
     }
 }
