@@ -13,4 +13,12 @@ class DiceGroupRequestTest {
         Assertions.assertEquals(3, request.quantity());
         Assertions.assertEquals(2, request.modifier());
     }
+
+    @Test
+    void shouldDefaultNullModifierToZero() {
+        DiceGroupRequest request =
+                new DiceGroupRequest(6, 3, null);
+
+        Assertions.assertEquals(0, request.modifier());
+    }
 }
