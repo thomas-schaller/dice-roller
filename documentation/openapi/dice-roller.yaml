@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Dice Roller
   version: 0.1.0
-  description: Contrat proposé, aligné sur le domaine. API non implémentée. Identifiant de lancer à décider.
+  description: Adaptateur REST implémenté et testé avec MockMvc. Assemblage serveur à réaliser.
 paths:
   /api/v1/rolls:
     post:
@@ -32,6 +32,14 @@ paths:
                 total: 22
         '400':
           description: Demande invalide
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+              example:
+                title: Bad Request
+                status: 400
+                detail: Le corps de la requête est absent ou invalide.
 components:
   schemas:
     DiceFaces:
@@ -81,3 +89,15 @@ components:
               modifier: {type: integer, format: int32}
               total: {type: integer, format: int64, description: Somme brute plus modificateur}
         total: {type: integer, format: int64, description: Somme des totaux des groupes}
+    ProblemDetail:
+      type: object
+      required: [title, status, detail]
+      properties:
+        type:
+          type: string
+          format: uri-reference
+          default: about:blank
+        title: {type: string}
+        status: {type: integer, format: int32, example: 400}
+        detail: {type: string}
+        instance: {type: string, format: uri-reference}

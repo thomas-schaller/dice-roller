@@ -14,6 +14,7 @@ classDiagram
         D20
         D100
         +getFaces() int
+        +fromFaces(int faces) DiceType
     }
     class RandomGenerator {
         <<interface>>
@@ -132,3 +133,55 @@ classDiagram
 Les commandes sont des records. DiceExpressionCommand effectue une copie défensive de sa liste avec List.copyOf, qui rejette les listes et éléments nuls. Son égalité est structurelle et ordonnée ; DiceGroupCommand utilise l'égalité des trois composants du record. Les contraintes métier (type obligatoire, quantité, nombre de groupes) sont vérifiées par les objets du domaine lors de leur construction, pas dupliquées dans les commandes.
 
 DiceExpressionService rejette un générateur nul à la construction. Une commande nulle est rejetée lors de son utilisation. Le service construit tous les groupes et l'expression avant le premier tirage ; une commande invalide ne consomme donc aucune valeur aléatoire. Les exceptions du domaine sont propagées sans transformation. Aucun UUID ni modificateur global n'existe dans le modèle actuel.
+
+## Adaptateur REST (implémenté)
+
+```mermaid
+classDiagram
+    class DiceExpressionController {
+        -DiceExpressionUseCase useCase
+        -DiceExpressionRestMapper mapper
+        +roll(DiceExpressionRequest request) DiceExpressionResponse
+    }
+    class DiceExpressionRestMapper {
+        +toCommand(DiceExpressionRequest request) DiceExpressionCommand
+        +toResponse(DiceExpressionResult result) DiceExpressionResponse
+    }
+    class DiceGroupRequest {
+        <<record>>
+        +faces() int
+        +quantity() int
+        +modifier() Integer
+    }
+    class DiceExpressionRequest {
+        <<record>>
+        +groups() List~DiceGroupRequest~
+    }
+    class DiceGroupResponse {
+        <<record>>
+        +faces() int
+        +values() List~Integer~
+        +modifier() int
+        +total() long
+    }
+    class DiceExpressionResponse {
+        <<record>>
+        +groups() List~DiceGroupResponse~
+        +total() long
+    }
+    class RestExceptionHandler {
+        +handleIllegalArgumentException(IllegalArgumentException exception) ProblemDetail
+        +handleHttpMessageNotReadableException(HttpMessageNotReadableException exception) ProblemDetail
+    }
+    DiceExpressionController --> DiceExpressionUseCase
+    DiceExpressionController --> DiceExpressionRestMapper
+    DiceExpressionController ..> DiceExpressionRequest
+    DiceExpressionController ..> DiceExpressionResponse
+    DiceExpressionRequest --> DiceGroupRequest
+    DiceExpressionResponse --> DiceGroupResponse
+    DiceExpressionRestMapper ..> DiceExpressionCommand
+    DiceExpressionRestMapper ..> DiceExpressionResult
+    RestExceptionHandler ..> ProblemDetail
+```
+
+Les listes des DTO sont copiées défensivement. Le constructeur de DiceGroupRequest normalise le modificateur nul à zéro ; le mapper le convertit en int. Les contraintes métier restent dans le domaine. Les réponses conservent l'ordre des groupes et des valeurs, sans exposer la somme brute.

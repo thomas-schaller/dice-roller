@@ -22,11 +22,11 @@ Le projet `dice-contracts` porte les deux ports TypeScript, les jetons d’injec
 
 ## Moteur Java
 
-Le domaine et la couche application sont implémentés. Les adaptateurs et l'assemblage représentent la cible.
+Le domaine, la couche application et l'adaptateur REST sont implémentés. Android et l'assemblage serveur représentent la cible.
 
 ```mermaid
 flowchart TD
-    W["dice-adapter-rest (prévu)"] --> I
+    W["dice-adapter-rest (implémenté)"] --> I
     P["android/dice-plugin (prévu)"] --> I
     subgraph APP["dice-application (implémenté)"]
         I["DiceExpressionUseCase"]
@@ -56,3 +56,21 @@ Le port entrant reçoit une commande applicative et retourne le résultat du dom
 Le générateur de production sera fourni directement par dice-bootstrap côté serveur et par l'assemblage du plugin côté Android. Aucun module adaptateur aléatoire dédié n'est nécessaire. Le choix de l'implémentation reste à confirmer. Aucun RandomNumberPort personnalisé n'est implémenté. Pour REST, le générateur fourni devra être compatible avec les appels concurrents.
 
 Sur le serveur, dice-bootstrap assemblera les composants Spring Boot. Sur Android, le plugin Capacitor utilisera le domaine et la couche application sans serveur local. La compatibilité des API Java avec Android reste à vérifier. L'historique est facultatif et hors V1.
+
+## Adaptateur REST (implémenté)
+
+```mermaid
+flowchart TD
+    H["Client HTTP"] --> C["DiceExpressionController"]
+    C --> M["DiceExpressionRestMapper"]
+    C --> I["DiceExpressionUseCase"]
+    M --> D["DTO REST"]
+    M --> T["DiceType et résultats du domaine"]
+    M --> A["Commandes applicatives"]
+    C -. exceptions .-> E["RestExceptionHandler"]
+    E --> P["ProblemDetail HTTP 400"]
+    B["dice-bootstrap (prévu)"] -. injection .-> C
+    B -. injection .-> I
+```
+
+Les erreurs de lecture JSON sont également traitées par RestExceptionHandler via Spring MVC. Aucun calcul métier n'est effectué dans l'adaptateur.
