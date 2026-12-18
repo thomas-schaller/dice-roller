@@ -125,4 +125,30 @@ class DiceExpressionRestMapperTest {
 
         Assertions.assertEquals(expected, mapper.toResponse(result));
     }
+
+    @Test
+    void shouldPreserveDiceValuesOrder()
+    {
+        DiceExpressionRestMapper mapper =
+                new DiceExpressionRestMapper();
+
+        DiceGroupResult group = new DiceGroupResult(
+                new int[]{5, 3, 2},
+                2,
+                DiceType.D6
+        );
+
+        DiceExpressionResult result =
+                new DiceExpressionResult(List.of(group));
+
+        DiceExpressionResponse expected =
+                new DiceExpressionResponse(
+                        List.of(new DiceGroupResponse(
+                                6, List.of(5, 3, 2), 2, 12L
+                        )),
+                        12L
+                );
+        Assertions.assertEquals(expected, mapper.toResponse(result));
+        Assertions.assertEquals( List.of(5, 3, 2),mapper.toResponse(result).groups().getFirst().values());
+    }
 }
