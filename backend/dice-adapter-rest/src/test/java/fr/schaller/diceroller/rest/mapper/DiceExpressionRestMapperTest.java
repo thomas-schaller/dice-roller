@@ -2,9 +2,13 @@ package fr.schaller.diceroller.rest.mapper;
 
 import fr.schaller.diceroller.application.command.DiceExpressionCommand;
 import fr.schaller.diceroller.application.command.DiceGroupCommand;
+import fr.schaller.diceroller.domain.DiceExpressionResult;
+import fr.schaller.diceroller.domain.DiceGroupResult;
 import fr.schaller.diceroller.domain.DiceType;
 import fr.schaller.diceroller.rest.dto.DiceExpressionRequest;
+import fr.schaller.diceroller.rest.dto.DiceExpressionResponse;
 import fr.schaller.diceroller.rest.dto.DiceGroupRequest;
+import fr.schaller.diceroller.rest.dto.DiceGroupResponse;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -63,5 +67,30 @@ class DiceExpressionRestMapperTest {
 
         Assertions.assertThrows(NullPointerException.class,
                 () -> mapper.toCommand(null));
+    }
+
+    @Test
+    void shouldMapSingleDiceGroupResultToResponse() {
+        DiceExpressionRestMapper mapper =
+                new DiceExpressionRestMapper();
+
+        DiceGroupResult group = new DiceGroupResult(
+                new int[]{5, 3, 2},
+                2,
+                DiceType.D6
+        );
+
+        DiceExpressionResult result =
+                new DiceExpressionResult(List.of(group));
+
+        DiceExpressionResponse expected =
+                new DiceExpressionResponse(
+                        List.of(new DiceGroupResponse(
+                                6, List.of(5, 3, 2), 2, 12L
+                        )),
+                        12L
+                );
+
+        Assertions.assertEquals(expected, mapper.toResponse(result));
     }
 }
