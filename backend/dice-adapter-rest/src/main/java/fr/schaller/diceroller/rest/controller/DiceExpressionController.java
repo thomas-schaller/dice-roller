@@ -13,19 +13,18 @@ import java.util.Objects;
 @RequestMapping("/api/v1")
 public class DiceExpressionController {
 
-    DiceExpressionUseCase usecase;
-    DiceExpressionRestMapper mapper;
-    public DiceExpressionController( @NonNull DiceExpressionUseCase useCase,
+    private final DiceExpressionUseCase useCase;
+    private final DiceExpressionRestMapper mapper;
+
+    public DiceExpressionController(@NonNull DiceExpressionUseCase useCase,
                                     @NonNull DiceExpressionRestMapper mapper) {
-        Objects.requireNonNull(useCase);
-        Objects.requireNonNull(mapper);
-        this.usecase=useCase;
-        this.mapper=mapper;
+        this.useCase = Objects.requireNonNull(useCase);
+        this.mapper = Objects.requireNonNull(mapper);
     }
 
     @PostMapping("rolls")
     public DiceExpressionResponse roll( @NonNull @RequestBody DiceExpressionRequest request) {
         Objects.requireNonNull(request);
-        return mapper.toResponse(usecase.roll(mapper.toCommand(request)));
+        return mapper.toResponse(useCase.roll(mapper.toCommand(request)));
     }
 }

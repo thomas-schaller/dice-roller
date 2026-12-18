@@ -15,7 +15,6 @@ import java.util.random.RandomGenerator;
 
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 class RestExceptionHandlerTest {
@@ -92,7 +91,6 @@ class RestExceptionHandlerTest {
     private void assertBadRequest(String body, String detail) throws Exception {
         mockMvc.perform(post(PATH).contentType(MediaType.APPLICATION_JSON)
                         .accept(MediaType.APPLICATION_PROBLEM_JSON).content(body))
-                .andDo(print())
                 .andExpect(status().isBadRequest())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.title").value("Bad Request"))
