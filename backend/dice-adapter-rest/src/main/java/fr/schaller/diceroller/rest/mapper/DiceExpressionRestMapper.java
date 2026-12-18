@@ -11,7 +11,6 @@ import fr.schaller.diceroller.rest.dto.DiceGroupRequest;
 import fr.schaller.diceroller.rest.dto.DiceGroupResponse;
 
 import java.util.Arrays;
-import java.util.List;
 
 public class DiceExpressionRestMapper {
 
