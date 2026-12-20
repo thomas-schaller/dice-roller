@@ -3,6 +3,7 @@ package fr.schaller.diceroller.bootstrap;
 import fr.schaller.diceroller.bootstrap.configuration.DiceConfiguration;
 import fr.schaller.diceroller.rest.controller.DiceExpressionController;
 import fr.schaller.diceroller.rest.exception.RestExceptionHandler;
+import org.springframework.boot.SpringApplication;
 import org.springframework.boot.SpringBootConfiguration;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.context.annotation.Import;
@@ -18,6 +19,7 @@ public class DiceRollerApplication {
 
 
     public static void main(String[] args) {
-        throw new UnsupportedOperationException("Not implemented yet");
+
+        SpringApplication.run(DiceRollerApplication.class,args);
     }
 }
