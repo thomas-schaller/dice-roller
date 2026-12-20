@@ -185,4 +185,33 @@ sequenceDiagram
     end
 ```
 
-Le corps ProblemDetail contient title, status et detail ; type et instance sont facultatifs. L'assemblage Spring Boot réel reste à implémenter.
+Le corps ProblemDetail contient title, status et detail ; type et instance sont facultatifs. L'assemblage Spring Boot réel est implémenté et validé par les tests du bootstrap.
+
+## Démarrage du serveur (implémenté)
+
+Séquence logique de composition : l'ordre exact des opérations internes du conteneur et de l'auto-configuration n'est pas contractuel.
+
+```mermaid
+sequenceDiagram
+    participant J as JVM
+    participant A as DiceRollerApplication
+    participant S as Spring Boot / contexte
+    participant C as DiceConfiguration
+    participant R as DiceExpressionController
+    participant T as Tomcat
+    J->>A: main(args)
+    A->>S: SpringApplication.run
+    Note over S,C: Imports explicites et auto-configuration
+    S->>C: randomGenerator()
+    C-->>S: Random
+    S->>C: diceExpressionUseCase(generator)
+    C-->>S: DiceExpressionService
+    S->>C: diceExpressionRestMapper()
+    C-->>S: DiceExpressionRestMapper
+    S->>R: Construction avec service et mapper
+    Note over S: Enregistrement de RestExceptionHandler et du mapping MVC
+    S->>T: Démarrage du serveur embarqué
+    S-->>A: Contexte démarré
+```
+
+Le port est 8080 par défaut ; les tests HTTP utilisent RANDOM_PORT. Les tests de contexte MOCK ne démarrent pas de serveur réseau.
