@@ -17,9 +17,7 @@ import org.springframework.context.annotation.Import;
 })
 public class DiceRollerApplication {
 
-
     public static void main(String[] args) {
-
-        SpringApplication.run(DiceRollerApplication.class,args);
+        SpringApplication.run(DiceRollerApplication.class, args);
     }
 }
