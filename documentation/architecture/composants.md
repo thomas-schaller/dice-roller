@@ -106,3 +106,7 @@ flowchart TD
 ```
 
 Le module bootstrap dépend de dice-adapter-rest et dice-application ; le domaine est accessible transitivement. Aucun module partagé ne dépend de bootstrap. Le serveur est empaqueté en JAR autonome. L'assemblage explicite des composants applicatifs est documenté dans l'[ADR 0003](../adr/0003-assemblage-explicite-spring-boot.md).
+
+## Choix technologiques frontend
+
+Voir [ADR 0005](../adr/0005-choix-technologiques-frontend.md). Les racines de composition dice-app et dice-android utilisent CSR et zoneless ; les bibliothèques restent compatibles avec les hôtes Zone.js et, lorsque pertinent, SSR. Les Signals restent dans l'intégration Angular et l'UI ; le cœur TypeScript demeure indépendant d'Angular. Les contrats publics de thème CSS et de traduction française/anglaise appartiennent à dice-ui. Les contrôles ESLint et Dependency Cruiser complètent les frontières du diagramme ; Prettier et Stylelint complètent l'outillage de qualité. Aucun changement de dépendance inter-projets n'est introduit.

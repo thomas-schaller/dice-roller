@@ -77,6 +77,10 @@ Les DTO REST restent internes à dice-adapter-http, distincts des modèles appli
 
 Les bibliothèques distribuables utilisent des points d'entrée publics et une version commune. Développement local avant publication GitHub Packages ; automatisation GitHub Actions et peerDependencies adaptées lors de la mise en place de la distribution.
 
+## Choix technologiques
+
+Les décisions T01 à T14 sont consolidées dans l'[ADR 0005](0005-choix-technologiques-frontend.md), qui complète les décisions T05 et T06 ci-dessus sans modifier les frontières. Les versions exactes et les configurations restent à vérifier à l'initialisation.
+
 ## Conséquences et décisions restantes
 
 Davantage de bibliothèques et de configuration, en échange d'une isolation testable, de la réutilisation et de la possibilité de remplacer les adaptateurs. Développement TDD/TCRDD. Aucun workspace ni outil n'est installé par cet ADR. Versions, signatures exactes, notification d'état, validation JSON à l'exécution, détails d'animation, compatibilité Android et stratégie de tests restent à préciser. Persistance hors V1.

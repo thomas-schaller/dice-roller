@@ -25,6 +25,7 @@ Le déploiement Web public de `dice-app` est facultatif. `dice-ui` utilise HTML 
 - [ADR 0002 — Injection directe du générateur JDK](documentation/adr/0002-injection-generateur-jdk.md)
 - [ADR 0003 — Assemblage explicite Spring Boot](documentation/adr/0003-assemblage-explicite-spring-boot.md)
 - [ADR 0004 — Architecture hexagonale frontend](documentation/adr/0004-architecture-hexagonale-frontend.md)
+- [ADR 0005 — Choix technologiques frontend](documentation/adr/0005-choix-technologiques-frontend.md)
 - [Contrat OpenAPI REST](documentation/openapi/dice-roller.yaml)
 
 ## Développement
@@ -38,7 +39,7 @@ mvn -f backend/pom.xml -pl dice-adapter-rest -am test
 mvn -f backend/pom.xml clean verify
 ```
 
-Le backend contient le domaine et les modules hexagonaux prévus. Le frontend Angular et le plugin Android Capacitor partageront le même contrat de lancer. L'architecture frontend est validée (ADR 0004) : workspace multi-projets, cœur TypeScript indépendant d'Angular, composition explicite et adaptateurs interchangeables. Le workspace reste à initialiser.
+Le backend contient le domaine et les modules hexagonaux prévus. Le frontend Angular et le plugin Android Capacitor partageront le même contrat de lancer. L'architecture frontend est validée (ADR 0004) : workspace multi-projets, cœur TypeScript indépendant d'Angular, composition explicite et adaptateurs interchangeables. Les 14 choix technologiques sont validés (ADR 0005) : Angular stable, Node.js LTS compatible, TypeScript strict, pnpm, standalone, Signals/RxJS, zoneless compatible Zone.js, état local, SCSS et contrat CSS, qualité automatisée, CSR et traductions françaises/anglaises. Signal Forms est conditionné à sa maturité, avec Typed Reactive Forms en repli. Le workspace reste à initialiser ; les versions exactes et les configurations seront vérifiées à cette étape.
 
 ## Démarrage rapide du serveur
 
