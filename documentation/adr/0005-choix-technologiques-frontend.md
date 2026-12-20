@@ -39,7 +39,7 @@ Approche hybride plutôt que l'usage exclusif de l'un des deux. Signals et compu
 
 ### T08 — Zoneless
 
-dice-app et dice-android fonctionnent en mode zoneless. Les bibliothèques n'imposent pas le mode de détection des changements et restent compatibles avec les hôtes utilisant Zone.js. Tester les deux modes. Isoler la boucle de rendu Three.js des notifications Angular ; en mode Zone.js, l'isoler de la zone Angular si nécessaire. Alternative : imposer Zone.js, écartée pour éviter les déclenchements implicites inutiles. Aucun gain chiffré n'est présumé.
+dice-app et dice-android fonctionnent en mode zoneless. Les bibliothèques n'imposent pas le mode de détection des changements et restent compatibles avec les hôtes utilisant Zone.js. Tester en zoneless par défaut, avec des tests ciblés de compatibilité Zone.js sans duplication systématique (ADR 0006). Isoler la boucle de rendu Three.js des notifications Angular ; en mode Zone.js, l'isoler de la zone Angular si nécessaire. Alternative : imposer Zone.js, écartée pour éviter les déclenchements implicites inutiles. Aucun gain chiffré n'est présumé.
 
 ### T09 — État local sans store externe
 
@@ -72,5 +72,5 @@ Français par défaut et anglais fournis dès la V1. Traductions embarquées, ch
 - Workspace Angular CLI multi-projets et composition explicite inchangés ; aucune duplication des règles Java.
 - Vérifier les versions exactes et leur compatibilité mutuelle lors de l'initialisation ; vérifier Signal Forms avant de choisir son implémentation.
 - Tester l'isolation des instances, les modes Zone.js/zoneless, la compatibilité SSR pertinente, les thèmes, les deux langues et le fonctionnement hors connexion.
-- Mettre en place progressivement les configurations de qualité, les scripts et la CI ; définir la stratégie de tests dans l'ADR 0006.
+- Mettre en place progressivement les configurations de qualité, les scripts et la CI ; appliquer la stratégie validée dans l'[ADR 0006](0006-strategie-tests-frontend.md), notamment les règles architecturales bloquantes et la CI orchestrée.
 - Les décisions de communication, d'intégration fonctionnelle, d'animation et de compatibilité Android restent distinctes. Cet ADR ne crée ni workspace, ni dépendances, ni code exécutable.
