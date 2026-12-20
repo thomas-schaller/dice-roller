@@ -25,12 +25,12 @@ flowchart TD
     V --> N
     R --> S["REST Spring Boot"]
     C --> J["DicePlugin Java"]
-    V --> T["Three.js"]
+    V -. évolution ultérieure .-> T["Three.js"]
 ```
 
 Les hôtes choisissent les adaptateurs et les assemblent explicitement. Les contrats et l'application restent indépendants d'Angular ; les tokens et factories sont dans dice-angular. Le service applicatif avec état et la scène sont propres à chaque instance du lanceur. Les DTO REST restent internes à l'adaptateur HTTP. ESLint et Dependency Cruiser contrôleront les frontières, les imports internes et les cycles.
 
-Dice-app est le banc d’essai de développement et de tests ; dice-android est une racine de composition dédiée, indépendante de dice-app, avec adaptateur Capacitor et ressources embarquées. Priorité : Carnet d’aventure, puis Android hors connexion, puis refonte et intégration de Gestion-personnage. Dice-ui utilise HTML natif et Angular CDK selon les besoins, avec variables CSS publiques et sans Angular Material. Le rendu Three.js dispose de sa propre configuration graphique.
+Dice-app est le banc d’essai de développement et de tests ; dice-android est une racine de composition dédiée, indépendante de dice-app, avec adaptateur Capacitor et ressources embarquées. Priorité : Carnet d’aventure, puis Android hors connexion, puis refonte et intégration de Gestion-personnage. Dice-ui utilise HTML natif et Angular CDK selon les besoins, avec variables CSS publiques et sans Angular Material. Le rendu initial HTML/SVG appartient à dice-ui. Three.js et sa configuration graphique sont reportés (ADR 0009).
 
 ## Moteur Java
 
@@ -127,7 +127,9 @@ flowchart TD
     A --> V["DiceAnimationPort"]
     P -. HTTP .-> H["Adaptateur HTTP : RxJS"]
     P -. local .-> C["Adaptateur Capacitor"]
-    V -. rendu .-> T["Three.js"]
+    V -. V1 .-> O["Adaptateur sans animation"]
+    V -. ultérieur .-> T["Three.js"]
+    U --> SVG["HTML/SVG statique"]
     H --> X["Proxy Angular ou reverse proxy HTTPS"]
     X --> R["Spring Boot REST"]
     R --> J["Moteur Java partagé"]
@@ -135,3 +137,15 @@ flowchart TD
 ```
 
 L'hôte injecte la configuration HTTP ; les adaptateurs valident et normalisent les échanges. Le cœur contrôle leur intégrité et conserve le résultat accepté. Le reverse proxy est privilégié en production ; CORS optionnel et désactivé par défaut. Les codes métier Java et ProblemDetail enrichi sont une évolution prévue, non implémentée. Voir [ADR 0007](../adr/0007-contrats-typescript-et-communication.md).
+
+## Progression du rendu (cible)
+
+```mermaid
+flowchart LR
+    A[DiceAnimationPort] -. V1 .-> B[NoOpDiceAnimationAdapter]
+    A -. étape 2 .-> C[SvgDiceAnimationAdapter]
+    A -. étape 3 .-> D[ThreeJsDiceAnimationAdapter]
+    U[dice-ui] --> S[SVG statique et texte]
+```
+
+Les flèches du port indiquent les implémentations sélectionnées par l'hôte, pas des dépendances du cœur. Noms indicatifs.

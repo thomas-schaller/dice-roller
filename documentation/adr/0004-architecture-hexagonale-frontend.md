@@ -84,3 +84,7 @@ Les décisions T01 à T14 sont consolidées dans l'[ADR 0005](0005-choix-technol
 ## Conséquences et décisions restantes
 
 Davantage de bibliothèques et de configuration, en échange d'une isolation testable, de la réutilisation et de la possibilité de remplacer les adaptateurs. Développement TDD/TCRDD. Aucun workspace ni outil n'est installé par cet ADR. Versions, signatures exactes, notification d'état, validation JSON à l'exécution, détails d'animation, et compatibilité Android restent à préciser. La stratégie de tests est consolidée dans l'ADR 0006 ; ses configurations restent à implémenter. Persistance hors V1.
+
+## Précision de périmètre (ADR 0009)
+
+Le port d'animation est conservé ; la première livraison utilise un adaptateur sans animation et une représentation HTML/SVG dans dice-ui. Les dépendances Three.js et les scènes 3D ne sont introduites qu'à l'étape ultérieure. La matrice des dépendances cible reste applicable.
