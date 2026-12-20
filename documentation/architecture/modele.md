@@ -185,3 +185,41 @@ classDiagram
 ```
 
 Les listes des DTO sont copiées défensivement. Le constructeur de DiceGroupRequest normalise le modificateur nul à zéro ; le mapper le convertit en int. Les contraintes métier restent dans le domaine. Les réponses conservent l'ordre des groupes et des valeurs, sans exposer la somme brute.
+
+## Racine de composition Spring Boot (implémentée)
+
+```mermaid
+classDiagram
+    class DiceRollerApplication {
+        +main(String[] args)$ void
+    }
+    class DiceConfiguration {
+        +randomGenerator() RandomGenerator
+        +diceExpressionUseCase(RandomGenerator randomGenerator) DiceExpressionUseCase
+        +diceExpressionRestMapper() DiceExpressionRestMapper
+    }
+    class RandomGenerator {
+        <<interface>>
+    }
+    class Random
+    class DiceExpressionUseCase {
+        <<interface>>
+    }
+    class DiceExpressionService
+    class DiceExpressionRestMapper
+    class DiceExpressionController
+    class RestExceptionHandler
+    DiceRollerApplication ..> DiceConfiguration : Import
+    DiceRollerApplication ..> DiceExpressionController : Import
+    DiceRollerApplication ..> RestExceptionHandler : Import
+    DiceConfiguration ..> Random : crée
+    DiceConfiguration ..> DiceExpressionService : crée
+    DiceConfiguration ..> DiceExpressionRestMapper : crée
+    Random ..|> RandomGenerator
+    DiceExpressionService ..|> DiceExpressionUseCase
+    DiceExpressionService --> RandomGenerator
+    DiceExpressionController --> DiceExpressionUseCase
+    DiceExpressionController --> DiceExpressionRestMapper
+```
+
+DiceRollerApplication appelle SpringApplication.run. DiceConfiguration déclare les trois méthodes @Bean ; le conteneur Spring résout les dépendances des composants importés. Les beans sont singleton par défaut. Le générateur Random est partagé et thread-safe ; les objets représentant chaque lancer sont construits dans le service.

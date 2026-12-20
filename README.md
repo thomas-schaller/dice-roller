@@ -4,7 +4,7 @@ Lanceur de dés Web et Android hors connexion, intégrable dans Carnet d’avent
 
 ## État du projet
 
-Le module Java 17 `dice-domain` implémente les dés standard, les groupes, les expressions et leurs résultats. Les tests unitaires du domaine ont été validés localement. Le module `dice-application` implémente le port entrant, les commandes immuables et le service de lancer avec injection du générateur aléatoire. Les tests du domaine et de l'application ont été validés localement. L'adaptateur REST implémente POST /api/v1/rolls, les DTO, le mapping et les réponses ProblemDetail. Ses 75 tests ont été confirmés verts localement. L'assemblage serveur, le frontend et Android restent à implémenter ; la persistance est hors V1. Aucun serveur ni APK disponible à ce stade.
+Le module Java 17 `dice-domain` implémente les dés standard, les groupes, les expressions et leurs résultats. Les tests unitaires du domaine ont été validés localement. Le module `dice-application` implémente le port entrant, les commandes immuables et le service de lancer avec injection du générateur aléatoire. Les tests du domaine et de l'application ont été validés localement. L'adaptateur REST implémente POST /api/v1/rolls, les DTO, le mapping et les réponses ProblemDetail. Ses 75 tests ont été confirmés verts localement. Le bootstrap Spring Boot est implémenté et ses 20 tests sont validés localement. Le backend REST V1 est exécutable sous forme de JAR autonome ; son démarrage et le packaging ont été validés par le développeur. Le frontend et Android restent à implémenter ; la persistance est hors V1.
 
 ## Documentation
 
@@ -14,6 +14,7 @@ Le module Java 17 `dice-domain` implémente les dés standard, les groupes, les 
 - [Compilation et tests Maven](backend/README.md)
 - [ADR 0001 — Résultat avant animation](documentation/adr/0001-resultat-avant-animation.md)
 - [ADR 0002 — Injection directe du générateur JDK](documentation/adr/0002-injection-generateur-jdk.md)
+- [ADR 0003 — Assemblage explicite Spring Boot](documentation/adr/0003-assemblage-explicite-spring-boot.md)
 - [Contrat OpenAPI REST](documentation/openapi/dice-roller.yaml)
 
 ## Développement
@@ -28,3 +29,22 @@ mvn -f backend/pom.xml clean verify
 ```
 
 Le backend contient le domaine et les modules hexagonaux prévus. Le frontend Angular et le plugin Android Capacitor partageront le même contrat de lancer.
+
+## Démarrage rapide du serveur
+
+Depuis la racine, avec JDK 25 et Maven :
+
+```bash
+mvn -f backend/pom.xml clean verify
+java -jar backend/dice-bootstrap/target/dice-bootstrap-0.1.0-SNAPSHOT.jar
+```
+
+Dans un autre terminal :
+
+```bash
+curl -i -X POST http://localhost:8080/api/v1/rolls \
+  -H 'Content-Type: application/json' \
+  -d '{"groups":[{"faces":6,"quantity":3,"modifier":2}]}'
+```
+
+Le port par défaut est 8080. Il peut être surchargé avec l'argument `--server.port=8081`. Le serveur V1 ne fournit pas d'authentification ni de configuration CORS dédiée ; ne pas l'exposer publiquement sans définir ces exigences.
