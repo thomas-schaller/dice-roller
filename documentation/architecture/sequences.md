@@ -10,17 +10,24 @@ L’hôte conserve le contexte du test et la difficulté. Il transmet uniquement
 sequenceDiagram
     participant H as Carnet ou fiche personnage
     participant U as DiceRollerComponent
+    participant F as DiceRollerService
     participant A as Adaptateur HTTP
     participant C as Contrôleur REST
     participant M as DiceExpressionUseCase
+    participant V as DiceAnimationPort
     H->>U: request = 1d20 + 4, mode préconfiguré
     U->>U: Clic et verrouillage du bouton
-    U->>A: roll(request)
+    U->>F: roll(request)
+    F->>F: Refuser un lancer concurrent
+    F->>A: roll(request)
     A->>C: POST /api/v1/rolls
     C->>M: roll(DiceExpressionCommand)
     M-->>C: Face 16, bonus 4, total 20
     C-->>A: 200 RollResult
-    A-->>U: RollResult
+    A-->>F: RollResult
+    F->>V: Animer le résultat définitif
+    V-->>F: Fin
+    F-->>U: Résultat et état terminé
     U->>U: Afficher le D20 sur 16 et le total 20
     U-->>H: rolled(result)
     H->>H: Comparer au seuil et écrire le journal
@@ -39,12 +46,15 @@ L’annulation avant envoi ferme le sélecteur. Une fois la requête partie, ign
 ```mermaid
 sequenceDiagram
     participant U as dice-app et dice-ui
+    participant F as DiceRollerService
     participant A as Adaptateur Capacitor
     participant P as DicePlugin
     participant S as DiceExpressionService
     participant E as DiceExpression
     participant R as RandomGenerator
-    U->>A: roll(2d6)
+    participant V as DiceAnimationPort
+    U->>F: roll(2d6)
+    F->>A: roll(2d6)
     A->>P: DicePlugin.roll(request)
     P->>S: roll(DiceExpressionCommand)
     S->>E: roll()
@@ -52,8 +62,11 @@ sequenceDiagram
     E-->>S: DiceExpressionResult
     S-->>P: Groupes et total
     P-->>A: Résolution de l’appel natif
-    A-->>U: RollResult
-    U->>U: Animer et afficher le résultat local
+    A-->>F: RollResult
+    F->>V: Animer le résultat local
+    V-->>F: Fin
+    F-->>U: Résultat et état terminé
+    U->>U: Afficher le résultat local
 ```
 
 ## Échec du tirage ou du rendu
@@ -62,21 +75,26 @@ sequenceDiagram
 sequenceDiagram
     participant H as Hôte
     participant U as Composant
+    participant F as DiceRollerService
     participant P as DiceRollerPort
     participant V as DiceAnimationPort
-    U->>P: roll(request)
+    U->>F: roll(request)
+    F->>P: roll(request)
     alt Erreur de validation ou de transport
-        P-->>U: Erreur
+        P-->>F: Erreur
+        F-->>U: État en échec
         U->>U: Afficher le message et réactiver la saisie
     else Résultat reçu
-        P-->>U: Résultat définitif
-        U->>V: animate(result)
+        P-->>F: Résultat définitif
+        F->>V: animate(result)
         alt Animation terminée
-            V-->>U: Fin
+            V-->>F: Fin
         else WebGL indisponible ou interruption
-            V-->>U: Échec
+            V-->>F: Échec
+            F-->>U: Présentation de secours, même résultat
             U->>U: Présenter les mêmes valeurs en 2D ou en texte
         end
+        F-->>U: Résultat conservé et état terminé
         U-->>H: rolled(result) une seule fois
     end
 ```

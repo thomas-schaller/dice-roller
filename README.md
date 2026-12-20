@@ -15,6 +15,7 @@ Le module Java 17 `dice-domain` implémente les dés standard, les groupes, les 
 - [ADR 0001 — Résultat avant animation](documentation/adr/0001-resultat-avant-animation.md)
 - [ADR 0002 — Injection directe du générateur JDK](documentation/adr/0002-injection-generateur-jdk.md)
 - [ADR 0003 — Assemblage explicite Spring Boot](documentation/adr/0003-assemblage-explicite-spring-boot.md)
+- [ADR 0004 — Architecture hexagonale frontend](documentation/adr/0004-architecture-hexagonale-frontend.md)
 - [Contrat OpenAPI REST](documentation/openapi/dice-roller.yaml)
 
 ## Développement
@@ -28,7 +29,7 @@ mvn -f backend/pom.xml -pl dice-adapter-rest -am test
 mvn -f backend/pom.xml clean verify
 ```
 
-Le backend contient le domaine et les modules hexagonaux prévus. Le frontend Angular et le plugin Android Capacitor partageront le même contrat de lancer.
+Le backend contient le domaine et les modules hexagonaux prévus. Le frontend Angular et le plugin Android Capacitor partageront le même contrat de lancer. L'architecture frontend est validée (ADR 0004) : workspace multi-projets, cœur TypeScript indépendant d'Angular, composition explicite et adaptateurs interchangeables. Le workspace reste à initialiser.
 
 ## Démarrage rapide du serveur
 

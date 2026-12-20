@@ -223,3 +223,34 @@ classDiagram
 ```
 
 DiceRollerApplication appelle SpringApplication.run. DiceConfiguration déclare les trois méthodes @Bean ; le conteneur Spring résout les dépendances des composants importés. Les beans sont singleton par défaut. Le générateur Random est partagé et thread-safe ; les objets représentant chaque lancer sont construits dans le service.
+
+## Modèle applicatif frontend (cible conceptuelle)
+
+```mermaid
+classDiagram
+    class DiceRollerPort {
+        <<interface>>
+    }
+    class DiceAnimationPort {
+        <<interface>>
+    }
+    class RollRequest
+    class RollResult
+    class DiceRollerService
+    class RollState
+    class DiceRollerComponent
+    class HttpDiceRollerAdapter
+    class CapacitorDiceRollerAdapter
+    class DiceAnimationAdapter
+    DiceRollerService --> DiceRollerPort
+    DiceRollerService --> DiceAnimationPort
+    DiceRollerService --> RollState
+    DiceRollerPort ..> RollRequest
+    DiceRollerPort ..> RollResult
+    DiceRollerComponent --> DiceRollerService
+    HttpDiceRollerAdapter ..|> DiceRollerPort
+    CapacitorDiceRollerAdapter ..|> DiceRollerPort
+    DiceAnimationAdapter ..|> DiceAnimationPort
+```
+
+Le service est instancié par lanceur, orchestre le tirage puis l'animation et conserve le résultat. Les états indicatifs sont IDLE, ROLLING, ANIMATING, COMPLETED et FAILED ; les transitions et signatures exactes restent à définir. Une erreur d'animation ne transforme pas un tirage réussi en échec. Les règles de calcul restent dans Java. Voir l'[ADR 0004](../adr/0004-architecture-hexagonale-frontend.md).

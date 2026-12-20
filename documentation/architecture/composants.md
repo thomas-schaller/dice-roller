@@ -1,24 +1,34 @@
 # Composants
 
-## Frontend partagé
+## Frontend partagé (cible)
 
-Les flèches pleines indiquent les appels. Les flèches en pointillé indiquent les implémentations fournies par injection.
+Les flèches représentent les dépendances directes autorisées principales ; la matrice exhaustive figure dans l'[ADR 0004](../adr/0004-architecture-hexagonale-frontend.md).
 
 ```mermaid
 flowchart TD
-    C["Carnet d’aventure"] --> U
-    G["Gestion-personnage"] --> U
-    A["dice-app · Web ou Android"] --> U
-    U["dice-ui · DiceRollerComponent"] --> R["DiceRollerPort"]
-    U --> V["DiceAnimationPort"]
-    H["dice-adapter-http"] -.-> R
-    P["dice-adapter-capacitor"] -.-> R
-    T["dice-animation · Three.js ou 2D"] -.-> V
-    H --> S["POST /api/v1/rolls"]
-    P --> J["DicePlugin.roll"]
+    H["Hôtes : dice-app, Carnet d’aventure, Gestion-personnage"] --> U["dice-ui"]
+    H --> N["dice-angular"]
+    H --> R["dice-adapter-http"]
+    H --> C["dice-adapter-capacitor"]
+    H --> V["dice-animation"]
+    U --> N
+    U --> A["dice-application"]
+    N --> A
+    N --> K["dice-contracts"]
+    A --> K
+    U --> K
+    R --> K
+    C --> K
+    V --> K
+    R --> N
+    C --> N
+    V --> N
+    R --> S["REST Spring Boot"]
+    C --> J["DicePlugin Java"]
+    V --> T["Three.js"]
 ```
 
-Le projet `dice-contracts` porte les deux ports TypeScript, les jetons d’injection et les types RollRequest et RollResult. Chaque hôte choisit son adaptateur au démarrage. Le composant reste indépendant de HttpClient et de Capacitor.
+Les hôtes choisissent les adaptateurs et les assemblent explicitement. Les contrats et l'application restent indépendants d'Angular ; les tokens et factories sont dans dice-angular. Le service applicatif avec état et la scène sont propres à chaque instance du lanceur. Les DTO REST restent internes à l'adaptateur HTTP. ESLint et Dependency Cruiser contrôleront les frontières, les imports internes et les cycles.
 
 ## Moteur Java
 
