@@ -149,3 +149,20 @@ flowchart LR
 ```
 
 Les flèches du port indiquent les implémentations sélectionnées par l'hôte, pas des dépendances du cœur. Noms indicatifs.
+
+## Distribution et composition Android (cible ADR 0010)
+
+```mermaid
+flowchart TD
+    M[Modules Maven Java partagés] --> P[GitHub Packages Maven]
+    P --> G[Gradle et plugin Capacitor]
+    M --> B[Bootstrap Spring Boot]
+    B --> J[JAR autonome / Releases]
+    B --> D[Image Docker / GHCR]
+    L[Bibliothèques Angular] --> N[GitHub Packages npm]
+    L --> C[Build CSR dice-android]
+    C --> A[APK signé / Releases]
+    G --> A
+```
+
+L'APK embarque le moteur natif et les ressources statiques, sans appel REST ni serveur local. La compatibilité Java/Android est un prérequis expérimental. Les canaux de publication sont des cibles, non des artefacts déjà disponibles.
