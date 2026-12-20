@@ -302,3 +302,14 @@ classDiagram
 ```
 
 Entrées et événements conceptuels, non signatures finales. Un seul groupe dans l'UI ; validation stricte de editable et autoRoll.
+
+## Adaptateurs de présentation (cible ADR 0009)
+
+```mermaid
+classDiagram
+    DiceAnimationPort <|.. NoOpDiceAnimationAdapter
+    DiceAnimationPort <|.. SvgDiceAnimationAdapter
+    DiceAnimationPort <|.. ThreeJsDiceAnimationAdapter
+```
+
+Seul l'adaptateur sans animation est nécessaire initialement. Les deux autres sont des évolutions, non implémentées.

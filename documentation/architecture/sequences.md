@@ -26,10 +26,10 @@ sequenceDiagram
     C-->>A: 200 RollResult
     A-->>F: RollResult validé
     F->>F: Contrôler intégrité et accepter le résultat
-    F->>V: Animer le résultat définitif
+    F->>V: Présenter le résultat définitif (NoOp en V1)
     V-->>F: Fin
     F-->>U: Résultat et état terminé
-    U->>U: Afficher le D20 sur 16 et le total 20
+    U->>U: Afficher le SVG D20 sur 16 et le total 20
     U-->>H: rolled(result)
     H->>H: Comparer au seuil et écrire le journal
 ```
@@ -64,7 +64,7 @@ sequenceDiagram
     S-->>P: Groupes et total
     P-->>A: Résolution de l’appel natif
     A-->>F: RollResult
-    F->>V: Animer le résultat local
+    F->>V: Présenter le résultat local (NoOp en V1)
     V-->>F: Fin
     F-->>U: Résultat et état terminé
     U->>U: Afficher le résultat local
@@ -283,3 +283,25 @@ sequenceDiagram
 ```
 
 Les timeouts techniques HTTP, Capacitor et animation sont respectivement 5, 3 et 5 secondes ; protections applicatives 6, 4 et 6 secondes. La destruction externe nettoie sans nouvel événement ; l'hôte évite la destruction entre acceptation et livraison (ADR 0008). Aucun retry automatique. Voir [ADR 0007](../adr/0007-contrats-typescript-et-communication.md).
+
+## Présentation statique initiale (cible ADR 0009)
+
+```mermaid
+sequenceDiagram
+    participant H as Hôte
+    participant U as dice-ui
+    participant F as DiceRollerService
+    participant P as DiceRollerPort
+    participant N as NoOpDiceAnimationAdapter
+    U->>F: roll(request)
+    F->>P: roll(request, signal)
+    P-->>F: RollResult
+    F->>F: Valider et accepter
+    F->>N: animate(result, signal)
+    N-->>F: Fin immédiate
+    F-->>U: COMPLETED et résultat
+    U->>U: Afficher HTML/SVG et total
+    U-->>H: rolled(result)
+```
+
+Les séquences d'interruption graphique concernent les étapes animées ultérieures.

@@ -8,7 +8,7 @@ Le module Java 17 `dice-domain` implémente les dés standard, les groupes, les 
 
 ## Priorités frontend
 
-1. Bibliothèques Angular réutilisables et application de développement et de tests `dice-app`.
+1. Prototype anticipé de compatibilité Java/Android, puis bibliothèques Angular réutilisables et application de développement et de tests `dice-app` avec SVG statique.
 2. Intégration dans Carnet d’aventure.
 3. Application `dice-android` hors connexion (prototype de compatibilité Java anticipé).
 4. Refonte de Carnet d’aventure et Gestion-personnage : déplacer l’interface de création de personnage vers Gestion-personnage, puis y intégrer le lanceur.
@@ -29,9 +29,16 @@ Le déploiement Web public de `dice-app` est facultatif. `dice-ui` utilise HTML 
 - [ADR 0006 — Stratégie de tests frontend](documentation/adr/0006-strategie-tests-frontend.md)
 - [ADR 0007 — Contrats TypeScript et communication](documentation/adr/0007-contrats-typescript-et-communication.md)
 - [ADR 0008 — Fonctionnalités et intégration](documentation/adr/0008-fonctionnalites-et-integration.md)
+- [ADR 0009 — Représentation graphique et animation progressive](documentation/adr/0009-representation-graphique-et-animation-progressive.md)
+- [ADR 0010 — Android et distribution](documentation/adr/0010-android-et-distribution.md)
+- [Feuille de route](documentation/feuille-de-route.md)
 - [Contrat OpenAPI REST](documentation/openapi/dice-roller.yaml)
 
 L'interface V1 est limitée à un groupe, sans réduire le support multigroupe du moteur. L'intégration utilise request, editable et autoRoll ; les deux derniers ne peuvent être simultanément vrais. Voir ADR 0008.
+
+La première représentation est statique en HTML/SVG, sans Three.js. L'animation 2D puis 3D sont des évolutions ultérieures ; le port d'animation reste disponible avec un adaptateur sans animation. Voir ADR 0009.
+
+La distribution cible est documentée dans l'ADR 0010 : modules Maven et npm via GitHub Packages, JAR et APK signé via Releases, image Docker via GHCR. Le prototype Android précède le développement frontend complet. Les animations 2D et 3D sont reportées.
 
 ## Développement
 

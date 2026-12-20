@@ -82,3 +82,7 @@ java -jar backend/dice-bootstrap/target/dice-bootstrap-0.1.0-SNAPSHOT.jar
 ```
 
 Le JAR Maven initial est conservé sous le suffixe .jar.original. Le développeur a confirmé la validation du packaging et du démarrage. Aucun APK n'est encore produit. La persistance, l'authentification et la configuration CORS ne sont pas implémentées.
+
+## Distribution et réutilisation Android (cible)
+
+Voir [ADR 0010](../documentation/adr/0010-android-et-distribution.md). Les JAR ordinaires dice-domain et dice-application seront publiés dans GitHub Packages Maven et consommés par Gradle ; Maven Local pour le développement. Le prototype Android vérifie les API Java réelles et le desugaring avant de fixer minSdk. Le JAR serveur autonome sera distribué via GitHub Releases et une image Docker versionnée via GHCR. Publication et signature restent à mettre en place ; aucun serveur local Android.
