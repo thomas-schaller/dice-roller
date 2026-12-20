@@ -114,3 +114,24 @@ Voir [ADR 0005](../adr/0005-choix-technologiques-frontend.md). Les racines de co
 ## Stratégie de tests frontend (cible)
 
 Voir [ADR 0006](../adr/0006-strategie-tests-frontend.md). Tests unitaires purs Vitest pour le cœur, TestBed zoneless ciblé pour Angular, Harnesses publics dice-ui/testing et fakes dice-application/testing réservés aux tests et compositions dédiées. HttpTestingController pour HTTP, conformité OpenAPI et Playwright avec moteur fake ou backend réel. Tests Android spécialisés ultérieurs. ESLint et Dependency Cruiser vérifient les frontières et leurs règles sont elles-mêmes testées. CI orchestrée et protection de main prévues ; aucune configuration opérationnelle n'est présumée.
+
+## Communication et déploiement (cible ADR 0007)
+
+Les flèches suivantes représentent les interactions à l'exécution, pas les dépendances de compilation.
+
+```mermaid
+flowchart TD
+    U["dice-ui : Signals et traduction"] --> N["dice-angular : notifications"]
+    N --> A["dice-application : Promise, état, timeout, annulation"]
+    A --> P["DiceRollerPort"]
+    A --> V["DiceAnimationPort"]
+    P -. HTTP .-> H["Adaptateur HTTP : RxJS"]
+    P -. local .-> C["Adaptateur Capacitor"]
+    V -. rendu .-> T["Three.js"]
+    H --> X["Proxy Angular ou reverse proxy HTTPS"]
+    X --> R["Spring Boot REST"]
+    R --> J["Moteur Java partagé"]
+    C --> J
+```
+
+L'hôte injecte la configuration HTTP ; les adaptateurs valident et normalisent les échanges. Le cœur contrôle leur intégrité et conserve le résultat accepté. Le reverse proxy est privilégié en production ; CORS optionnel et désactivé par défaut. Les codes métier Java et ProblemDetail enrichi sont une évolution prévue, non implémentée. Voir [ADR 0007](../adr/0007-contrats-typescript-et-communication.md).

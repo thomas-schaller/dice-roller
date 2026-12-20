@@ -230,13 +230,42 @@ DiceRollerApplication appelle SpringApplication.run. DiceConfiguration déclare 
 classDiagram
     class DiceRollerPort {
         <<interface>>
+        +roll(request, signal) Promise~RollResult~
     }
     class DiceAnimationPort {
         <<interface>>
+        +animate(result, signal) Promise~void~
     }
-    class RollRequest
-    class RollResult
-    class DiceRollerService
+    class RollRequest {
+        +readonly groups
+    }
+    class RollResult {
+        +readonly groups
+        +readonly total
+    }
+    class DiceGroupRequest {
+        +readonly faces
+        +readonly quantity
+        +readonly modifier
+    }
+    class DiceGroupResult {
+        +readonly faces
+        +readonly values
+        +readonly modifier
+        +readonly total
+    }
+    class DiceRollerError {
+        +readonly code
+        +readonly parameters
+        +cause
+    }
+    class DiceRollerService {
+        -operationId
+        -AbortController controller
+    }
+    RollRequest --> DiceGroupRequest
+    RollResult --> DiceGroupResult
+    DiceRollerService ..> DiceRollerError
     class RollState
     class DiceRollerComponent
     class HttpDiceRollerAdapter
@@ -253,4 +282,6 @@ classDiagram
     DiceAnimationAdapter ..|> DiceAnimationPort
 ```
 
-Le service est instancié par lanceur, orchestre le tirage puis l'animation et conserve le résultat. Les états indicatifs sont IDLE, ROLLING, ANIMATING, COMPLETED et FAILED ; les transitions et signatures exactes restent à définir. Une erreur d'animation ne transforme pas un tirage réussi en échec. Les règles de calcul restent dans Java. Voir l'[ADR 0004](../adr/0004-architecture-hexagonale-frontend.md).
+Le service est instancié par lanceur, orchestre le tirage puis l'animation et conserve le résultat. Les états indicatifs sont IDLE, ROLLING, ANIMATING, COMPLETED, FAILED et CANCELLED ; les transitions et signatures exactes restent à définir. Une erreur d'animation ne transforme pas un tirage réussi en échec. Les règles de calcul restent dans Java. Voir l'[ADR 0004](../adr/0004-architecture-hexagonale-frontend.md).
+
+Les classes du diagramme frontend représentent des contrats conceptuels (interfaces readonly et factories immuables pour les données), pas des classes TypeScript imposées. Les ports acceptent AbortSignal ; les signatures exactes restent à finaliser. Les erreurs normalisées portent des codes et paramètres structurés, avec cause technique. Le domaine Java reste l'autorité ; ses futures exceptions métier ne sont pas représentées comme implémentées. Voir [ADR 0007](../adr/0007-contrats-typescript-et-communication.md).
