@@ -28,7 +28,10 @@ Le déploiement Web public de `dice-app` est facultatif. `dice-ui` utilise HTML 
 - [ADR 0005 — Choix technologiques frontend](documentation/adr/0005-choix-technologiques-frontend.md)
 - [ADR 0006 — Stratégie de tests frontend](documentation/adr/0006-strategie-tests-frontend.md)
 - [ADR 0007 — Contrats TypeScript et communication](documentation/adr/0007-contrats-typescript-et-communication.md)
+- [ADR 0008 — Fonctionnalités et intégration](documentation/adr/0008-fonctionnalites-et-integration.md)
 - [Contrat OpenAPI REST](documentation/openapi/dice-roller.yaml)
+
+L'interface V1 est limitée à un groupe, sans réduire le support multigroupe du moteur. L'intégration utilise request, editable et autoRoll ; les deux derniers ne peuvent être simultanément vrais. Voir ADR 0008.
 
 ## Développement
 
