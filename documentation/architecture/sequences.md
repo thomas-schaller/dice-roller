@@ -19,12 +19,13 @@ sequenceDiagram
     U->>U: Clic et verrouillage du bouton
     U->>F: roll(request)
     F->>F: Refuser un lancer concurrent
-    F->>A: roll(request)
+    F->>A: roll(request, signal)
     A->>C: POST /api/v1/rolls
     C->>M: roll(DiceExpressionCommand)
     M-->>C: Face 16, bonus 4, total 20
     C-->>A: 200 RollResult
-    A-->>F: RollResult
+    A-->>F: RollResult validé
+    F->>F: Contrôler intégrité et accepter le résultat
     F->>V: Animer le résultat définitif
     V-->>F: Fin
     F-->>U: Résultat et état terminé
@@ -39,13 +40,13 @@ sequenceDiagram
 </dice-roller>
 ```
 
-L’annulation avant envoi ferme le sélecteur. Une fois la requête partie, ignorer les doubles clics. La stratégie de déduplication et un éventuel identifiant de lancer restent à définir.
+L’annulation avant envoi ferme le sélecteur. Une fois la requête partie, ignorer les doubles clics ; l'attente peut être annulée avant acceptation du résultat. Aucun retry automatique ni clé d'idempotence en V1. L'identifiant interne protège uniquement l'état applicatif.
 
 ## Android hors connexion
 
 ```mermaid
 sequenceDiagram
-    participant U as dice-app et dice-ui
+    participant U as dice-android et dice-ui
     participant F as DiceRollerService
     participant A as Adaptateur Capacitor
     participant P as DicePlugin
@@ -54,7 +55,7 @@ sequenceDiagram
     participant R as RandomGenerator
     participant V as DiceAnimationPort
     U->>F: roll(2d6)
-    F->>A: roll(2d6)
+    F->>A: roll(2d6, signal)
     A->>P: DicePlugin.roll(request)
     P->>S: roll(DiceExpressionCommand)
     S->>E: roll()
@@ -79,14 +80,14 @@ sequenceDiagram
     participant P as DiceRollerPort
     participant V as DiceAnimationPort
     U->>F: roll(request)
-    F->>P: roll(request)
+    F->>P: roll(request, signal)
     alt Erreur de validation ou de transport
         P-->>F: Erreur
         F-->>U: État en échec
         U->>U: Afficher le message et réactiver la saisie
     else Résultat reçu
         P-->>F: Résultat définitif
-        F->>V: animate(result)
+        F->>V: animate(result, signal)
         alt Animation terminée
             V-->>F: Fin
         else WebGL indisponible ou interruption
@@ -233,3 +234,51 @@ sequenceDiagram
 ```
 
 Le port est 8080 par défaut ; les tests HTTP utilisent RANDOM_PORT. Les tests de contexte MOCK ne démarrent pas de serveur réseau.
+
+## Annulation et timeout moteur (cible)
+
+```mermaid
+sequenceDiagram
+    participant U as UI
+    participant F as DiceRollerService
+    participant A as Adaptateur HTTP ou Capacitor
+    U->>F: roll(request)
+    F->>A: roll(request, signal)
+    alt Annulation volontaire avant acceptation
+        U->>F: Annuler attente
+        F->>F: Invalider opération, CANCELLED
+    else Timeout technique ou applicatif
+        F->>F: Invalider opération, FAILED TIMEOUT
+    end
+    F->>A: AbortSignal
+    Note over A: Désabonnement HTTP ou abandon logique natif
+    F-->>U: État terminal unique
+    opt Réponse ou rejet tardif
+        A-->>F: Fin tardive
+        F->>F: Ignorer
+    end
+```
+
+## Interruption de présentation (cible)
+
+```mermaid
+sequenceDiagram
+    participant H as Hôte
+    participant U as UI
+    participant F as DiceRollerService
+    participant V as Animation
+    Note over F: Résultat valide déjà accepté
+    F->>V: animate(result, signal)
+    alt Passage volontaire
+        U->>F: Passer animation
+    else Timeout ou erreur graphique
+        V-->>F: Incident ou expiration
+    end
+    F->>V: AbortSignal et nettoyage
+    F->>F: Conserver résultat, COMPLETED
+    F-->>U: Présenter mêmes valeurs
+    U-->>H: rolled(result) une seule fois
+    Note over F,V: Ignorer toute fin tardive
+```
+
+Les timeouts techniques HTTP, Capacitor et animation sont respectivement 5, 3 et 5 secondes ; protections applicatives 6, 4 et 6 secondes. La destruction externe nettoie sans nouvel événement ; la livraison à l'hôte dans ce cas reste à préciser. Aucun retry automatique. Voir [ADR 0007](../adr/0007-contrats-typescript-et-communication.md).
