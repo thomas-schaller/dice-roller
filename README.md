@@ -26,6 +26,7 @@ Le déploiement Web public de `dice-app` est facultatif. `dice-ui` utilise HTML 
 - [ADR 0003 — Assemblage explicite Spring Boot](documentation/adr/0003-assemblage-explicite-spring-boot.md)
 - [ADR 0004 — Architecture hexagonale frontend](documentation/adr/0004-architecture-hexagonale-frontend.md)
 - [ADR 0005 — Choix technologiques frontend](documentation/adr/0005-choix-technologiques-frontend.md)
+- [ADR 0006 — Stratégie de tests frontend](documentation/adr/0006-strategie-tests-frontend.md)
 - [Contrat OpenAPI REST](documentation/openapi/dice-roller.yaml)
 
 ## Développement
@@ -40,6 +41,8 @@ mvn -f backend/pom.xml clean verify
 ```
 
 Le backend contient le domaine et les modules hexagonaux prévus. Le frontend Angular et le plugin Android Capacitor partageront le même contrat de lancer. L'architecture frontend est validée (ADR 0004) : workspace multi-projets, cœur TypeScript indépendant d'Angular, composition explicite et adaptateurs interchangeables. Les 14 choix technologiques sont validés (ADR 0005) : Angular stable, Node.js LTS compatible, TypeScript strict, pnpm, standalone, Signals/RxJS, zoneless compatible Zone.js, état local, SCSS et contrat CSS, qualité automatisée, CSR et traductions françaises/anglaises. Signal Forms est conditionné à sa maturité, avec Typed Reactive Forms en repli. Le workspace reste à initialiser ; les versions exactes et les configurations seront vérifiées à cette étape.
+
+La stratégie de tests frontend est validée (ADR 0006) : Vitest, TestBed ciblé zoneless, Harnesses et fakes réutilisables, tests HTTP et OpenAPI, Playwright, TCRDD, couverture V8 et contrôles architecturaux bloquants. GitHub Actions et les pull requests obligatoires sont prévus ; les workflows et la protection technique de main restent à mettre en place.
 
 ## Démarrage rapide du serveur
 

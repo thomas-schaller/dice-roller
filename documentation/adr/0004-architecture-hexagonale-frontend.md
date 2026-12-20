@@ -63,7 +63,7 @@ Dépendances directes autorisées entre projets (liste exhaustive hors dépendan
 | dice-app | Toutes les bibliothèques ci-dessus selon les besoins |
 | dice-android | Toutes les bibliothèques ci-dessus selon les besoins, sans dépendance à dice-app |
 
-Le cœur ne dépend ni d'Angular, ni de Capacitor, ni de Three.js. Aucun cycle ni import profond entre bibliothèques. ESLint fournit un retour rapide sur les imports ; Dependency Cruiser contrôle le graphe résolu, y compris les alias et imports relatifs selon configuration. Les règles et leur efficacité seront testées lors de l'implémentation. Les contrôles globaux sont exécutés avant intégration et en CI, sans imposer leur exécution à chaque microcycle TCRDD.
+Le cœur ne dépend ni d'Angular, ni de Capacitor, ni de Three.js. Aucun cycle ni import profond entre bibliothèques. ESLint fournit un retour rapide sur les imports ; Dependency Cruiser contrôle le graphe résolu, y compris les alias et imports relatifs selon configuration. Les règles bloquantes et les tests de leur efficacité sont définis dans l'[ADR 0006](0006-strategie-tests-frontend.md). Les points d'entrée secondaires dice-application/testing et dice-ui/testing sont réservés aux tests et compositions dédiées, hors production normale. Les contrôles globaux sont exécutés avant intégration et en CI, sans imposer leur exécution à chaque microcycle TCRDD.
 
 ## Composition et cycle de vie
 
@@ -83,4 +83,4 @@ Les décisions T01 à T14 sont consolidées dans l'[ADR 0005](0005-choix-technol
 
 ## Conséquences et décisions restantes
 
-Davantage de bibliothèques et de configuration, en échange d'une isolation testable, de la réutilisation et de la possibilité de remplacer les adaptateurs. Développement TDD/TCRDD. Aucun workspace ni outil n'est installé par cet ADR. Versions, signatures exactes, notification d'état, validation JSON à l'exécution, détails d'animation, compatibilité Android et stratégie de tests restent à préciser. Persistance hors V1.
+Davantage de bibliothèques et de configuration, en échange d'une isolation testable, de la réutilisation et de la possibilité de remplacer les adaptateurs. Développement TDD/TCRDD. Aucun workspace ni outil n'est installé par cet ADR. Versions, signatures exactes, notification d'état, validation JSON à l'exécution, détails d'animation, et compatibilité Android restent à préciser. La stratégie de tests est consolidée dans l'ADR 0006 ; ses configurations restent à implémenter. Persistance hors V1.
