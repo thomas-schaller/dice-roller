@@ -6,7 +6,7 @@ Les flèches représentent les dépendances directes autorisées principales ; l
 
 ```mermaid
 flowchart TD
-    H["Hôtes : dice-app, Carnet d’aventure, Gestion-personnage"] --> U["dice-ui"]
+    H["Hôtes : dice-app, dice-android, Carnet d’aventure, Gestion-personnage"] --> U["dice-ui"]
     H --> N["dice-angular"]
     H --> R["dice-adapter-http"]
     H --> C["dice-adapter-capacitor"]
@@ -29,6 +29,8 @@ flowchart TD
 ```
 
 Les hôtes choisissent les adaptateurs et les assemblent explicitement. Les contrats et l'application restent indépendants d'Angular ; les tokens et factories sont dans dice-angular. Le service applicatif avec état et la scène sont propres à chaque instance du lanceur. Les DTO REST restent internes à l'adaptateur HTTP. ESLint et Dependency Cruiser contrôleront les frontières, les imports internes et les cycles.
+
+Dice-app est le banc d’essai de développement et de tests ; dice-android est une racine de composition dédiée, indépendante de dice-app, avec adaptateur Capacitor et ressources embarquées. Priorité : Carnet d’aventure, puis Android hors connexion, puis refonte et intégration de Gestion-personnage. Dice-ui utilise HTML natif et Angular CDK selon les besoins, avec variables CSS publiques et sans Angular Material. Le rendu Three.js dispose de sa propre configuration graphique.
 
 ## Moteur Java
 

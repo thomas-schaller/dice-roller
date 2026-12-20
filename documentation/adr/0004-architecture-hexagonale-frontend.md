@@ -23,7 +23,8 @@ Le backend REST V1 est implémenté. Le frontend Angular doit être réutilisabl
 
 ## Workspace cible
 
-- dice-app : application autonome et racine de composition.
+- dice-app : application de développement, de démonstration et de tests, racine de composition ; déploiement Web public facultatif.
+- dice-android : application Angular dédiée à Capacitor, créée ultérieurement, racine de composition indépendante de dice-app.
 - dice-contracts : modèles RollRequest, RollResult et ports DiceRollerPort, DiceAnimationPort.
 - dice-application : orchestration et état du lancer, sans Angular.
 - dice-angular : tokens, factories et providers d'intégration.
@@ -33,6 +34,14 @@ Le backend REST V1 est implémenté. Le frontend Angular doit être réutilisabl
 - dice-animation : rendu Three.js et stratégie de présentation de secours.
 
 Les bibliothèques sont créées selon les besoins. Les répertoires internes suivent leurs responsabilités (models/ports, services/state, tokens/providers/factories, fonctionnalités UI, dto/mappers/adapters, scène/rendu). Les tests unitaires *.spec.ts sont proches du code ; les tests end-to-end sont séparés. Aucun répertoire générique sans responsabilité définie. Les consommateurs passent par public-api.ts et les points d'entrée publics.
+
+## Priorités et révision du périmètre (2026-12-20)
+
+Développer les bibliothèques et dice-app comme banc d’essai, puis intégrer le lanceur dans Carnet d’aventure. Réaliser ensuite dice-android entièrement hors connexion, avant la refonte de Carnet d’aventure et Gestion-personnage (déplacement de l’interface de création de personnage vers Gestion-personnage), puis intégrer le lanceur dans Gestion-personnage. Anticiper un prototype de compatibilité Java/Android, notamment RandomGenerator. Aucun déploiement Web autonome n’est un prérequis Android. Les ressources et le moteur Java sont embarqués dans l’APK ; aucun serveur REST distant ou local n’est requis.
+
+## Présentation réutilisable (T05 validée)
+
+Dice-ui utilise HTML natif et Angular CDK selon les besoins, sans dépendance à Angular Material. Un contrat public de variables CSS avec valeurs par défaut permet aux hôtes de personnaliser les styles et de suivre dynamiquement leurs thèmes. La correspondance avec les variables Material appartient à l’hôte ; les noms exacts et les valeurs du contrat restent à définir. La configuration du rendu Three.js est distincte. Les hôtes restent libres de leur bibliothèque graphique. Aucun ajout de Material dans dice-app ou dice-android sans besoin identifié. Les contrôles personnalisés doivent être testés, notamment pour l’accessibilité et le clavier.
 
 ## Frontières
 
@@ -47,7 +56,8 @@ Dépendances directes autorisées entre projets (liste exhaustive hors dépendan
 | dice-adapter-http | dice-contracts, dice-angular |
 | dice-adapter-capacitor | dice-contracts, dice-angular |
 | dice-animation | dice-contracts, dice-angular |
-| dice-app | Toutes les bibliothèques ci-dessus |
+| dice-app | Toutes les bibliothèques ci-dessus selon les besoins |
+| dice-android | Toutes les bibliothèques ci-dessus selon les besoins, sans dépendance à dice-app |
 
 Le cœur ne dépend ni d'Angular, ni de Capacitor, ni de Three.js. Aucun cycle ni import profond entre bibliothèques. ESLint fournit un retour rapide sur les imports ; Dependency Cruiser contrôle le graphe résolu, y compris les alias et imports relatifs selon configuration. Les règles et leur efficacité seront testées lors de l'implémentation. Les contrôles globaux sont exécutés avant intégration et en CI, sans imposer leur exécution à chaque microcycle TCRDD.
 

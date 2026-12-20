@@ -1,10 +1,19 @@
 # Dice Roller
 
-Lanceur de dés Web et Android hors connexion, intégrable dans Carnet d’aventure et Gestion-personnage.
+Lanceur de dés réutilisable dans Carnet d’aventure et Gestion-personnage, avec une application Android hors connexion prévue.
 
 ## État du projet
 
 Le module Java 17 `dice-domain` implémente les dés standard, les groupes, les expressions et leurs résultats. Les tests unitaires du domaine ont été validés localement. Le module `dice-application` implémente le port entrant, les commandes immuables et le service de lancer avec injection du générateur aléatoire. Les tests du domaine et de l'application ont été validés localement. L'adaptateur REST implémente POST /api/v1/rolls, les DTO, le mapping et les réponses ProblemDetail. Ses 75 tests ont été confirmés verts localement. Le bootstrap Spring Boot est implémenté et ses 20 tests sont validés localement. Le backend REST V1 est exécutable sous forme de JAR autonome ; son démarrage et le packaging ont été validés par le développeur. Le frontend et Android restent à implémenter ; la persistance est hors V1.
+
+## Priorités frontend
+
+1. Bibliothèques Angular réutilisables et application de développement et de tests `dice-app`.
+2. Intégration dans Carnet d’aventure.
+3. Application `dice-android` hors connexion (prototype de compatibilité Java anticipé).
+4. Refonte de Carnet d’aventure et Gestion-personnage : déplacer l’interface de création de personnage vers Gestion-personnage, puis y intégrer le lanceur.
+
+Le déploiement Web public de `dice-app` est facultatif. `dice-ui` utilise HTML natif et Angular CDK selon les besoins, avec un contrat de personnalisation par variables CSS, sans dépendance à Angular Material.
 
 ## Documentation
 
