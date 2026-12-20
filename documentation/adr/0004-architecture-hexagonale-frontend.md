@@ -43,6 +43,10 @@ Développer les bibliothèques et dice-app comme banc d’essai, puis intégrer 
 
 Dice-ui utilise HTML natif et Angular CDK selon les besoins, sans dépendance à Angular Material. Un contrat public de variables CSS avec valeurs par défaut permet aux hôtes de personnaliser les styles et de suivre dynamiquement leurs thèmes. La correspondance avec les variables Material appartient à l’hôte ; les noms exacts et les valeurs du contrat restent à définir. La configuration du rendu Three.js est distincte. Les hôtes restent libres de leur bibliothèque graphique. Aucun ajout de Material dans dice-app ou dice-android sans besoin identifié. Les contrôles personnalisés doivent être testés, notamment pour l’accessibilité et le clavier.
 
+## Composants standalone (T06 validée)
+
+Tous les nouveaux composants, directives et pipes Angular de Dice Roller sont standalone. Aucun NgModule propre au projet n’est introduit. Les composants déclarent directement leurs dépendances de template via imports ; les bibliothèques tierces exposant des NgModules peuvent néanmoins être importées si nécessaire. Les applications dice-app et dice-android utilisent un bootstrap standalone et une configuration explicite des providers. Les points d’entrée publics de dice-ui exposent les composants réutilisables sans imposer de module d’assemblage aux hôtes. Le découpage hexagonal et les frontières entre bibliothèques restent inchangés. Cette approche facilite les imports ciblés, les tests isolés et la réutilisation ; l’alternative NgModules propres au projet est écartée pour éviter une couche de déclaration supplémentaire.
+
 ## Frontières
 
 Dépendances directes autorisées entre projets (liste exhaustive hors dépendances internes au projet) :
