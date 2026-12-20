@@ -4,7 +4,7 @@ Les séquences d'intégration Web et Android ci-dessous sont des cibles. Les sé
 
 ## Test depuis une application Angular
 
-L’hôte conserve le contexte du test et la difficulté. Il transmet uniquement les dés et le bonus. Le mode libre autorise la saisie, le mode préconfiguré verrouille les champs et le mode automatique déclenche une fois le lancer dès l’ouverture.
+L’hôte conserve le contexte du test et la difficulté. Il transmet uniquement les dés et le bonus. request fournit l'expression initiale ; editable autorise la saisie ; autoRoll déclenche une fois à l'activation. editable et autoRoll simultanément vrais sont rejetés avant tout appel moteur.
 
 ```mermaid
 sequenceDiagram
@@ -15,8 +15,8 @@ sequenceDiagram
     participant C as Contrôleur REST
     participant M as DiceExpressionUseCase
     participant V as DiceAnimationPort
-    H->>U: request = 1d20 + 4, mode préconfiguré
-    U->>U: Clic et verrouillage du bouton
+    H->>U: request = 1d20 + 4, editable=false, autoRoll=false
+    U->>U: Valider configuration, clic et verrouillage du bouton
     U->>F: roll(request)
     F->>F: Refuser un lancer concurrent
     F->>A: roll(request, signal)
@@ -35,7 +35,7 @@ sequenceDiagram
 ```
 
 ```html
-<dice-roller [request]="test" mode="PRECONFIGURED"
+<dice-roller [request]="test" [editable]="false" [autoRoll]="false"
   (rolled)="resoudreTest($event)" (cancelled)="fermer()">
 </dice-roller>
 ```
@@ -84,7 +84,8 @@ sequenceDiagram
     alt Erreur de validation ou de transport
         P-->>F: Erreur
         F-->>U: État en échec
-        U->>U: Afficher le message et réactiver la saisie
+        U->>U: Afficher le message et réactiver les actions autorisées
+        U-->>H: rollFailed(error)
     else Résultat reçu
         P-->>F: Résultat définitif
         F->>V: animate(result, signal)
@@ -281,4 +282,4 @@ sequenceDiagram
     Note over F,V: Ignorer toute fin tardive
 ```
 
-Les timeouts techniques HTTP, Capacitor et animation sont respectivement 5, 3 et 5 secondes ; protections applicatives 6, 4 et 6 secondes. La destruction externe nettoie sans nouvel événement ; la livraison à l'hôte dans ce cas reste à préciser. Aucun retry automatique. Voir [ADR 0007](../adr/0007-contrats-typescript-et-communication.md).
+Les timeouts techniques HTTP, Capacitor et animation sont respectivement 5, 3 et 5 secondes ; protections applicatives 6, 4 et 6 secondes. La destruction externe nettoie sans nouvel événement ; l'hôte évite la destruction entre acceptation et livraison (ADR 0008). Aucun retry automatique. Voir [ADR 0007](../adr/0007-contrats-typescript-et-communication.md).

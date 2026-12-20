@@ -285,3 +285,20 @@ classDiagram
 Le service est instancié par lanceur, orchestre le tirage puis l'animation et conserve le résultat. Les états indicatifs sont IDLE, ROLLING, ANIMATING, COMPLETED, FAILED et CANCELLED ; les transitions et signatures exactes restent à définir. Une erreur d'animation ne transforme pas un tirage réussi en échec. Les règles de calcul restent dans Java. Voir l'[ADR 0004](../adr/0004-architecture-hexagonale-frontend.md).
 
 Les classes du diagramme frontend représentent des contrats conceptuels (interfaces readonly et factories immuables pour les données), pas des classes TypeScript imposées. Les ports acceptent AbortSignal ; les signatures exactes restent à finaliser. Les erreurs normalisées portent des codes et paramètres structurés, avec cause technique. Le domaine Java reste l'autorité ; ses futures exceptions métier ne sont pas représentées comme implémentées. Voir [ADR 0007](../adr/0007-contrats-typescript-et-communication.md).
+
+## Contrat public du composant (cible ADR 0008)
+
+```mermaid
+classDiagram
+    class DiceRollerComponent {
+        +request RollRequest
+        +editable boolean
+        +autoRoll boolean
+        +rolled RollResult
+        +rollFailed DiceRollerError
+        +cancelled void
+    }
+    DiceRollerComponent --> DiceRollerService
+```
+
+Entrées et événements conceptuels, non signatures finales. Un seul groupe dans l'UI ; validation stricte de editable et autoRoll.
