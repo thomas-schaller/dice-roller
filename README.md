@@ -4,11 +4,11 @@ Lanceur de dés réutilisable dans Carnet d’aventure et Gestion-personnage, av
 
 ## État du projet
 
-Le module Java 17 `dice-domain` implémente les dés standard, les groupes, les expressions et leurs résultats. Les tests unitaires du domaine ont été validés localement. Le module `dice-application` implémente le port entrant, les commandes immuables et le service de lancer avec injection du générateur aléatoire. Les tests du domaine et de l'application ont été validés localement. L'adaptateur REST implémente POST /api/v1/rolls, les DTO, le mapping et les réponses ProblemDetail. Ses 75 tests ont été confirmés verts localement. Le bootstrap Spring Boot est implémenté et ses 20 tests sont validés localement. Le backend REST V1 est exécutable sous forme de JAR autonome ; son démarrage et le packaging ont été validés par le développeur. Le frontend et Android restent à implémenter ; la persistance est hors V1.
+Le module Java 17 `dice-domain` implémente les dés standard, les groupes, les expressions et leurs résultats. Les tests unitaires du domaine ont été validés localement. Le module `dice-application` implémente le port entrant, les commandes immuables et le service de lancer avec injection du générateur aléatoire. Les tests du domaine et de l'application ont été validés localement. L'adaptateur REST implémente POST /api/v1/rolls, les DTO, le mapping et les réponses ProblemDetail. Ses 75 tests ont été confirmés verts localement. Le bootstrap Spring Boot est implémenté et ses 20 tests sont validés localement. Le backend REST V1 est exécutable sous forme de JAR autonome ; son démarrage et le packaging ont été validés par le développeur. Le frontend Angular et l’application Android finale restent à implémenter ; un prototype Capacitor réutilisant les modules Java est fonctionnel et testé sur téléphone API 36. La persistance est hors V1.
 
 ## Priorités frontend
 
-1. Prototype anticipé de compatibilité Java/Android, puis bibliothèques Angular réutilisables et application de développement et de tests `dice-app` avec SVG statique.
+1. Prototype de compatibilité Java/Android réalisé ; prochaine étape : bibliothèques Angular réutilisables et application de développement et de tests `dice-app` avec SVG statique.
 2. Intégration dans Carnet d’aventure.
 3. Application `dice-android` hors connexion (prototype de compatibilité Java anticipé).
 4. Refonte de Carnet d’aventure et Gestion-personnage : déplacer l’interface de création de personnage vers Gestion-personnage, puis y intégrer le lanceur.
@@ -21,6 +21,7 @@ Le déploiement Web public de `dice-app` est facultatif. `dice-ui` utilise HTML 
 - [Modèle métier et diagramme de classes](documentation/architecture/modele.md)
 - [Diagrammes de séquence](documentation/architecture/sequences.md)
 - [Compilation et tests Maven](backend/README.md)
+- [Prototype Android : installation, compilation et tests](prototypes/android-compatibility/README.md)
 - [ADR 0001 — Résultat avant animation](documentation/adr/0001-resultat-avant-animation.md)
 - [ADR 0002 — Injection directe du générateur JDK](documentation/adr/0002-injection-generateur-jdk.md)
 - [ADR 0003 — Assemblage explicite Spring Boot](documentation/adr/0003-assemblage-explicite-spring-boot.md)
@@ -38,7 +39,24 @@ L'interface V1 est limitée à un groupe, sans réduire le support multigroupe d
 
 La première représentation est statique en HTML/SVG, sans Three.js. L'animation 2D puis 3D sont des évolutions ultérieures ; le port d'animation reste disponible avec un adaptateur sans animation. Voir ADR 0009.
 
-La distribution cible est documentée dans l'ADR 0010 : modules Maven et npm via GitHub Packages, JAR et APK signé via Releases, image Docker via GHCR. Le prototype Android précède le développement frontend complet. Les animations 2D et 3D sont reportées.
+La distribution cible est documentée dans l'ADR 0010 : modules Maven et npm via GitHub Packages, JAR et APK signé via Releases, image Docker via GHCR. Le prototype Android a validé le moteur partagé avant le développement frontend complet. Android 15 (API 35) est le minimum retenu pour la suite ; les versions plus anciennes sont hors du périmètre actuel. Les animations 2D et 3D sont reportées.
+
+## Prototype Android
+
+Le prototype autonome `prototypes/android-compatibility/` utilise HTML/TypeScript,
+Vite et Capacitor. Le plugin natif consomme `dice-application` et `dice-domain`
+depuis Maven Local, sans Spring Boot, serveur local ni réécriture du moteur.
+Il permet de vérifier tous les types de dés, les groupes et les modificateurs.
+
+**Android 15 minimum (API 35)** est imposé par `minSdkVersion`, en raison de
+l’utilisation native de `java.util.random.RandomGenerator`. L’APK ne peut pas
+être installé sur une version antérieure. Les essais ont été effectués sur
+API 36 ; un essai d’exécution sur API 35 reste à faire. La compatibilité avec les
+API antérieures à 35 est reportée et ne bloque pas le développement Angular.
+
+Le prototype debug ne remplace ni l’application finale `dice-android`, ni son APK
+de distribution. Son interface multigroupe sert au test et ne modifie pas le
+périmètre frontend V1 à un groupe. Voir le [README du prototype](prototypes/android-compatibility/README.md).
 
 ## Développement
 

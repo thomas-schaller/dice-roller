@@ -39,7 +39,7 @@ Le domaine, la couche application et l'adaptateur REST sont implémentés. L'ass
 ```mermaid
 flowchart TD
     W["dice-adapter-rest (implémenté)"] --> I
-    P["android/dice-plugin (prévu)"] --> I
+    P["Plugin Capacitor (prototype implémenté)"] --> I
     subgraph APP["dice-application (implémenté)"]
         I["DiceExpressionUseCase"]
         S["DiceExpressionService"] -. implémente .-> I
@@ -67,7 +67,7 @@ Le port entrant reçoit une commande applicative et retourne le résultat du dom
 
 Le générateur de production est fourni directement par dice-bootstrap côté serveur (java.util.Random, thread-safe) et sera fourni par l'assemblage du plugin côté Android. Aucun module adaptateur aléatoire dédié ni RandomNumberPort personnalisé n'est nécessaire.
 
-Sur le serveur, dice-bootstrap assemble les composants Spring Boot. Sur Android, le plugin Capacitor utilisera le domaine et la couche application sans serveur local. La compatibilité des API Java avec Android reste à vérifier. L'historique est facultatif et hors V1.
+Sur le serveur, dice-bootstrap assemble les composants Spring Boot. Sur Android, le prototype Capacitor utilise déjà le domaine et la couche application sans serveur local. Le pont natif et les modules partagés ont été validés sur téléphone API 36. Android 15 (API 35) est le minimum déclaré ; les versions antérieures sont hors du périmètre actuel, et un essai sur API 35 reste à faire. L’application finale et son intégration Angular restent à réaliser. L'historique est facultatif et hors V1.
 
 ## Adaptateur REST (implémenté)
 
@@ -165,4 +165,4 @@ flowchart TD
     G --> A
 ```
 
-L'APK embarque le moteur natif et les ressources statiques, sans appel REST ni serveur local. La compatibilité Java/Android est un prérequis expérimental. Les canaux de publication sont des cibles, non des artefacts déjà disponibles.
+L'APK embarque le moteur natif et les ressources statiques, sans appel REST ni serveur local. Le prototype a validé le moteur natif sur API 36, avec un minimum déclaré à 35 ; voir le [bilan et les limites](../../prototypes/android-compatibility/README.md). Les canaux de publication et l’APK release restent des cibles.

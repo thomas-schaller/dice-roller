@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Dice Roller Compatibility</string>
+    <string name="title_activity_main">Dice Roller Compatibility</string>
+    <string name="package_name">fr.schaller.diceroller.compatibility</string>
+    <string name="custom_url_scheme">fr.schaller.diceroller.compatibility</string>
+</resources>
