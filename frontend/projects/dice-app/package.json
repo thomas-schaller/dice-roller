@@ -18,7 +18,9 @@
     "@thomas-schaller/dice-adapter-http": "workspace:*"
   },
   "scripts": {
-    "build": "ng build dice-app",
-    "start": "ng serve dice-app"
+    "build": "node ../../tools/ng.mjs build dice-app",
+    "start": "node ../../tools/ng.mjs serve dice-app",
+    "test": "node ../../tools/test-project.mjs dice-app",
+    "test:watch": "node ../../tools/test-project.mjs --watch dice-app"
   }
 }

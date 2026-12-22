@@ -1,2 +1,6 @@
-// Point d’entrée public du squelette W03 ; fonctionnalités à implémenter ensuite.
-export {};
+export { DiceRollerService } from './lib/services/dice-roller.service.js';
+export type {
+  DiceRollerOptions,
+  RollPhase,
+  RollState,
+} from './lib/services/dice-roller.service.js';

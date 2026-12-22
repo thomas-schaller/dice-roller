@@ -45,3 +45,6 @@ Thumbs.db
 
 /projects/*/dist/
 /work/
+
+/playwright-report/
+/test-results/

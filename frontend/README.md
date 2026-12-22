@@ -1,15 +1,14 @@
 # Dice Roller — Workspace frontend
 
-Socle W01/W02 et squelettes W03, sans fonctionnalité de lancer implémentée.
+Frontend V1 : lanceur réutilisable, rendu statique et compositions Web/Android.
 Le workspace Angular CLI est aussi un monorepo pnpm : chaque bibliothèque et
 application sous `projects/` a son manifeste et ses dépendances explicites.
-Les répertoires préparatoires `.gitkeep` existants sont conservés.
 
 ## Versions
 
 Node 26.15.1 LTS, pnpm 12.30.1, Angular/compiler-cli 22.3.4,
 Angular CLI/build 22.3.2, TypeScript 6.0.3, RxJS 7.8.2, tslib 2.9.1,
-Prettier 3.8.1 et Capacitor core/CLI 9.2.0 pour les squelettes concernés.
+Prettier 3.8.1 et Capacitor core/CLI/Android 9.2.0.
 Les dépendances directes sont fixées et `pnpm-lock.yaml` est versionné.
 Le prototype Android reste indépendant avec ses propres versions.
 
@@ -29,21 +28,21 @@ est déterminé par les dépendances `workspace:*`, sans alias vers les sources.
 
 Bibliothèques TypeScript pures compilées par `tsc` :
 
-- `@thomas-schaller/dice-contracts` : futurs modèles et ports ; aucun autre package interne.
-- `@thomas-schaller/dice-application` : future orchestration ; dépend de dice-contracts.
-- `@thomas-schaller/dice-animation` : futures stratégies de présentation ; dépend seulement de dice-contracts, sans Angular.
+- `@thomas-schaller/dice-contracts` : modèles immuables, validation et ports ; aucun autre package interne.
+- `@thomas-schaller/dice-application` : orchestration et état par instance ; dépend de dice-contracts.
+- `@thomas-schaller/dice-animation` : présentation sans animation pour la V1 ; dépend seulement de dice-contracts, sans Angular.
 
 Bibliothèques Angular compilées en APF partiel :
 
-- `@thomas-schaller/dice-angular` : future intégration Angular.
-- `@thomas-schaller/dice-ui` : composant technique minimal de projection, sans formulaire ni lancer.
-- `@thomas-schaller/dice-adapter-http` : future intégration HTTP.
-- `@thomas-schaller/dice-adapter-capacitor` : futur pont natif, avec peer Capacitor.
+- `@thomas-schaller/dice-angular` : tokens, providers et façade Signals.
+- `@thomas-schaller/dice-ui` : formulaire groupe unique, SVG, traductions et événements.
+- `@thomas-schaller/dice-adapter-http` : transport HttpClient validé et annulable.
+- `@thomas-schaller/dice-adapter-capacitor` : transport du plugin natif, avec peer Capacitor.
 
 Applications privées : `@thomas-schaller/dice-app` et
-`@thomas-schaller/dice-android`. Elles affichent seulement le titre via dice-ui.
-Le squelette Android inclut `capacitor.config.ts` avec `webDir: dist/browser` ;
-aucun projet natif ni plugin métier final n’est encore généré dans cet hôte.
+`@thomas-schaller/dice-android`. La première choisit HTTP, la seconde le moteur
+Java embarqué via Capacitor. Le projet natif Android et son plugin sont présents ;
+`webDir: dist/browser` désigne les ressources Angular à embarquer.
 
 Angular 22 utilise le builder officiel `@angular/build:library`. L’essai initial
 avec ng-packagr a révélé que son package 22.3.0 et son ancien builder sont
@@ -101,7 +100,7 @@ des `.tgz`, sans alias vers le workspace ni téléchargement de packages interne
 Aucun package n’est publié : seule la registry cible GitHub Packages est déclarée.
 
 Le scénario a été validé sous Linux avec Node 26.15.1. Il utilise aussi l’utilitaire
-`tar`. Le contrôle du packaging ne remplace ni les tests fonctionnels futurs, ni
+`tar`. Le contrôle du packaging ne remplace ni les tests fonctionnels, ni
 un essai réel d’intégration dans Carnet d’aventure/Gestion-personnage.
 
 ## Avertissements de l’outillage
@@ -120,8 +119,49 @@ autorisent aucun script natif de dépendance supplémentaire.
 
 ## Suite
 
-W04 renforce le typage ; W05/W06 installent qualité et frontières ; W07/W08 les
-environnements de tests ; W09 le workflow TCRDD ; W10/W11 la CI et la protection
-de main ; W12 la validation globale. Aucun script de tests fonctionnels n’est
-annoncé avant leur configuration. Les providers d’animation Angular seront
-assemblés dans les hôtes ; dice-animation reste indépendant du framework.
+L’intégration dans Carnet d’aventure et Gestion-personnage, l’évolution des codes
+d’erreur Java/OpenAPI C04, la validation sur API 35 et
+la distribution signée restent des étapes distinctes. Les animations 2D et 3D
+restent ultérieures. Voir la feuille de route et le guide d’intégration V1.
+
+## Environnement de développement TCRDD
+
+Le [guide TCRDD](../documentation/frontend/tcrdd.md) décrit la préparation,
+les tests ciblés/watch, les cycles git-gamble et les contrôles avant intégration.
+Les scénarios couvrent le socle technique et les fonctionnalités V1.
+
+```bash
+pnpm prepare:dev
+pnpm test:project dice-application
+pnpm watch:project dice-application
+pnpm check
+```
+
+Un projet ciblé sans scénario échoue tant que son premier test n’est pas écrit.
+La suite globale ne compte que les projets ayant réellement des tests.
+Les commandes E2E et couverture sont détaillées dans le guide. La CI frontend
+est préparée, mais son exécution distante et la protection de main restent à
+valider lors de l’intégration.
+
+### Édition dans VS Code
+
+Les réglages `.vscode` existent à la racine du dépôt et dans `frontend/`, pour
+prendre en charge les deux dossiers d’ouverture. Ils sélectionnent le TypeScript
+local et activent les diagnostics. Chaque projet possède un `tsconfig.json`
+référençant ses configurations de production et de test ; le service de langage
+peut ainsi appliquer les bonnes options aux fichiers ouverts.
+
+Après modification de ces réglages, exécuter `Developer: Reload Window`, puis,
+dans un fichier TypeScript, `TypeScript: Select TypeScript Version` et choisir
+la version du workspace. `TypeScript: Go to Project Configuration` permet de
+vérifier le rattachement au bon projet. Un test Vitest vert ne remplace pas la
+compilation TypeScript de production.
+
+## Frontend V1
+
+Le lanceur réutilisable, ses contrats, le service avec état, les adaptateurs HTTP
+et Capacitor et les deux hôtes sont implémentés. Le rendu initial est HTML/SVG,
+avec français/anglais et thèmes clair/sombre. Voir le [guide d’intégration V1](../documentation/frontend/integration-v1.md)
+pour la composition, les événements, les limites, le démarrage et les vérifications.
+Les contrôles se lancent en série sur la machine de développement ; Angular,
+Vitest, Playwright et Gradle sont limités à un worker.
