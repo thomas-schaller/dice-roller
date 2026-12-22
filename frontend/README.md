@@ -139,9 +139,8 @@ pnpm check
 
 Un projet ciblé sans scénario échoue tant que son premier test n’est pas écrit.
 La suite globale ne compte que les projets ayant réellement des tests.
-Les commandes E2E et couverture sont détaillées dans le guide. La CI frontend
-est préparée, mais son exécution distante et la protection de main restent à
-valider lors de l’intégration.
+Les commandes E2E et couverture sont détaillées dans le guide. La CI frontend a réussi sur GitHub au commit 8b0097c. La protection de main est validée (ruleset actif, PR et CI status obligatoires,
+branche à jour). La CI backend/natif et le parcours REST réel distant restent à finaliser.
 
 ### Édition dans VS Code
 
@@ -165,3 +164,7 @@ avec français/anglais et thèmes clair/sombre. Voir le [guide d’intégration 
 pour la composition, les événements, les limites, le démarrage et les vérifications.
 Les contrôles se lancent en série sur la machine de développement ; Angular,
 Vitest, Playwright et Gradle sont limités à un worker.
+
+## Revue technique
+
+Voir [la revue V1 du 22 décembre 2026](../documentation/revue-technique-v1.md) pour les risques et le plan de stabilisation.

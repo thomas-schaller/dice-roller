@@ -27,12 +27,12 @@ La V1 doit être utilisable avant tout développement Three.js. Le moteur Java d
 | V13 | Optimisation progressive, mesurée sur navigateur et Android. | Toutes |
 | V14 | Nettoyage explicite adapté à la technologie, ressources isolées par instance. | Toutes |
 
-Les choix détaillés 3D (physique, géométries, orientations, caméra, plateau, seuils et mesures) seront réexaminés dans un futur ADR 0011 ; ils ne sont pas des exigences d'implémentation immédiate. Les hypothèses de 20 objets et 2 secondes ne sont pas mesurées.
+Les choix détaillés 3D (physique, géométries, orientations, caméra, plateau, seuils et mesures) seront réexaminés dans un futur ADR consacré à la 3D ; ils ne sont pas des exigences d'implémentation immédiate. Les hypothèses de 20 objets et 2 secondes ne sont pas mesurées.
 
 ## Étapes
 
 1. SVG/HTML statique dans dice-ui, aucun Three.js ni animation. Le port DiceAnimationPort reste disponible ; un adaptateur sans animation termine immédiatement. Les résultats restent immuables et proviennent exclusivement du moteur Java.
-2. Animation 2D CSS/SVG : déplacements, rotations, apparition du résultat, annulation et passage selon ADR 0007.
+2. Animation 2D CSS/SVG : défilement des valeurs, ralentissement progressif et résultat définitif, durée initiale configurable de 1,5 seconde, annulation et passage selon ADR 0007. Voir [ADR 0011](0011-representation-graphique-animation-2d.md).
 3. Three.js dans dice-animation, géométries, caméra, matériaux et plateau ; adaptateur choisi explicitement par l'hôte.
 4. Réalisme, collisions, son et optimisation.
 
