@@ -120,7 +120,7 @@ autorisent aucun script natif de dépendance supplémentaire.
 ## Suite
 
 L’intégration dans Carnet d’aventure et Gestion-personnage, l’évolution des codes
-d’erreur Java/OpenAPI C04, la validation de l’application finale sur appareil et
+d’erreur Java/OpenAPI C04, la validation sur API 35 et
 la distribution signée restent des étapes distinctes. Les animations 2D et 3D
 restent ultérieures. Voir la feuille de route et le guide d’intégration V1.
 

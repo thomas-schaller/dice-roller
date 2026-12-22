@@ -15,8 +15,9 @@ pnpm --filter @thomas-schaller/dice-android android:debug
 
 Le résultat est `android/app/build/outputs/apk/debug/app-debug.apk` dans ce projet.
 `android:sync` actualise les ressources embarquées. `android:test` exécute les tests
-instrumentés sur un appareil connecté API 35 ou supérieur. Il faut également
-valider manuellement un lancer après réouverture en mode avion.
+instrumentés sur un appareil connecté API 35 ou supérieur. Les deux tests et
+l’interface des sept dés sont validés sur API 36, y compris après fermeture complète
+et réouverture en mode avion, Wi-Fi désactivé. Un essai sur API 35 reste à faire.
 
 Les ressources Gradle, assets synchronisés, APK et configurations locales sont
 ignorés par Git. Aucun keystore n’est inclus ; signature release et publication

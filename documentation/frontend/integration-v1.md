@@ -137,8 +137,9 @@ pnpm --filter @thomas-schaller/dice-android android:debug
 Le projet Gradle est sous `projects/dice-android/android`. Son APK debug est
 produit sous `app/build/outputs/apk/debug/`. Sur un appareil API 35 ou supérieur,
 `android:test` lance les tests instrumentés du moteur partagé. Vérifier également
-un lancer après fermeture/réouverture en mode avion. Le succès du prototype API 36
-ne remplace pas la validation de cette application finale, ni un essai API 35.
+un lancer après fermeture/réouverture en mode avion. L’application finale est
+maintenant validée sur API 36, y compris après redémarrage sans réseau. Un essai
+sur API 35 reste à réaliser.
 La signature et publication release nécessitent une configuration dédiée ;
 aucune clé n’est conservée dans le dépôt.
 
@@ -196,13 +197,13 @@ application Angular indépendante sont validés. Les rapports V8 sont produits
 par runner ; les suites Angular mesurent leurs propres sources et ne constituent
 pas un pourcentage global agrégé du monorepo.
 
-L’APK debug final est construit, Android Lint réussit et les tests instrumentés
-sont compilés. Le lint de l’application conserve des avertissements de gabarit
+L’APK debug final est construit, Android Lint réussit et les deux tests instrumentés
+passent sur un téléphone Android 16 (API 36). Le lint de l’application conserve des avertissements de gabarit
 (icônes, ressources, métadonnées) et de versions d’outils ; Gradle signale également
-des dépréciations à traiter avant une mise à jour majeure. Aucun appareil n’était
-connecté pour exécuter les tests instrumentés ou vérifier le mode avion de cette
-application finale. La publication CI distante, les intégrations dans les autres
-hôtes et la distribution signée restent à valider séparément.
+des dépréciations à traiter avant une mise à jour majeure. La validation sur appareil
+et en mode avion décrite ci-dessous est réussie. La publication CI distante,
+les intégrations dans les autres hôtes, un essai API 35 et la distribution signée
+restent à valider séparément.
 
 ## Bibliothèques locales et cache de développement
 
@@ -213,3 +214,39 @@ node_modules malgré une version de package inchangée. Après une modification,
 reconstruire la bibliothèque concernée avant de tester son consommateur.
 Le parcours navigateur vérifie également un texte de l’interface actuelle pour
 détecter une ancienne précompilation locale.
+
+## Validation sur téléphone — 22 décembre 2026
+
+L’application finale et son APK de tests ont été installés sur Android 16 (API 36).
+Les deux tests instrumentés ont réussi : les sept types de dés avec quantité et
+modificateur, puis le rejet d’une quantité invalide.
+
+Après activation du mode avion et désactivation du Wi-Fi (états Android vérifiés :
+`airplane_mode_on=1`, `wifi_on=0`), l’application a été arrêtée complètement puis
+redémarrée. Son interface réelle a lancé D4, D6, D8, D10, D12, D20 et D100 via
+Capacitor, avec trois dés et un modificateur de −2. Les cardinalités, bornes et
+totaux ont été vérifiés à partir des valeurs affichées. Aucune requête distante
+n’a été observée pendant les lancers. La réinitialisation en 1D6 sans modificateur
+et un nouveau lancer ont également réussi. Ces contrôles utilisent le moteur Java
+embarqué, sans serveur Spring Boot ni faux moteur.
+
+Le contrôle d’interface utilise uniquement le WebView de l’application debug.
+Les ressources, SVG et traductions sont chargés après le démarrage sans réseau.
+Le résultat valide API 36 ; il ne constitue pas un essai d’exécution sur API 35.
+
+### Connexion USB observée pendant cet essai
+
+Avec Platform Tools 37.0.3 sous Linux 7.0.0-48, le backend ADB par défaut a signalé
+des erreurs d’écriture USB (`Resource temporarily unavailable`) lors des transferts.
+La session ayant permis l’installation et les contrôles utilise le backend LIBUSB :
+
+```bash
+adb kill-server
+ADB_LIBUSB=1 adb start-server
+adb devices -l
+```
+
+Il s’agit d’un réglage local du serveur de débogage, pas d’une modification de
+l’application. Les autorisations de transfert et d’installation restent à confirmer
+sur le téléphone ; l’installation avait d’abord été refusée avec
+`INSTALL_FAILED_USER_RESTRICTED`, puis a réussi après confirmation.

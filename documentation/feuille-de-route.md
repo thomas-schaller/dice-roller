@@ -12,7 +12,7 @@ Les étapes sont des objectifs, sauf celles explicitement marquées terminées. 
 | 6     | Adaptateur HTTP, évolution des codes d'erreur Java et OpenAPI (C04) avant finalisation                             | Adaptateur implémenté et parcours réel validé ; évolution Java/OpenAPI C04 à réaliser côté backend                            |
 | 7     | Interface groupe unique, SVG statique, thèmes, accessibilité et événements                                         | Implémentés ; tests composant et navigateur locaux validés                                                                    |
 | 8     | Intégration dans Carnet d'aventure                                                                                 | À faire                                                                                                                       |
-| 9     | Application Android hors connexion, adaptateur natif et APK signé                                                  | Hôte et pont natif implémentés ; validation appareil final et distribution signée à terminer                                  |
+| 9     | Application Android hors connexion, adaptateur natif et APK signé                                                  | APK debug validé sur API 36, y compris après redémarrage en mode avion ; essai API 35 et distribution signée à terminer       |
 | 10    | Refonte Carnet d'aventure / Gestion-personnage, déplacement de la création de personnage et intégration du lanceur | À faire                                                                                                                       |
 | 11    | Animation 2D                                                                                                       | Ultérieur                                                                                                                     |
 | 12    | Animation 3D Three.js et enrichissements                                                                           | Ultérieur ; ADR 0011 à étudier                                                                                                |
@@ -89,3 +89,11 @@ et les compositions Web/Android. Les trois parcours navigateur déterministes et
 le parcours avec le vrai backend Java ont réussi localement. Les workers Angular,
 Vitest, Playwright et Gradle sont limités à un pour la machine de 8 Go.
 Voir le [guide d’intégration V1](frontend/integration-v1.md).
+
+## Validation Android finale
+
+Le 22 décembre 2026, les deux tests instrumentés et le contrôle de l’interface
+avec les sept types de dés ont réussi sur téléphone API 36. Le redémarrage complet
+en mode avion, Wi-Fi désactivé, et la réinitialisation en 1D6 ont été validés.
+Le moteur Java est embarqué et aucun serveur REST n’est requis. L’essai API 35
+et la signature/publication release restent distincts de cette validation debug.
