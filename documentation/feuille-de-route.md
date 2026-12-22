@@ -7,7 +7,7 @@ Les étapes sont des objectifs, sauf celles explicitement marquées terminées. 
 | 1 | Domaine, application, REST et bootstrap Java | Terminé, tests et démarrage confirmés localement |
 | 2 | Conception frontend ADR 0004 à 0010 | Décisions validées, documentation en revue |
 | 3 | Prototype de compatibilité Java / Android | Réalisé : moteur partagé et pont Capacitor validés sur API 36 ; minimum déclaré API 35 |
-| 4 | Initialisation workspace Angular, versions compatibles, qualité et CI | En cours : W01/W02/W03 réalisés ; typage renforcé, qualité, tests et CI restent à configurer |
+| 4 | Initialisation workspace Angular, versions compatibles, qualité et CI | W01/W02/W03 réalisés ; environnement TCRDD validé localement, CI préparée, validation GitHub et protection de main à terminer |
 | 5 | Contrats et service applicatif TypeScript, adaptateur sans animation | À faire |
 | 6 | Adaptateur HTTP, évolution des codes d'erreur Java et OpenAPI (C04) avant finalisation | À faire |
 | 7 | Interface groupe unique, SVG statique, thèmes, accessibilité et événements | À faire |
@@ -17,7 +17,7 @@ Les étapes sont des objectifs, sauf celles explicitement marquées terminées. 
 | 11 | Animation 2D | Ultérieur |
 | 12 | Animation 3D Three.js et enrichissements | Ultérieur ; ADR 0011 à étudier |
 
-Dice-app sert de banc de développement et de tests ; déploiement public facultatif. La distribution Maven/npm, JAR, image Docker et APK est mise en place progressivement selon les besoins d'intégration et ADR 0010. La protection de main et les workflows restent à configurer. Le minimum Android retenu est Android 15 (API 35) ; l’exécution du prototype a été validée sur API 36, et un essai sur API 35 reste à faire. Les versions frontend, seuils graphiques et signatures non finalisées seront vérifiés lors des étapes correspondantes.
+Dice-app sert de banc de développement et de tests ; déploiement public facultatif. La distribution Maven/npm, JAR, image Docker et APK est mise en place progressivement selon les besoins d'intégration et ADR 0010. Les workflows frontend sont préparés ; leur validation sur GitHub et la protection de main restent à terminer. Le minimum Android retenu est Android 15 (API 35) ; l’exécution du prototype a été validée sur API 36, et un essai sur API 35 reste à faire. Les versions frontend, seuils graphiques et signatures non finalisées seront vérifiés lors des étapes correspondantes.
 
 La gestion multigroupe UI, la saisie textuelle et l'historique restent hors V1. Le backend et les contrats conservent le support multigroupe.
 
@@ -44,7 +44,7 @@ la configuration et une génération d’application à blanc ont été validée
 Les répertoires préparatoires `.gitkeep` sont conservés sans déclarations de
 projets fictifs dans `angular.json`.
 
-W03 créera les projets réels progressivement. W04 renforcera TypeScript ; W05/W06
+W03 a créé les neuf squelettes de projets. W04 renforcera TypeScript ; W05/W06
 traiteront qualité et frontières ; W07/W08 les environnements de tests ; W09 le
 workflow TCRDD ; W10/W11 la CI et la protection de main ; W12 la validation globale.
 Aucun build d’application ni test fonctionnel Angular n’est annoncé à l’étape W02.
@@ -64,6 +64,19 @@ ESM sont utilisables et les imports profonds sont refusés. Voir le
 [README frontend](../frontend/README.md) et le [packaging](frontend/packaging.md).
 
 Le premier composant et les deux hôtes sont des squelettes techniques. Aucun
-lancer TypeScript ni adaptateur opérationnel n’est développé. W04 est la prochaine
-étape ; les tests fonctionnels, la qualité/CI et l’assemblage natif final restent
-à réaliser. Les avertissements transitifs de l’outillage sont documentés.
+lancer TypeScript ni adaptateur opérationnel n’est développé. Le socle de qualité
+et de tests est maintenant préparé (voir ci-dessous) ; les fonctionnalités et
+l’assemblage natif final restent à réaliser. Les avertissements transitifs de l’outillage sont documentés.
+
+## Préparation au développement fonctionnel TCRDD
+
+Le socle local ajoute typage strict renforcé, ESLint/Stylelint/Prettier,
+contrôles architecturaux avec fixtures, Vitest Node/TestBed, couverture V8,
+parcours Playwright technique et commandes de microcycle. Le fonctionnement de
+git-gamble est vérifié hors du dépôt. Le développeur conserve la réalisation
+des tests et implémentations fonctionnels.
+
+La CI frontend est préparée dans des workflows réutilisables ; son premier
+passage distant et la protection de main restent à confirmer. Les suites système,
+OpenAPI et natives plus complètes seront ajoutées avec leurs fonctionnalités.
+Voir le [guide TCRDD](frontend/tcrdd.md).

@@ -125,3 +125,22 @@ environnements de tests ; W09 le workflow TCRDD ; W10/W11 la CI et la protection
 de main ; W12 la validation globale. Aucun script de tests fonctionnels n’est
 annoncé avant leur configuration. Les providers d’animation Angular seront
 assemblés dans les hôtes ; dice-animation reste indépendant du framework.
+
+## Environnement de développement TCRDD
+
+Le [guide TCRDD](../documentation/frontend/tcrdd.md) décrit la préparation,
+les tests ciblés/watch, les cycles git-gamble et les contrôles avant intégration.
+Les scénarios actuels sont techniques ; les fonctionnalités restent à écrire.
+
+```bash
+pnpm prepare:dev
+pnpm test:project dice-application
+pnpm watch:project dice-application
+pnpm check
+```
+
+Un projet ciblé sans scénario échoue tant que son premier test n’est pas écrit.
+La suite globale ne compte que les projets ayant réellement des tests.
+Les commandes E2E et couverture sont détaillées dans le guide. La CI frontend
+est préparée, mais son exécution distante et la protection de main restent à
+valider lors de l’intégration.

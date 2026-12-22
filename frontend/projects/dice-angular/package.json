@@ -17,7 +17,9 @@
     "tslib": "2.9.1"
   },
   "scripts": {
-    "build": "ng build dice-angular && node ../../tools/finalize-package.mjs"
+    "build": "ng build dice-angular && node ../../tools/finalize-package.mjs",
+    "test": "node ../../tools/test-project.mjs dice-angular",
+    "test:watch": "node ../../tools/test-project.mjs --watch dice-angular"
   },
   "peerDependencies": {
     "@angular/core": "^22.3.4",

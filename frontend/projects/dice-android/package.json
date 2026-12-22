@@ -20,7 +20,9 @@
   },
   "scripts": {
     "build": "ng build dice-android",
-    "start": "ng serve dice-android"
+    "start": "ng serve dice-android",
+    "test": "node ../../tools/test-project.mjs dice-android",
+    "test:watch": "node ../../tools/test-project.mjs --watch dice-android"
   },
   "devDependencies": {
     "@capacitor/cli": "9.2.0"

@@ -4,7 +4,10 @@ const source = JSON.parse(await readFile('package.json', 'utf8'));
 let built;
 if (typeof source.exports['.'] === 'object') {
   built = {
-    name: source.name, version: source.version, type: 'module', sideEffects: false,
+    name: source.name,
+    version: source.version,
+    type: 'module',
+    sideEffects: false,
     exports: { '.': { types: './public-api.d.ts', default: './public-api.js' } },
     dependencies: source.dependencies,
   };

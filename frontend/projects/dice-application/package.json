@@ -18,6 +18,8 @@
     "@thomas-schaller/dice-contracts": "workspace:*"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.lib.json && node ../../tools/finalize-package.mjs"
+    "build": "tsc -p tsconfig.lib.json && node ../../tools/finalize-package.mjs",
+    "test": "node ../../tools/test-project.mjs dice-application",
+    "test:watch": "node ../../tools/test-project.mjs --watch dice-application"
   }
 }

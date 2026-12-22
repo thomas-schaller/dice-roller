@@ -11,7 +11,10 @@
     "module": "preserve",
     "noUncheckedSideEffectImports": true,
     "noPropertyAccessFromIndexSignature": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "forceConsistentCasingInFileNames": true
   },
   "angularCompilerOptions": {
     "strictTemplates": true,

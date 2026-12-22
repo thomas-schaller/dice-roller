@@ -1,0 +1,8 @@
+node_modules
+.angular
+projects/*/dist
+coverage
+playwright-report
+test-results
+work
+pnpm-lock.yaml

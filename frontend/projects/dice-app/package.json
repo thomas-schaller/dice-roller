@@ -19,6 +19,8 @@
   },
   "scripts": {
     "build": "ng build dice-app",
-    "start": "ng serve dice-app"
+    "start": "ng serve dice-app",
+    "test": "node ../../tools/test-project.mjs dice-app",
+    "test:watch": "node ../../tools/test-project.mjs --watch dice-app"
   }
 }
