@@ -98,4 +98,40 @@ describe('Service de lancer', () => {
     await expect(operation).resolves.toEqual(expectedResult);
     expect(completed).toBe(true);
   });
+
+  it('conserve le résultat sans relancer le moteur si l’animation échoue', async () => {
+    const request = createRollRequest({
+      groups: [{ faces: 6, quantity: 1, modifier: 0 }],
+    });
+    const expectedResult = createRollResult({
+      groups: [{ faces: 6, values: [4], modifier: 0, total: 4 }],
+      total: 4,
+    });
+    const roll = vi.fn<DiceRollerPort['roll']>().mockResolvedValue(expectedResult);
+    const animate = vi
+      .fn<DiceAnimationPort['animate']>()
+      .mockRejectedValue(new Error('Animation indisponible'));
+    const service = new DiceRollerService({ roll }, { animate });
+
+    await expect(service.roll(request)).resolves.toBe(expectedResult);
+
+    expect(roll).toHaveBeenCalledTimes(1);
+    expect(animate).toHaveBeenCalledTimes(1);
+    expect(animate).toHaveBeenCalledWith(expectedResult, expect.any(AbortSignal));
+  });
+
+  it('propage une erreur du moteur sans démarrer l’animation', async () => {
+    const request = createRollRequest({
+      groups: [{ faces: 6, quantity: 1, modifier: 0 }],
+    });
+    const error = new Error('Moteur indisponible');
+    const roll = vi.fn<DiceRollerPort['roll']>().mockRejectedValue(error);
+    const animate = vi.fn<DiceAnimationPort['animate']>().mockResolvedValue(undefined);
+    const service = new DiceRollerService({ roll }, { animate });
+
+    await expect(service.roll(request)).rejects.toBe(error);
+
+    expect(roll).toHaveBeenCalledTimes(1);
+    expect(animate).not.toHaveBeenCalled();
+  });
 });
