@@ -11,5 +11,9 @@
       "mode": "auto"
     }
   ],
-  "stylelint.validate": ["css", "scss"]
+  "stylelint.validate": ["css", "scss"],
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.validate.enabled": true,
+  "typescript.validate.enable": true,
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true
 }

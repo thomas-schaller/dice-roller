@@ -144,3 +144,17 @@ La suite globale ne compte que les projets ayant réellement des tests.
 Les commandes E2E et couverture sont détaillées dans le guide. La CI frontend
 est préparée, mais son exécution distante et la protection de main restent à
 valider lors de l’intégration.
+
+### Édition dans VS Code
+
+Les réglages `.vscode` existent à la racine du dépôt et dans `frontend/`, pour
+prendre en charge les deux dossiers d’ouverture. Ils sélectionnent le TypeScript
+local et activent les diagnostics. Chaque projet possède un `tsconfig.json`
+référençant ses configurations de production et de test ; le service de langage
+peut ainsi appliquer les bonnes options aux fichiers ouverts.
+
+Après modification de ces réglages, exécuter `Developer: Reload Window`, puis,
+dans un fichier TypeScript, `TypeScript: Select TypeScript Version` et choisir
+la version du workspace. `TypeScript: Go to Project Configuration` permet de
+vérifier le rattachement au bon projet. Un test Vitest vert ne remplace pas la
+compilation TypeScript de production.

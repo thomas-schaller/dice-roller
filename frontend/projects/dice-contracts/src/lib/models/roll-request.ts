@@ -11,5 +11,5 @@ export interface RollRequest {
 }
 
 export function createRollRequest(request: RollRequest): RollRequest {
-  return structuredClone(request) ;
+  return { groups: request.groups.map((group) => ({ ...group })) };
 }
