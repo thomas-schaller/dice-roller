@@ -6,3 +6,4 @@ export { createRollResult } from './lib/models/roll-result.js';
 export type { RollResult, RollGroupResult } from './lib/models/roll-result.js';
 
 export type { DiceRollerPort } from './lib/ports/dice-roller.port.js';
+export type { DiceAnimationPort } from './lib/ports/dice-animation.port.js';
