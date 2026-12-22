@@ -41,3 +41,7 @@ Les priorités sont des recommandations de revue, pas des ADR acceptés. Aucun c
 ## Clôture RV07 / S04
 
 Le 22 décembre 2026 à 19 h 43, le [ruleset main](https://github.com/thomas-schaller/dice-roller/rules/30072696) a été vérifié via API : enforcement active, branches main et par défaut, deletion et non_fast_forward interdits, pull_request obligatoire, zéro approbation requise, aucun bypass, required_status_checks avec CI status (integration_id 15368), strict_required_status_checks_policy=true. S04 est terminé. Le rejet effectif d'une fusion en échec n'a pas été testé. La CI agrégée ne couvre encore que le frontend ; RV01/RV02 restent ouverts.
+
+## Évolutions graphiques validées après revue
+
+Les tâches S10 à S14 sont consignées dans la [feuille de route](feuille-de-route.md) et les décisions dans [ADR 0011](adr/0011-representation-graphique-animation-2d.md). Elles ne constituent pas des anomalies de la V1. RV05, RV06 et RV09 restent à traiter avant l'animation 2D stateful.
