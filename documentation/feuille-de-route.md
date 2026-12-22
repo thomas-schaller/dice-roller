@@ -7,7 +7,7 @@ Les étapes sont des objectifs, sauf celles explicitement marquées terminées. 
 | 1 | Domaine, application, REST et bootstrap Java | Terminé, tests et démarrage confirmés localement |
 | 2 | Conception frontend ADR 0004 à 0010 | Décisions validées, documentation en revue |
 | 3 | Prototype de compatibilité Java / Android | Réalisé : moteur partagé et pont Capacitor validés sur API 36 ; minimum déclaré API 35 |
-| 4 | Initialisation workspace Angular, versions compatibles, qualité et CI | Prochaine étape |
+| 4 | Initialisation workspace Angular, versions compatibles, qualité et CI | En cours : W01/W02/W03 réalisés ; typage renforcé, qualité, tests et CI restent à configurer |
 | 5 | Contrats et service applicatif TypeScript, adaptateur sans animation | À faire |
 | 6 | Adaptateur HTTP, évolution des codes d'erreur Java et OpenAPI (C04) avant finalisation | À faire |
 | 7 | Interface groupe unique, SVG statique, thèmes, accessibilité et événements | À faire |
@@ -34,3 +34,36 @@ sans l’API native `RandomGenerator`. Le support des versions antérieures est
 reporté et ne bloque pas l’étape 4. L’interface multigroupe du prototype est un
 outil de validation ; le périmètre frontend V1 reste inchangé. L’APK release et
 les canaux de distribution de l’étape 9 restent à mettre en place.
+
+## Workspace frontend — W01/W02
+
+Le [workspace Angular CLI](../frontend/README.md) est initialisé, sans projet
+exécutable. Versions : Angular 22.3.4, CLI 22.3.2, Node 26.15.1 LTS,
+TypeScript 6.0.3, pnpm 12.30.1 et RxJS 7.8.2. L’installation figée, la lecture de
+la configuration et une génération d’application à blanc ont été validées.
+Les répertoires préparatoires `.gitkeep` sont conservés sans déclarations de
+projets fictifs dans `angular.json`.
+
+W03 créera les projets réels progressivement. W04 renforcera TypeScript ; W05/W06
+traiteront qualité et frontières ; W07/W08 les environnements de tests ; W09 le
+workflow TCRDD ; W10/W11 la CI et la protection de main ; W12 la validation globale.
+Aucun build d’application ni test fonctionnel Angular n’est annoncé à l’étape W02.
+Le prototype Android et ses versions restent indépendants.
+
+## W03 — Projets frontend et packaging
+
+Les neuf squelettes sont créés : trois bibliothèques TypeScript pures, quatre
+bibliothèques Angular et deux hôtes privés. Le choix du monorepo pnpm et
+l’indépendance Angular de `dice-animation` sont consignés dans les ADR 0004/0005.
+Le builder officiel Angular 22 remplace ng-packagr désormais déprécié.
+
+Le contrôle `pnpm verify:packages` nettoie et compile les neuf projets, vérifie
+les sept archives et compile un consommateur Angular hors workspace. Les
+références `workspace:*` sont converties, les déclarations de types et imports
+ESM sont utilisables et les imports profonds sont refusés. Voir le
+[README frontend](../frontend/README.md) et le [packaging](frontend/packaging.md).
+
+Le premier composant et les deux hôtes sont des squelettes techniques. Aucun
+lancer TypeScript ni adaptateur opérationnel n’est développé. W04 est la prochaine
+étape ; les tests fonctionnels, la qualité/CI et l’assemblage natif final restent
+à réaliser. Les avertissements transitifs de l’outillage sont documentés.

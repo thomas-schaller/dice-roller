@@ -1,0 +1,24 @@
+{
+  "name": "@thomas-schaller/dice-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/router": "22.3.4",
+    "rxjs": "7.8.2",
+    "tslib": "2.9.1",
+    "@thomas-schaller/dice-angular": "workspace:*",
+    "@thomas-schaller/dice-ui": "workspace:*",
+    "@thomas-schaller/dice-animation": "workspace:*",
+    "@thomas-schaller/dice-adapter-http": "workspace:*"
+  },
+  "scripts": {
+    "build": "ng build dice-app",
+    "start": "ng serve dice-app"
+  }
+}
