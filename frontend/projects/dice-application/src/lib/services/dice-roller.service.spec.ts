@@ -56,4 +56,46 @@ describe('Service de lancer', () => {
     expect(animate).toHaveBeenCalledWith(expectedResult, expect.any(AbortSignal));
     expect(result).toEqual(expectedResult);
   });
+
+  it('attend la fin de l’animation avant de terminer le lancer', async () => {
+    const request = createRollRequest({
+      groups: [{ faces: 6, quantity: 1, modifier: 0 }],
+    });
+
+    const expectedResult = createRollResult({
+      groups: [{ faces: 6, values: [4], modifier: 0, total: 4 }],
+      total: 4,
+    });
+
+    const engine: DiceRollerPort = {
+      roll: vi.fn<DiceRollerPort['roll']>().mockResolvedValue(expectedResult),
+    };
+
+    let finishAnimation!: () => void;
+    const animationFinished = new Promise<void>((resolve) => {
+      finishAnimation = resolve;
+    });
+
+    const animate = vi.fn<DiceAnimationPort['animate']>().mockReturnValue(animationFinished);
+
+    const animation: DiceAnimationPort = { animate };
+    const service = new DiceRollerService(engine, animation);
+
+    let completed = false;
+    const operation = service.roll(request).then((result) => {
+      completed = true;
+      return result;
+    });
+
+    await vi.waitFor(() => {
+      expect(animate).toHaveBeenCalledTimes(1);
+    });
+
+    expect(completed).toBe(false);
+
+    finishAnimation();
+
+    await expect(operation).resolves.toEqual(expectedResult);
+    expect(completed).toBe(true);
+  });
 });
