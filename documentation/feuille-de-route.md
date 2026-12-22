@@ -119,3 +119,7 @@ Voir [ADR 0011](adr/0011-representation-graphique-animation-2d.md). Ces tâches 
 | S14 | Tests d'intégration et validation Android | S10–S13 ; Web, Android hors ligne, accessibilité et régressions |
 
 S10 peut être réalisée indépendamment, puis S11 et S12. S13 intervient après consolidation du cycle de vie et isolation des animations. La 3D reste ultérieure ; l'animation 2D reste disponible.
+
+### S10 — Icône Android
+
+Ressources vectorielles proposées : D6 de face à cinq points, blanc sur bleu #2459A6, points bleu nuit, variante monochrome avec évidements. Le carré arrondi de 54 unités est centré dans le viewport 108 × 108 ; ses coins arrondis restent dans la zone centrale de sécurité. Les deux Adaptive Icons référencées par le manifeste utilisent ces ressources. Le minimum API 35 rend les anciens PNG de secours inutilisés pour le lanceur ; ils sont conservés sans modification, ainsi que le splash screen et le prototype Android. Compilation Android et validation visuelle sur appareil (masques, thème monochrome) restent à effectuer avant clôture S10.
