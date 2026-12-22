@@ -27,4 +27,18 @@ describe('Création d’une demande de lancer', () => {
     expect(Object.isFrozen(request.groups)).toBe(true);
     expect(Object.isFrozen(request.groups[0])).toBe(true);
   });
+
+  it('conserve les groupes dans leur ordre initial', () => {
+    const request = createRollRequest({
+      groups: [
+        { faces: 6, quantity: 2, modifier: 3 },
+        { faces: 20, quantity: 1, modifier: -1 },
+      ],
+    });
+
+    expect(request.groups).toEqual([
+      { faces: 6, quantity: 2, modifier: 3 },
+      { faces: 20, quantity: 1, modifier: -1 },
+    ]);
+  });
 });
