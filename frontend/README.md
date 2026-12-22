@@ -139,8 +139,8 @@ pnpm check
 
 Un projet ciblé sans scénario échoue tant que son premier test n’est pas écrit.
 La suite globale ne compte que les projets ayant réellement des tests.
-Les commandes E2E et couverture sont détaillées dans le guide. La CI frontend a réussi sur GitHub au commit 8b0097c. La protection de main,
-la CI backend/natif et le parcours REST réel distant restent à finaliser.
+Les commandes E2E et couverture sont détaillées dans le guide. La CI frontend a réussi sur GitHub au commit 8b0097c. La protection de main est validée (ruleset actif, PR et CI status obligatoires,
+branche à jour). La CI backend/natif et le parcours REST réel distant restent à finaliser.
 
 ### Édition dans VS Code
 

@@ -19,7 +19,7 @@ P1 = avant intégration/publication ; P2 = durcissement à planifier ; P3 = évo
 | RV04 | P1 | Risque de contrat à reproduire | `DiceGroupRequest` utilise int/Integer ; le natif refuse chaînes et fractions explicitement. Vérifier coercitions Jackson, null, dépassements, groupes absents/null et éléments null. Exiger 400 structuré, pas 500, sans modifier la règle modifier absent/null = 0. |
 | RV05 | P1 | Écart architectural futur | `providers.ts` crée le service par composant, mais les hôtes fournissent DICE_ANIMATION à la racine. NoOp stateless sans conséquence actuelle ; avant animation stateful, fournir une instance par lanceur et tester deux animations simultanées et destruction. |
 | RV06 | P1 | Risque de cycle de vie | `dice-roller.ts` réinitialise le formulaire sur changement de request même pendant un lancer ; résultat/événement de l'ancienne requête peut arriver après changement. Définir sémantique hôte (annuler ou différer), tester changement de request, reset et réactivation autoRoll pendant moteur/animation. |
-| RV07 | P1 | Gouvernance | API branche main renvoie protected=false ; vérifier aussi les rulesets. Exiger PR et statut agrégé, sans imposer un second reviewer au développeur solo. |
+| RV07 | P1 | Résolu le 22 décembre 2026 | Ruleset main actif : PR obligatoire, suppression et force push interdits, aucun bypass, zéro approbation obligatoire, CI status requis et branche à jour avant fusion. Configuration vérifiée via API GitHub. |
 | RV08 | P1 | Distribution non finalisée | Android app/build.gradle consomme SNAPSHOT Maven Local ; versionName 1.0, versionCode 1 ; targetSdk non explicite dans ce fichier. Vérifier manifeste fusionné, aligner versions release, publier JAR immuables, signer hors dépôt et tester APK minifié sur API 35/36. |
 | RV09 | P2 | Risque API publique | `DiceRollerService.publish` appelle les observateurs synchrones ; reset/dispose réentrant pendant ANIMATING ou COMPLETED peut rendre état et résolution incohérents. Tester réentrance et transitions terminales, définir comportement ; pas de panne V1 reproduite. |
 | RV10 | P2 | Durcissement HTTP | `normalizeBaseUrl` valide URL mais renvoie la chaîne brute ; tester caractères de contrôle, chemins relatifs à la racine et slash final. Distinguer erreurs d'authentification, 429 et configuration selon contrat C04 ; aucun retry automatique. |
@@ -31,9 +31,13 @@ P1 = avant intégration/publication ; P2 = durcissement à planifier ; P3 = évo
 ## Plan de stabilisation proposé
 
 1. C04 et parité des validations REST/natif (RV03/RV04), TCRDD avec cas invalides et tests de contrat.
-2. Cycle de vie du composant hôte (RV06/RV09), puis CI backend, intégration réelle et protection (RV01/RV02/RV07).
+2. Cycle de vie du composant hôte (RV06/RV09), puis CI backend et intégration réelle (RV01/RV02). RV07 est résolu.
 3. Packaging et release reproductibles, API 35, signature, durcissement dépendances et manifeste (RV08/RV11/RV13).
 4. Intégration Carnet d'aventure avec archives npm, tests d'accessibilité et thèmes ; vérifier l'isolation des animations avant leur implémentation (RV05/RV12).
 5. Animations 2D puis 3D selon ADR 0009. Multigroupe UI, historique et support Android inférieur à 15 restent hors périmètre V1.
 
-Les priorités sont des recommandations de revue, pas des ADR acceptés. Aucun code fonctionnel ni configuration de sécurité modifié. Les tests de régression proposés restent à écrire et exécuter. Ne pas confondre CI verte frontend avec validation complète du produit.
+Les priorités sont des recommandations de revue, pas des ADR acceptés. Aucun code fonctionnel modifié par la revue. Le développeur a activé et complété le ruleset après la revue. Les tests de régression proposés restent à écrire et exécuter. Ne pas confondre CI verte frontend avec validation complète du produit.
+
+## Clôture RV07 / S04
+
+Le 22 décembre 2026 à 19 h 43, le [ruleset main](https://github.com/thomas-schaller/dice-roller/rules/30072696) a été vérifié via API : enforcement active, branches main et par défaut, deletion et non_fast_forward interdits, pull_request obligatoire, zéro approbation requise, aucun bypass, required_status_checks avec CI status (integration_id 15368), strict_required_status_checks_policy=true. S04 est terminé. Le rejet effectif d'une fusion en échec n'a pas été testé. La CI agrégée ne couvre encore que le frontend ; RV01/RV02 restent ouverts.

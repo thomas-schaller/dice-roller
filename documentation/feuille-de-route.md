@@ -7,7 +7,7 @@ Les étapes sont des objectifs, sauf celles explicitement marquées terminées. 
 | 1     | Domaine, application, REST et bootstrap Java                                                                       | Terminé, tests et démarrage confirmés localement                                                                              |
 | 2     | Conception frontend ADR 0004 à 0010                                                                                | Décisions validées, documentation en revue                                                                                    |
 | 3     | Prototype de compatibilité Java / Android                                                                          | Réalisé : moteur partagé et pont Capacitor validés sur API 36 ; minimum déclaré API 35                                        |
-| 4     | Initialisation workspace Angular, versions compatibles, qualité et CI                                              | W01/W02/W03 réalisés ; environnement TCRDD validé localement, CI frontend distante réussie, CI backend/natif et protection de main à terminer |
+| 4     | Initialisation workspace Angular, versions compatibles, qualité et CI                                              | W01/W02/W03 réalisés ; environnement TCRDD validé localement, CI frontend distante réussie, CI backend/natif à terminer ; protection de main validée |
 | 5     | Contrats et service applicatif TypeScript, adaptateur sans animation                                               | Implémentés et testés localement                                                                                              |
 | 6     | Adaptateur HTTP, évolution des codes d'erreur Java et OpenAPI (C04) avant finalisation                             | Adaptateur implémenté et parcours réel validé ; évolution Java/OpenAPI C04 à réaliser côté backend                            |
 | 7     | Interface groupe unique, SVG statique, thèmes, accessibilité et événements                                         | Implémentés ; tests composant et navigateur locaux validés                                                                    |
@@ -17,7 +17,7 @@ Les étapes sont des objectifs, sauf celles explicitement marquées terminées. 
 | 11    | Animation 2D                                                                                                       | Ultérieur                                                                                                                     |
 | 12    | Animation 3D Three.js et enrichissements                                                                           | Ultérieur ; ADR 0011 à étudier                                                                                                |
 
-Dice-app sert de banc de développement et de tests ; déploiement public facultatif. La distribution Maven/npm, JAR, image Docker et APK est mise en place progressivement selon les besoins d'intégration et ADR 0010. La CI frontend distante a réussi sur 8b0097c ; la CI backend/natif, le parcours REST réel distant et la protection de main restent à terminer. Le minimum Android retenu est Android 15 (API 35) ; l’exécution du prototype a été validée sur API 36, et un essai sur API 35 reste à faire. Les versions frontend, seuils graphiques et signatures non finalisées seront vérifiés lors des étapes correspondantes.
+Dice-app sert de banc de développement et de tests ; déploiement public facultatif. La distribution Maven/npm, JAR, image Docker et APK est mise en place progressivement selon les besoins d'intégration et ADR 0010. La CI frontend distante a réussi sur 8b0097c ; la CI backend/natif, le parcours REST réel distant restent à terminer ; la protection de main est validée. Le minimum Android retenu est Android 15 (API 35) ; l’exécution du prototype a été validée sur API 36, et un essai sur API 35 reste à faire. Les versions frontend, seuils graphiques et signatures non finalisées seront vérifiés lors des étapes correspondantes.
 
 La gestion multigroupe UI, la saisie textuelle et l'historique restent hors V1. Le backend et les contrats conservent le support multigroupe.
 
@@ -76,7 +76,7 @@ parcours Playwright technique et commandes de microcycle. Le fonctionnement de
 git-gamble est vérifié hors du dépôt. Le développeur conserve la réalisation
 des tests et implémentations fonctionnels.
 
-La CI frontend réutilisable a réussi sur GitHub ; la protection de main et
+La CI frontend réutilisable a réussi sur GitHub ; la protection de main est validée ;
 les contrôles backend/natifs distants restent à mettre en place. Les suites système,
 OpenAPI et natives plus complètes seront ajoutées avec leurs fonctionnalités.
 Voir le [guide TCRDD](frontend/tcrdd.md).
@@ -101,3 +101,7 @@ et la signature/publication release restent distincts de cette validation debug.
 ## Revue technique V1 — 22 décembre 2026
 
 Voir [la revue et le plan de stabilisation](revue-technique-v1.md). La CI frontend distante est verte ; elle ne valide pas Maven ni le pont natif. Les actions RV01 à RV14 sont proposées avant intégration et distribution selon leur priorité.
+
+## Protection de main — S04 / RV07
+
+Terminée le 22 décembre 2026 : ruleset actif, PR obligatoire, CI status requis, branche à jour, aucun bypass, suppression et force push interdits. Vérification API effectuée ; pas de test de fusion en échec. La finalisation de la CI (S03) reste distincte.
