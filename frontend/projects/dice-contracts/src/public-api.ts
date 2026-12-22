@@ -1,4 +1,4 @@
-// Point d’entrée public du squelette W03 ; fonctionnalités à implémenter ensuite.
+// Point d’entrée public ; fonctionnalités à implémenter ensuite.
 export { createRollRequest } from './lib/models/roll-request.js';
 export type { DiceType, RollRequest, RollGroupRequest } from './lib/models/roll-request.js';
 
