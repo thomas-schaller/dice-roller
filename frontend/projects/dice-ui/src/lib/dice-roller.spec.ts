@@ -1,0 +1,213 @@
+import { TestBed } from '@angular/core/testing';
+import { Component } from '@angular/core';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { DICE_ROLLER, DICE_ANIMATION } from '@thomas-schaller/dice-angular';
+import {
+  DiceError,
+  type DiceAnimationPort,
+  type DiceRollerPort,
+} from '@thomas-schaller/dice-contracts';
+import { DiceRoller } from './dice-roller';
+const result = { groups: [{ faces: 6 as const, values: [4], modifier: 0, total: 4 }], total: 4 };
+const roll = vi.fn<DiceRollerPort['roll']>();
+const animate = vi.fn<DiceAnimationPort['animate']>();
+beforeEach(() => {
+  roll.mockReset().mockResolvedValue(result);
+  animate.mockReset().mockResolvedValue(undefined);
+  TestBed.configureTestingModule({
+    providers: [
+      { provide: DICE_ROLLER, useValue: { roll } },
+      { provide: DICE_ANIMATION, useValue: { animate } },
+    ],
+  });
+});
+async function render(inputs: Record<string, unknown> = {}) {
+  const fixture = TestBed.createComponent(DiceRoller);
+  for (const [name, value] of Object.entries(inputs)) fixture.componentRef.setInput(name, value);
+  fixture.detectChanges();
+  await fixture.whenStable();
+  return {
+    fixture,
+    component: fixture.componentInstance,
+    element: fixture.nativeElement as HTMLElement,
+  };
+}
+describe('Lanceur réutilisable', () => {
+  it('initialise 1D6 sans lancer et transmet le résultat immuable une seule fois', async () => {
+    const { fixture, component, element } = await render();
+    const rolled = vi.fn();
+    component.rolled.subscribe(rolled);
+    expect(roll).not.toHaveBeenCalled();
+    expect(component.form().value()).toEqual({ faces: '6', quantity: 1, modifier: 0 });
+    await component.start();
+    fixture.detectChanges();
+    expect(rolled).toHaveBeenCalledTimes(1);
+    expect(Object.isFrozen(rolled.mock.calls[0]?.[0])).toBe(true);
+    expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('4');
+    expect(element.querySelector('svg')?.getAttribute('aria-label')).toBe('D6 : 4');
+  });
+  it.each([
+    { editable: true, autoRoll: false, calls: 0 },
+    { editable: false, autoRoll: false, calls: 0 },
+    { editable: false, autoRoll: true, calls: 1 },
+    { editable: true, autoRoll: true, calls: 0 },
+  ])('respecte la combinaison $editable/$autoRoll', async ({ editable, autoRoll, calls }) => {
+    const { component } = await render({ editable, autoRoll });
+    expect(roll).toHaveBeenCalledTimes(calls);
+    expect(component.configurationError() !== null).toBe(editable && autoRoll);
+  });
+  it('déclenche autoRoll une seule fois par activation', async () => {
+    const { fixture } = await render({ editable: false, autoRoll: true });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.componentRef.setInput('language', 'en');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(roll).toHaveBeenCalledTimes(1);
+    fixture.componentRef.setInput('autoRoll', false);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.componentRef.setInput('autoRoll', true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(roll).toHaveBeenCalledTimes(2);
+  });
+  it('diffère une activation automatique jusqu’à la fin du lancer courant', async () => {
+    const { fixture, component } = await render();
+    let finish!: (value: typeof result) => void;
+    roll.mockReturnValueOnce(
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+    );
+    const current = component.start();
+    fixture.componentRef.setInput('editable', false);
+    fixture.componentRef.setInput('autoRoll', true);
+    fixture.detectChanges();
+    expect(roll).toHaveBeenCalledTimes(1);
+    finish(result);
+    await current;
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(roll).toHaveBeenCalledTimes(2);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(roll).toHaveBeenCalledTimes(2);
+  });
+  it('refuse explicitement plusieurs groupes sans troncature', async () => {
+    const group = { faces: 6, quantity: 1, modifier: 0 };
+    const { component, element } = await render({ request: { groups: [group, group] } });
+    await component.start();
+    expect(roll).not.toHaveBeenCalled();
+    expect(element.querySelector('[role="alert"]')).not.toBeNull();
+  });
+  it('refuse les champs hors limites avant de lancer', async () => {
+    const { component } = await render();
+    component.form.quantity().value.set(101);
+    await component.start();
+    expect(roll).not.toHaveBeenCalled();
+    component.form.quantity().value.set(1.5);
+    await component.start();
+    expect(roll).not.toHaveBeenCalled();
+  });
+  it('refuse une saisie numérique vide avec Signal Forms en zoneless', async () => {
+    const { component, fixture, element } = await render();
+    const input = element.querySelector<HTMLInputElement>('input[type="number"]')!;
+    expect(input.min).toBe('1');
+    expect(input.max).toBe('100');
+    input.value = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(component.form.quantity().invalid()).toBe(true);
+    expect(component.form().invalid()).toBe(true);
+    await component.start();
+    expect(roll).not.toHaveBeenCalled();
+  });
+  it('conserve le dernier résultat après une erreur et le supprime à la réinitialisation', async () => {
+    const { component, fixture, element } = await render();
+    await component.start();
+    const failure = vi.fn();
+    component.rollFailed.subscribe(failure);
+    roll.mockRejectedValue(new DiceError('NETWORK_ERROR'));
+    await component.start();
+    fixture.detectChanges();
+    expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('4');
+    expect(failure).toHaveBeenCalledTimes(1);
+    component.form.quantity().value.set(5);
+    component.reset();
+    fixture.detectChanges();
+    expect(component.form.quantity().value()).toBe(1);
+    expect(element.querySelector('[data-testid="roll-total"]')).toBeNull();
+  });
+  it('émet cancelled avant acceptation du résultat', async () => {
+    const { component, fixture, element } = await render();
+    roll.mockReturnValue(new Promise(() => {}));
+    const cancelled = vi.fn();
+    const rolled = vi.fn();
+    component.cancelled.subscribe(cancelled);
+    component.rolled.subscribe(rolled);
+    const operation = component.start();
+    fixture.detectChanges();
+    expect(element.querySelector('.result')?.getAttribute('aria-busy')).toBe('true');
+    expect(element.querySelector('[role="status"]')?.closest('[aria-busy="true"]')).toBeNull();
+    component.cancel();
+    await operation;
+    expect(cancelled).toHaveBeenCalledTimes(1);
+    expect(rolled).not.toHaveBeenCalled();
+  });
+  it('ne transmet aucun événement après destruction externe', async () => {
+    const { component, fixture } = await render();
+    roll.mockReturnValue(new Promise(() => {}));
+    const rolled = vi.fn();
+    const cancelled = vi.fn();
+    component.rolled.subscribe(rolled);
+    component.cancelled.subscribe(cancelled);
+    const operation = component.start();
+    fixture.destroy();
+    await operation;
+    expect(rolled).not.toHaveBeenCalled();
+    expect(cancelled).not.toHaveBeenCalled();
+  });
+  it.each([
+    [100, '00 · 0'],
+    [1, '00 · 1'],
+    [10, '10 · 0'],
+  ])('affiche D100=%i avec ses deux D10', async (value, label) => {
+    const { component, fixture, element } = await render({
+      request: { groups: [{ faces: 100, quantity: 1, modifier: 0 }] },
+    });
+    roll.mockResolvedValue({
+      groups: [{ faces: 100, values: [value], modifier: 0, total: value }],
+      total: value,
+    });
+    await component.start();
+    fixture.detectChanges();
+    expect(element.querySelector('.percentile')?.textContent?.trim()).toBe(label);
+    expect(element.querySelectorAll('svg')).toHaveLength(2);
+  });
+  it('isole réellement les états de deux lanceurs', async () => {
+    const first = await render();
+    const second = await render();
+    expect(first.component.facade.service).not.toBe(second.component.facade.service);
+    await first.component.start();
+    expect(first.component.state().result).toEqual(result);
+    expect(second.component.state().result).toBeNull();
+  });
+  it('traduit les contrôles en anglais', async () => {
+    const { element } = await render({ language: 'en' });
+    expect(element.textContent).toContain('Roll the dice');
+    expect(element.lang).toBe('en');
+  });
+});
+@Component({ standalone: true, imports: [DiceRoller], template: '<dice-roller /><dice-roller />' })
+class Pair {}
+it('crée deux instances dont les services et identifiants sont indépendants', async () => {
+  const fixture = TestBed.createComponent(Pair);
+  fixture.detectChanges();
+  await fixture.whenStable();
+  const elements = (fixture.nativeElement as HTMLElement).querySelectorAll('dice-roller');
+  const inputs = (fixture.nativeElement as HTMLElement).querySelectorAll('input');
+  expect(elements.length).toBe(2);
+  expect(new Set(Array.from(inputs, (input) => input.id)).size).toBe(inputs.length);
+});

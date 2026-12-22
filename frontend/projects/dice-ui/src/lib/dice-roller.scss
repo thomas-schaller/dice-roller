@@ -1,0 +1,257 @@
+:host {
+  display: block;
+  color: var(--dice-text, #182824);
+  font-family: var(--dice-font, system-ui, sans-serif);
+  font-size: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.roller {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--dice-surface, #fff);
+  border: 1px solid var(--dice-border, #d6dfd9);
+  border-radius: var(--dice-radius, 1.5rem);
+}
+
+header {
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  color: var(--dice-primary, #256347);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  margin: 0.65rem 0;
+  letter-spacing: -0.04em;
+}
+
+header p,
+.hint,
+.status {
+  color: var(--dice-secondary-text, #53665e);
+}
+
+header p {
+  line-height: 1.5;
+  margin: 0;
+}
+
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+label {
+  font-size: 0.8rem;
+  font-weight: 650;
+  display: grid;
+  gap: 0.6rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem;
+  border: 1px solid var(--dice-border, #d6dfd9);
+  background: var(--dice-field-surface, #f7faf8);
+  color: inherit;
+  border-radius: 0.65rem;
+}
+
+button {
+  min-height: 2.8rem;
+  border: 1px solid var(--dice-border, #d6dfd9);
+  border-radius: 0.7rem;
+  padding: 0.75rem 1rem;
+  background: var(--dice-surface, #fff);
+  color: inherit;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+button.primary {
+  background: var(--dice-button, #256347);
+  color: var(--dice-button-text, #fff);
+  border-color: transparent;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+button:disabled,
+fieldset:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+:where(input, select, button):focus-visible {
+  outline: 3px solid var(--dice-selection, #cd7d26);
+  outline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.hint {
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  margin: 1.5rem 0;
+}
+
+.status-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--dice-primary, #256347);
+}
+
+.error {
+  color: var(--dice-error, #a32626);
+  font-size: 0.85rem;
+}
+
+.result {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--dice-result-surface, #f1f5ee);
+  border: 1px solid var(--dice-border, #d6dfd9);
+}
+
+.result-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--dice-secondary-text, #53665e);
+  font-size: 0.8rem;
+}
+
+.dice-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  margin: 1.25rem 0;
+  padding: 0;
+}
+
+.dice-values li {
+  max-width: 5rem;
+  text-align: center;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+polygon {
+  fill: var(--dice-die-surface, #fff);
+  stroke: var(--dice-primary, #256347);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+text {
+  fill: var(--dice-die-text, #182824);
+  font-size: 1.3rem;
+  font-weight: 750;
+}
+
+.percentile {
+  font-size: 0.7rem;
+}
+
+.total {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-top: 1px solid var(--dice-border, #d6dfd9);
+  padding-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.total strong {
+  font-size: clamp(1.6rem, 6vw, 2.5rem);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.06em;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  min-height: 10rem;
+  text-align: center;
+  color: var(--dice-secondary-text, #53665e);
+  font-size: 0.85rem;
+}
+
+.empty-die {
+  font-size: 3rem;
+  color: var(--dice-primary, #256347);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (width <= 420px) {
+  fieldset {
+    grid-template-columns: 1fr;
+  }
+
+  .actions > button {
+    width: 100%;
+  }
+}
+
+.percentile-dice {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.percentile-dice svg {
+  width: calc(50% - 0.075rem);
+}

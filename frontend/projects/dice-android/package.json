@@ -16,13 +16,18 @@
     "@thomas-schaller/dice-ui": "workspace:*",
     "@thomas-schaller/dice-animation": "workspace:*",
     "@thomas-schaller/dice-adapter-capacitor": "workspace:*",
-    "@capacitor/core": "9.2.0"
+    "@capacitor/core": "9.2.0",
+    "@capacitor/android": "9.2.0"
   },
   "scripts": {
-    "build": "ng build dice-android",
-    "start": "ng serve dice-android",
+    "build": "node ../../tools/ng.mjs build dice-android",
+    "start": "node ../../tools/ng.mjs serve dice-android",
     "test": "node ../../tools/test-project.mjs dice-android",
-    "test:watch": "node ../../tools/test-project.mjs --watch dice-android"
+    "test:watch": "node ../../tools/test-project.mjs --watch dice-android",
+    "android:sync": "cap sync android",
+    "android:prepare": "pnpm build && pnpm android:sync",
+    "android:debug": "pnpm android:prepare && cd android && ./gradlew --no-daemon --max-workers=1 :app:assembleDebug",
+    "android:test": "cd android && ./gradlew --no-daemon --max-workers=1 :app:connectedDebugAndroidTest"
   },
   "devDependencies": {
     "@capacitor/cli": "9.2.0"

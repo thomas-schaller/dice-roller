@@ -10,6 +10,7 @@ export default ts.config(
     ignores: [
       '**/node_modules/**',
       '**/dist/**',
+      'projects/dice-android/android/**',
       '.angular/**',
       'coverage/**',
       'work/**',

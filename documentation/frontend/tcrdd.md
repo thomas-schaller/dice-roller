@@ -2,14 +2,11 @@
 
 ## Périmètre
 
-L’environnement est préparé pour écrire les tests et le code fonctionnels, en
-respectant les ADR 0004 à 0008. Le moteur de dés reste en Java. Les scénarios
-ajoutés ici sont techniques : Node sans DOM, injection Angular, projection UI,
-interception HTTP, composition des hôtes et règles architecturales.
-
-La configuration ne crée pas de contrats métier, de fakes fonctionnels ou de
-services de lancer. Ces éléments seront développés progressivement par le
-développeur, en commençant par dice-contracts et dice-application.
+Le frontend V1 est maintenant implémenté et testé. Le moteur de dés reste en
+Java ; les tests frontend couvrent les contrats, l’orchestration, les transports,
+les composants et les contrôles architecturaux. Le [guide d’intégration V1](integration-v1.md)
+décrit les fonctionnalités et leurs API publiques. Les évolutions continuent par
+petits scénarios RED/GREEN/REFACTOR.
 
 ## Préparation initiale
 
@@ -54,8 +51,9 @@ sous `src/`, suffixés `.spec.ts`, et exclus des sorties de bibliothèques.
 Un package sans test échoue lorsqu’il est ciblé : il faut écrire son premier
 scénario, pas activer `passWithNoTests`. La suite globale Angular découvre les
 projets ayant effectivement des scénarios ; elle n’annonce pas de tests réussis
-pour les projets encore sans tests. Les modules application/animation et
-l’adaptateur Capacitor accueilleront leurs premiers tests fonctionnels ensuite.
+pour les projets encore sans tests. Les neuf projets actuels disposent de scénarios.
+Les runners utilisent un seul worker et les fichiers sont exécutés en série pour
+limiter la mémoire de la machine de développement.
 
 ## Cycle RED → GREEN → REFACTOR
 
@@ -107,8 +105,8 @@ pnpm format
 ```
 
 La couverture V8 produit texte, HTML, LCOV et JSON summary. Aucun seuil arbitraire
-n’est fixé : les premiers rapports portent sur l’infrastructure et les squelettes,
-pas sur une fonctionnalité métier achevée. Les rapports restent hors Git.
+n’est fixé : les rapports mesurent désormais aussi les fonctionnalités V1 et
+serviront de base aux seuils futurs. Les rapports restent hors Git.
 Les corrections automatiques de formatage sont réservées au local ; la CI vérifie
 le format sans le modifier.
 
@@ -150,9 +148,9 @@ les nécessitent. Ils ne sont pas présentés comme opérationnels dans ce socle
 
 ## Validation locale du socle
 
-Les 20 tests techniques, le parcours Chromium, les neuf compilations et la
-consommation externe des sept archives ont réussi. Le typage, le lint, le
+La validation initiale du socle avait confirmé 20 tests techniques, un parcours
+Chromium, neuf compilations et la consommation externe des sept archives. Le typage, le lint, le
 formatage, les frontières et la génération des rapports V8 sont validés.
-Ces rapports portent sur les squelettes actuels et ne mesurent pas encore une
-couverture fonctionnelle. Les projets sans scénario et les filtres sans test
+Cette mesure initiale est historique ; la suite V1 ajoute les scénarios fonctionnels
+et la validation avec le vrai backend. Voir le guide d’intégration pour son périmètre. Les projets sans scénario et les filtres sans test
 exécuté sont refusés par la commande ciblée.

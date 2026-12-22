@@ -1,0 +1,5 @@
+# Canonical Git text with Windows line endings when the wrapper is checked out.
+projects/dice-android/android/gradlew.bat text eol=crlf
+projects/dice-android/android/gradlew text eol=lf
+# Capacitor regenerates this metadata with a final empty line.
+projects/dice-android/android/capacitor.settings.gradle whitespace=-blank-at-eof

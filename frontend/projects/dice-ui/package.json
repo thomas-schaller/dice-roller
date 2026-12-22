@@ -18,12 +18,13 @@
     "tslib": "2.9.1"
   },
   "scripts": {
-    "build": "ng build dice-ui && node ../../tools/finalize-package.mjs",
+    "build": "node ../../tools/ng.mjs build dice-ui && node ../../tools/finalize-package.mjs",
     "test": "node ../../tools/test-project.mjs dice-ui",
     "test:watch": "node ../../tools/test-project.mjs --watch dice-ui"
   },
   "peerDependencies": {
     "@angular/core": "^22.3.4",
-    "@angular/common": "^22.3.4"
+    "@angular/common": "^22.3.4",
+    "@angular/forms": "^22.3.4"
   }
 }

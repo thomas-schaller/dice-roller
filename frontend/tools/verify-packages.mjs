@@ -28,7 +28,12 @@ const archives = join(scratch, 'archives');
 const consumer = join(scratch, 'consumer');
 await mkdir(archives);
 await mkdir(consumer);
-const command = (args, cwd = root) => execFileSync('pnpm', args, { cwd, stdio: 'inherit' });
+const command = (args, cwd = root) =>
+  execFileSync('pnpm', args, {
+    cwd,
+    stdio: 'inherit',
+    env: { ...process.env, NG_BUILD_MAX_WORKERS: process.env.NG_BUILD_MAX_WORKERS ?? '1' },
+  });
 const json = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const save = async (path, value) => writeFile(path, JSON.stringify(value, null, 2) + '\n');
 const inputs = {};
@@ -147,15 +152,16 @@ await writeFile(
   join(consumer, 'main.ts'),
   `import { bootstrapApplication } from '@angular/platform-browser';
 import { Component } from '@angular/core';
-import { DiceUi } from '@thomas-schaller/dice-ui';
+import { DiceRoller } from '@thomas-schaller/dice-ui';
+import { provideHttpClient } from '@angular/common/http';
 ${libraries
   .filter((name) => name !== 'dice-ui')
   .map((name, index) => `import * as Package${index} from '@thomas-schaller/${name}';`)
   .join('\n')}
 console.log([Package0, Package1, Package2, Package3, Package4, Package5]);
-@Component({ selector: 'consumer-root', standalone: true, imports: [DiceUi], template: '<dice-ui><h1>Packaging</h1></dice-ui>' })
+@Component({ selector: 'consumer-root', standalone: true, imports: [DiceRoller], template: '<dice-roller />' })
 class Consumer {}
-void bootstrapApplication(Consumer);
+void bootstrapApplication(Consumer, { providers: [provideHttpClient(), Package3.provideDiceRoller(), Package4.provideHttpDiceRoller('/api/v1'), { provide: Package3.DICE_ANIMATION, useFactory: () => new Package2.NoOpDiceAnimationAdapter() }] });
 `,
 );
 await writeFile(

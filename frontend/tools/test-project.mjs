@@ -36,7 +36,8 @@ const command = pure.includes(name)
     ]
   : [
       'exec',
-      'ng',
+      'node',
+      'tools/ng.mjs',
       'test',
       name,
       `--watch=${watch}`,

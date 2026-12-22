@@ -1,9 +1,19 @@
 # @thomas-schaller/dice-angular
 
-Squelette W03, version commune 0.1.0. Compilation par le builder officiel Angular 22, au format APF en mode partiel.
+Tokens et providers pour une composition explicite ; façade Signals et destruction du service par instance. Les hôtes choisissent les adaptateurs concrets.
 
-Depuis le workspace : `pnpm --filter @thomas-schaller/dice-angular... build`.
-La sélection inclut les dépendances à compiler auparavant. Les imports passent
-par les noms de packages ; pnpm les relie à leurs artefacts `dist/`.
+Version commune : 0.1.0. Compilation : Angular Package Format, compilation partielle.
 
-Aucune fonctionnalité métier n’est implémentée à cette étape.
+Depuis le workspace :
+
+```bash
+pnpm --filter @thomas-schaller/dice-angular... build
+pnpm test:project dice-angular
+```
+
+Les imports entre bibliothèques passent exclusivement par les noms de packages.
+Les liens pnpm visent les sorties `dist/` ; reconstruire une dépendance modifiée
+avant de tester ses consommateurs.
+
+Voir le [guide d’intégration V1](../../../documentation/frontend/integration-v1.md)
+pour les API, compositions, événements, limites et commandes de vérification.

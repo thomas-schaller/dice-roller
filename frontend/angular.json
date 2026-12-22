@@ -32,7 +32,10 @@
             "tsConfig": "projects/dice-angular/tsconfig.spec.json",
             "buildTarget": "dice-angular:build",
             "runner": "vitest",
-            "coverageReporters": ["text", "html", "lcov", "json-summary"]
+            "coverageReporters": ["text", "html", "lcov", "json-summary"],
+            "runnerConfig": "vitest.angular.config.ts",
+            "coverageInclude": ["projects/dice-angular/src/**"],
+            "coverageExclude": ["**/*.spec.ts", "**/src/index.html"]
           }
         }
       }
@@ -63,7 +66,10 @@
             "tsConfig": "projects/dice-ui/tsconfig.spec.json",
             "buildTarget": "dice-ui:build",
             "runner": "vitest",
-            "coverageReporters": ["text", "html", "lcov", "json-summary"]
+            "coverageReporters": ["text", "html", "lcov", "json-summary"],
+            "runnerConfig": "vitest.angular.config.ts",
+            "coverageInclude": ["projects/dice-ui/src/**"],
+            "coverageExclude": ["**/*.spec.ts", "**/src/index.html"]
           }
         }
       }
@@ -93,7 +99,10 @@
             "tsConfig": "projects/dice-adapter-http/tsconfig.spec.json",
             "buildTarget": "dice-adapter-http:build",
             "runner": "vitest",
-            "coverageReporters": ["text", "html", "lcov", "json-summary"]
+            "coverageReporters": ["text", "html", "lcov", "json-summary"],
+            "runnerConfig": "vitest.angular.config.ts",
+            "coverageInclude": ["projects/dice-adapter-http/src/**"],
+            "coverageExclude": ["**/*.spec.ts", "**/src/index.html"]
           }
         }
       }
@@ -123,7 +132,10 @@
             "tsConfig": "projects/dice-adapter-capacitor/tsconfig.spec.json",
             "buildTarget": "dice-adapter-capacitor:build",
             "runner": "vitest",
-            "coverageReporters": ["text", "html", "lcov", "json-summary"]
+            "coverageReporters": ["text", "html", "lcov", "json-summary"],
+            "runnerConfig": "vitest.angular.config.ts",
+            "coverageInclude": ["projects/dice-adapter-capacitor/src/**"],
+            "coverageExclude": ["**/*.spec.ts", "**/src/index.html"]
           }
         }
       }
@@ -176,7 +188,21 @@
               "buildTarget": "dice-app:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "proxyConfig": "projects/dice-app/proxy.conf.cjs",
+            "prebundle": {
+              "exclude": [
+                "@thomas-schaller/dice-contracts",
+                "@thomas-schaller/dice-application",
+                "@thomas-schaller/dice-animation",
+                "@thomas-schaller/dice-angular",
+                "@thomas-schaller/dice-ui",
+                "@thomas-schaller/dice-adapter-http",
+                "@thomas-schaller/dice-adapter-capacitor"
+              ]
+            }
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test",
@@ -184,7 +210,10 @@
             "tsConfig": "projects/dice-app/tsconfig.spec.json",
             "buildTarget": "dice-app:build",
             "runner": "vitest",
-            "coverageReporters": ["text", "html", "lcov", "json-summary"]
+            "coverageReporters": ["text", "html", "lcov", "json-summary"],
+            "runnerConfig": "vitest.angular.config.ts",
+            "coverageInclude": ["projects/dice-app/src/**"],
+            "coverageExclude": ["**/*.spec.ts", "**/src/index.html"]
           }
         }
       }
@@ -237,7 +266,20 @@
               "buildTarget": "dice-android:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "prebundle": {
+              "exclude": [
+                "@thomas-schaller/dice-contracts",
+                "@thomas-schaller/dice-application",
+                "@thomas-schaller/dice-animation",
+                "@thomas-schaller/dice-angular",
+                "@thomas-schaller/dice-ui",
+                "@thomas-schaller/dice-adapter-http",
+                "@thomas-schaller/dice-adapter-capacitor"
+              ]
+            }
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test",
@@ -245,7 +287,10 @@
             "tsConfig": "projects/dice-android/tsconfig.spec.json",
             "buildTarget": "dice-android:build",
             "runner": "vitest",
-            "coverageReporters": ["text", "html", "lcov", "json-summary"]
+            "coverageReporters": ["text", "html", "lcov", "json-summary"],
+            "runnerConfig": "vitest.angular.config.ts",
+            "coverageInclude": ["projects/dice-android/src/**"],
+            "coverageExclude": ["**/*.spec.ts", "**/src/index.html"]
           }
         }
       }

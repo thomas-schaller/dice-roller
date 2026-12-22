@@ -334,6 +334,9 @@ importers:
       '@thomas-schaller/dice-contracts':
         specifier: workspace:*
         version: link:../dice-contracts/dist
+      rxjs:
+        specifier: ^7.8.2
+        version: 7.8.2
       tslib:
         specifier: 2.9.1
         version: 2.9.1
@@ -359,6 +362,9 @@ importers:
       '@angular/router':
         specifier: 22.3.4
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
+      '@capacitor/android':
+        specifier: 9.2.0
+        version: 9.2.0(@capacitor/core@9.2.0)
       '@capacitor/core':
         specifier: 9.2.0
         version: 9.2.0
@@ -468,6 +474,9 @@ importers:
       '@angular/core':
         specifier: ^22.3.4
         version: 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
+      '@angular/forms':
+        specifier: ^22.3.4
+        version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@thomas-schaller/dice-angular':
         specifier: workspace:*
         version: link:../dice-angular/dist
@@ -754,6 +763,11 @@ packages:
 
   '@cacheable/utils@2.5.2':
     resolution: {integrity: sha512-tg+/fHidqcD3cDa1n3CzrGjCVL9UzxP4UORvMgNtR1qSa3k95v8qkD3JfigHJwkoyec3ewI4pDlSIvWbs709pQ==}
+
+  '@capacitor/android@9.2.0':
+    resolution: {integrity: sha512-vhBUIK8FPp2fMJdCUMoaEKw6Rc775360Jvyn8rUaY8HlB+sEdToPu1WHThWjivF4Xne7MkQigsMoQU+cZD+53w==}
+    peerDependencies:
+      '@capacitor/core': ^9.2.0
 
   '@capacitor/cli@9.2.0':
     resolution: {integrity: sha512-/TOfn66hinspi23kd/7+aVCDsW2R/SJ/J4Dm+sdhLPHx7GFEYePxwf3/BWsDHmIYlKNPbbke7AaZiQDaV5uzag==}
@@ -4347,6 +4361,10 @@ snapshots:
     dependencies:
       hashery: 3.0.6
       keyv: 5.6.0
+
+  '@capacitor/android@9.2.0(@capacitor/core@9.2.0)':
+    dependencies:
+      '@capacitor/core': 9.2.0
 
   '@capacitor/cli@9.2.0(supports-color@8.1.1)':
     dependencies:

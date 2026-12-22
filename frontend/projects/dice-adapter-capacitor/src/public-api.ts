@@ -1,2 +1,5 @@
-// Point d’entrée public du squelette W03 ; fonctionnalités à implémenter ensuite.
-export {};
+export {
+  CapacitorDiceRollerAdapter,
+  provideCapacitorDiceRoller,
+} from './lib/capacitor-dice-roller';
+export type { NativeDicePlugin } from './lib/capacitor-dice-roller';

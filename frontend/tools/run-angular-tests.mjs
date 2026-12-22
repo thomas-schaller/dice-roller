@@ -9,10 +9,14 @@ for (const name of Object.keys(config.projects)) {
   if (globSync(`projects/${name}/src/**/*.spec.ts`, { cwd: root }).length === 0) continue;
   count++;
   try {
-    execFileSync('pnpm', ['exec', 'ng', 'test', name, '--watch=false', ...process.argv.slice(2)], {
-      cwd: root,
-      stdio: 'inherit',
-    });
+    execFileSync(
+      'pnpm',
+      ['exec', 'node', 'tools/ng.mjs', 'test', name, '--watch=false', ...process.argv.slice(2)],
+      {
+        cwd: root,
+        stdio: 'inherit',
+      },
+    );
   } catch (error) {
     process.exit(error.status ?? 1);
   }

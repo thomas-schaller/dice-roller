@@ -12,12 +12,20 @@
       "changeProcessCWD": true
     }
   ],
-  "stylelint.validate": [
-    "css",
-    "scss"
-  ],
+  "stylelint.validate": ["css", "scss"],
   "js/ts.tsdk.path": "frontend/node_modules/typescript/lib",
   "js/ts.validate.enabled": true,
   "typescript.validate.enable": true,
-  "js/ts.tsdk.promptToUseWorkspaceVersion": true
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "files.watcherExclude": {
+    "**/.angular/**": true,
+    "**/android/.gradle/**": true,
+    "**/android/**/build/**": true,
+    "**/projects/dice-app/dist/**": true,
+    "**/projects/dice-android/dist/**": true,
+    "**/coverage/**": true,
+    "**/playwright-report/**": true,
+    "**/test-results/**": true,
+    "**/android/app/src/main/assets/public/**": true
+  }
 }

@@ -114,7 +114,8 @@ describe('Service de lancer', () => {
       .mockRejectedValue(new Error('Animation indisponible'));
     const service = new DiceRollerService({ roll }, { animate });
 
-    await expect(service.roll(request)).resolves.toBe(expectedResult);
+    await expect(service.roll(request)).resolves.toEqual(expectedResult);
+    expect(service.state.warning?.code).toBe('ANIMATION_ERROR');
 
     expect(roll).toHaveBeenCalledTimes(1);
     expect(animate).toHaveBeenCalledTimes(1);
@@ -130,7 +131,10 @@ describe('Service de lancer', () => {
     const animate = vi.fn<DiceAnimationPort['animate']>().mockResolvedValue(undefined);
     const service = new DiceRollerService({ roll }, { animate });
 
-    await expect(service.roll(request)).rejects.toBe(error);
+    await expect(service.roll(request)).rejects.toMatchObject({
+      code: 'UNKNOWN_ERROR',
+      cause: error,
+    });
 
     expect(roll).toHaveBeenCalledTimes(1);
     expect(animate).not.toHaveBeenCalled();
@@ -188,7 +192,7 @@ describe('Service de lancer', () => {
     const animate = vi.fn<DiceAnimationPort['animate']>().mockResolvedValue(undefined);
     const service = new DiceRollerService({ roll }, { animate });
 
-    await expect(service.roll(request)).resolves.toBe(expectedResult);
+    await expect(service.roll(request)).resolves.toEqual(expectedResult);
 
     expect(roll).toHaveBeenCalledTimes(1);
     expect(animate).toHaveBeenCalledTimes(1);

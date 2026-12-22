@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   root: import.meta.dirname,
   test: {
+    maxWorkers: 1,
+    fileParallelism: false,
     projects: [
       ...['dice-contracts', 'dice-application', 'dice-animation'].map((name) => ({
         test: { name, environment: 'node', include: [`projects/${name}/src/**/*.spec.ts`] },

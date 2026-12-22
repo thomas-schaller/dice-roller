@@ -1,0 +1,137 @@
+<section class="roller" [attr.lang]="language()" [attr.aria-labelledby]="id + '-title'">
+  <header>
+    <span class="eyebrow">DICE ROLLER</span>
+    <h2 [id]="id + '-title'">{{ copy().title }}</h2>
+    <p>{{ copy().subtitle }}</p>
+  </header>
+  @if (configurationError()) {
+    <p class="error" role="alert">{{ copy().configuration }}</p>
+  }
+  <form (submit)="$event.preventDefault(); start()">
+    <fieldset [disabled]="!editable() || busy()">
+      <legend class="sr-only">{{ copy().title }}</legend>
+      <label [for]="id + '-faces'"
+        >{{ copy().faces
+        }}<select [id]="id + '-faces'" [formField]="form.faces">
+          @for (face of faces; track face) {
+            <option [value]="face">D{{ face }}</option>
+          }
+        </select></label
+      >
+      <label [for]="id + '-quantity'"
+        >{{ copy().quantity
+        }}<input
+          [id]="id + '-quantity'"
+          type="number"
+          [formField]="form.quantity"
+          [attr.aria-invalid]="form.quantity().invalid() && form.quantity().touched()"
+          step="1"
+          [attr.aria-describedby]="id + '-validation'"
+      /></label>
+      <label [for]="id + '-modifier'"
+        >{{ copy().modifier
+        }}<input
+          [id]="id + '-modifier'"
+          type="number"
+          [formField]="form.modifier"
+          [attr.aria-invalid]="form.modifier().invalid() && form.modifier().touched()"
+          step="1"
+          [attr.aria-describedby]="id + '-validation'"
+      /></label>
+    </fieldset>
+    <p [id]="id + '-validation'" class="hint" [class.error]="form().invalid() && form().touched()">
+      @if (form.quantity().invalid() && form.quantity().touched()) {
+        {{ copy().quantityError }}
+      } @else if (form.modifier().invalid() && form.modifier().touched()) {
+        {{ copy().modifierError }}
+      } @else {
+        {{ copy().validation }}
+      }
+    </p>
+    <div class="actions">
+      <button
+        class="primary"
+        type="submit"
+        [disabled]="busy() || form().invalid() || !!configurationError()"
+      >
+        {{ copy().roll }} <span aria-hidden="true">↗</span></button
+      ><button type="button" (click)="reset()" [disabled]="busy()">{{ copy().reset }}</button>
+      @if (busy()) {
+        <button type="button" (click)="cancel()">
+          {{ state().phase === 'ROLLING' ? copy().cancel : copy().skip }}
+        </button>
+      }
+    </div>
+  </form>
+  <p class="status" role="status" aria-live="polite">
+    <span class="status-dot" aria-hidden="true"></span>{{ copy().phases[state().phase] }}
+  </p>
+  @if (state().error; as error) {
+    <p class="error" role="alert">{{ message(error) }}</p>
+  }
+  @if (state().warning) {
+    <p class="hint">{{ copy().warning }}</p>
+  }
+  <div class="result" [attr.aria-busy]="busy()" aria-live="polite" aria-atomic="true">
+    @if (state().result; as result) {
+      @for (group of result.groups; track $index) {
+        <div class="result-heading">
+          <span
+            >{{ group.values.length }}D{{ group.faces }} {{ group.modifier >= 0 ? '+' : '−' }}
+            {{ group.modifier < 0 ? -group.modifier : group.modifier }}</span
+          ><span>{{ copy().group }} {{ $index + 1 }} · {{ group.total }}</span>
+        </div>
+        <ol class="dice-values">
+          @for (value of group.values; track $index) {
+            <li>
+              @if (group.faces === 100) {
+                <div class="percentile-dice">
+                  <svg
+                    viewBox="0 0 64 64"
+                    role="img"
+                    [attr.aria-label]="'D100 : ' + value + ' / ' + percentileTens(value)"
+                  >
+                    <title>D100 : {{ value }} / {{ percentileTens(value) }}</title>
+                    <polygon [attr.points]="polygon(10)" />
+                    <text x="32" y="39" text-anchor="middle">{{ percentileTens(value) }}</text>
+                  </svg>
+                  <svg
+                    viewBox="0 0 64 64"
+                    role="img"
+                    [attr.aria-label]="'D100 : ' + value + ' / ' + (value % 10)"
+                  >
+                    <title>D100 : {{ value }} / {{ value % 10 }}</title>
+                    <polygon [attr.points]="polygon(10)" />
+                    <text x="32" y="39" text-anchor="middle">{{ value % 10 }}</text>
+                  </svg>
+                </div>
+                <span class="percentile">{{ percentile(value) }}</span>
+              } @else {
+                <svg
+                  viewBox="0 0 64 64"
+                  role="img"
+                  [attr.aria-label]="'D' + group.faces + ' : ' + value"
+                >
+                  <title>D{{ group.faces }} : {{ value }}</title>
+                  <polygon [attr.points]="polygon(group.faces)" />
+                  <text x="32" [attr.y]="group.faces === 4 ? 43 : 39" text-anchor="middle">
+                    {{ value }}
+                  </text>
+                </svg>
+              }
+            </li>
+          }
+        </ol>
+      }
+      <div class="total">
+        <span>{{ copy().total }}</span
+        ><strong data-testid="roll-total">{{ result.total }}</strong>
+      </div>
+    } @else {
+      <div class="empty">
+        <span aria-hidden="true" class="empty-die">◇</span>
+        <p>{{ copy().empty }}</p>
+      </div>
+    }
+  </div>
+</section>

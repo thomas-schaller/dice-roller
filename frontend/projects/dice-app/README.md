@@ -1,10 +1,11 @@
 # dice-app
 
-Squelette Angular standalone, zoneless et CSR de W03.
+Application Web de développement et d’intégration du lanceur réutilisable.
+Composition explicite HTTP + présentation statique ; aucun faux moteur en production.
+Le formulaire, les thèmes et le choix français/anglais utilisent les bibliothèques.
 
-Depuis le workspace : `pnpm --filter @thomas-schaller/dice-app... build`, puis
-`pnpm --filter @thomas-schaller/dice-app start`.
+Depuis `frontend/` : `nvm use`, `pnpm prepare:dev`, puis `pnpm start`.
+Démarrer le backend sur 8080 ; le proxy relaie `/api/**` vers ce port.
+Pour un autre serveur local : `DICE_BACKEND_URL=http://127.0.0.1:18080 pnpm start`.
 
-Le composant de composition affiche uniquement le titre de l’application via
-`DiceUi`. Aucun lancer, adaptateur opérationnel ou animation n’est implémenté.
-Cette application est le futur banc de développement et de tests web.
+Voir le [guide d’intégration](../../../documentation/frontend/integration-v1.md).

@@ -17,12 +17,13 @@
     "tslib": "2.9.1"
   },
   "scripts": {
-    "build": "ng build dice-adapter-http && node ../../tools/finalize-package.mjs",
+    "build": "node ../../tools/ng.mjs build dice-adapter-http && node ../../tools/finalize-package.mjs",
     "test": "node ../../tools/test-project.mjs dice-adapter-http",
     "test:watch": "node ../../tools/test-project.mjs --watch dice-adapter-http"
   },
   "peerDependencies": {
     "@angular/core": "^22.3.4",
-    "@angular/common": "^22.3.4"
+    "@angular/common": "^22.3.4",
+    "rxjs": "^7.8.2"
   }
 }

@@ -1,11 +1,13 @@
-import { Component } from '@angular/core';
-import { DiceUi } from '@thomas-schaller/dice-ui';
-
+import { Component, signal } from '@angular/core';
+import { DiceRoller, type DiceLanguage } from '@thomas-schaller/dice-ui';
 @Component({
   selector: 'dice-root',
   standalone: true,
-  imports: [DiceUi],
-  styleUrl: './app.scss',
+  imports: [DiceRoller],
   templateUrl: './app.html',
+  styleUrl: './app.scss',
 })
-export class App {}
+export class App {
+  readonly language = signal<DiceLanguage>('fr');
+  readonly dark = signal(false);
+}

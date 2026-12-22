@@ -1,1 +1,50 @@
-<dice-ui><h1>Dice Roller</h1></dice-ui>
+<div class="page" [class.dark]="dark()" [attr.lang]="language()">
+  <header class="topbar">
+    <a class="brand" href="#main"><span aria-hidden="true">◇</span> Dice Roller</a>
+    <nav [attr.aria-label]="language() === 'fr' ? 'Préférences' : 'Preferences'">
+      <button
+        type="button"
+        (click)="language.set(language() === 'fr' ? 'en' : 'fr')"
+        [attr.aria-label]="language() === 'fr' ? 'Passer en anglais' : 'Switch to French'"
+      >
+        {{ language() === 'fr' ? 'EN' : 'FR' }}</button
+      ><button type="button" (click)="dark.set(!dark())" [attr.aria-pressed]="dark()">
+        {{ language() === 'fr' ? 'Thème sombre' : 'Dark theme' }}
+      </button>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="intro">
+      <p class="kicker">
+        {{ language() === 'fr' ? 'COMPAGNON D’AVENTURE / 01' : 'TABLETOP COMPANION / 01' }}
+      </p>
+      <h1>
+        {{
+          language() === 'fr' ? 'Le hasard, à portée de main.' : 'A little chance. A new adventure.'
+        }}
+      </h1>
+      <p>
+        {{
+          language() === 'fr'
+            ? 'Du premier dé au prochain chapitre de votre aventure.'
+            : 'From your first die to the next chapter of your adventure.'
+        }}
+      </p>
+      <div class="transport">
+        <span aria-hidden="true">●</span>
+        {{
+          language() === 'fr'
+            ? 'Moteur Java embarqué · hors connexion'
+            : 'Embedded Java engine · offline'
+        }}
+      </div>
+    </section>
+    <dice-roller [language]="language()" />
+  </main>
+  <footer>
+    <span>Dice Roller</span
+    ><span>{{
+      language() === 'fr' ? 'Sept dés. Toutes vos aventures.' : 'Seven dice. Endless adventures.'
+    }}</span>
+  </footer>
+</div>

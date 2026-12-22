@@ -2,7 +2,7 @@
   "name": "dice-roller-workspace",
   "version": "0.1.0",
   "scripts": {
-    "ng": "ng",
+    "ng": "node tools/ng.mjs",
     "build": "pnpm --filter './projects/*' --workspace-concurrency=1 -r run build",
     "clean": "node tools/clean.mjs",
     "build:libs": "pnpm --filter './projects/*' --filter '!@thomas-schaller/dice-app' --filter '!@thomas-schaller/dice-android' --workspace-concurrency=1 -r run build",
