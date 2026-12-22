@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   createRollRequest,
   createRollResult,
+  InvalidRollResponseError,
   type DiceRollerPort,
   type DiceAnimationPort,
 } from '@thomas-schaller/dice-contracts';
@@ -133,5 +134,64 @@ describe('Service de lancer', () => {
 
     expect(roll).toHaveBeenCalledTimes(1);
     expect(animate).not.toHaveBeenCalled();
+  });
+
+  it.each([0, 1, 3])(
+    'refuse une réponse de %i groupes quand deux sont demandés',
+    async (actualGroupCount) => {
+      const request = createRollRequest({
+        groups: [
+          { faces: 6, quantity: 1, modifier: 0 },
+          { faces: 6, quantity: 1, modifier: 0 },
+        ],
+      });
+      const invalidResult = createRollResult({
+        groups: Array.from({ length: actualGroupCount }, () => ({
+          faces: 6 as const,
+          values: [4],
+          modifier: 0,
+          total: 4,
+        })),
+        total: actualGroupCount * 4,
+      });
+      const roll = vi.fn<DiceRollerPort['roll']>().mockResolvedValue(invalidResult);
+      const animate = vi.fn<DiceAnimationPort['animate']>().mockResolvedValue(undefined);
+      const service = new DiceRollerService({ roll }, { animate });
+
+      const operation = service.roll(request);
+      await expect(operation).rejects.toBeInstanceOf(InvalidRollResponseError);
+      await expect(operation).rejects.toMatchObject({
+        code: 'INVALID_RESPONSE',
+        parameters: { expectedGroupCount: 2, actualGroupCount },
+      });
+
+      expect(roll).toHaveBeenCalledTimes(1);
+      expect(animate).not.toHaveBeenCalled();
+    },
+  );
+
+  it('accepte une réponse contenant les deux groupes demandés', async () => {
+    const request = createRollRequest({
+      groups: [
+        { faces: 6, quantity: 1, modifier: 0 },
+        { faces: 20, quantity: 1, modifier: 0 },
+      ],
+    });
+    const expectedResult = createRollResult({
+      groups: [
+        { faces: 6, values: [4], modifier: 0, total: 4 },
+        { faces: 20, values: [12], modifier: 0, total: 12 },
+      ],
+      total: 16,
+    });
+    const roll = vi.fn<DiceRollerPort['roll']>().mockResolvedValue(expectedResult);
+    const animate = vi.fn<DiceAnimationPort['animate']>().mockResolvedValue(undefined);
+    const service = new DiceRollerService({ roll }, { animate });
+
+    await expect(service.roll(request)).resolves.toBe(expectedResult);
+
+    expect(roll).toHaveBeenCalledTimes(1);
+    expect(animate).toHaveBeenCalledTimes(1);
+    expect(animate).toHaveBeenCalledWith(expectedResult, expect.any(AbortSignal));
   });
 });

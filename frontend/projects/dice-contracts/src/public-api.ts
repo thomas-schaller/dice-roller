@@ -7,3 +7,6 @@ export type { RollResult, RollGroupResult } from './lib/models/roll-result.js';
 
 export type { DiceRollerPort } from './lib/ports/dice-roller.port.js';
 export type { DiceAnimationPort } from './lib/ports/dice-animation.port.js';
+
+export { InvalidRollResponseError } from './lib/errors/invalid-roll-response.error.js';
+export type { InvalidRollResponseParameters } from './lib/errors/invalid-roll-response.error.js';

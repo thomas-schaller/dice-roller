@@ -1,3 +1,4 @@
+import { InvalidRollResponseError } from '@thomas-schaller/dice-contracts';
 import type {
   DiceAnimationPort,
   DiceRollerPort,
@@ -13,6 +14,12 @@ export class DiceRollerService {
 
   async roll(request: RollRequest): Promise<RollResult> {
     const result = await this.engine.roll(request, new AbortController().signal);
+    if (result.groups.length !== request.groups.length) {
+      throw new InvalidRollResponseError({
+        expectedGroupCount: request.groups.length,
+        actualGroupCount: result.groups.length,
+      });
+    }
     try {
       await this.animation.animate(result, new AbortController().signal);
     } catch {
