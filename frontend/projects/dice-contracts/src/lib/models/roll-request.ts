@@ -11,5 +11,7 @@ export interface RollRequest {
 }
 
 export function createRollRequest(request: RollRequest): RollRequest {
-  return { groups: request.groups.map((group) => ({ ...group })) };
+  return Object.freeze({
+    groups: Object.freeze(request.groups.map((group) => Object.freeze({ ...group }))),
+  });
 }

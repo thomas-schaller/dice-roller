@@ -15,8 +15,16 @@ describe('Création d’une demande de lancer', () => {
     group.quantity = 3;
     groups.push({ faces: 6, quantity: 2, modifier: 0 });
 
-    expect(request.groups).toEqual([
-      { faces: 6, quantity: 1, modifier: 0 },
-    ]);
+    expect(request.groups).toEqual([{ faces: 6, quantity: 1, modifier: 0 }]);
+  });
+
+  it('fige la demande, son tableau et ses groupes', () => {
+    const request = createRollRequest({
+      groups: [{ faces: 6, quantity: 1, modifier: 0 }],
+    });
+
+    expect(Object.isFrozen(request)).toBe(true);
+    expect(Object.isFrozen(request.groups)).toBe(true);
+    expect(Object.isFrozen(request.groups[0])).toBe(true);
   });
 });
