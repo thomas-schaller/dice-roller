@@ -13,9 +13,8 @@ export interface RollResult {
 }
 
 export function createRollResult(result: RollResult): RollResult {
-  void result;
   return Object.freeze({
-    total: Object.freeze(result.total),
+    total: result.total,
     groups: Object.freeze(
       result.groups.map((group) =>
         Object.freeze({ ...group, values: Object.freeze([...group.values]) }),
