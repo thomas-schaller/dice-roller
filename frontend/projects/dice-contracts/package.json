@@ -1,0 +1,21 @@
+{
+  "name": "@thomas-schaller/dice-contracts",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/public-api.d.ts",
+      "default": "./dist/public-api.js"
+    }
+  },
+  "publishConfig": {
+    "directory": "dist",
+    "linkDirectory": true,
+    "registry": "https://npm.pkg.github.com"
+  },
+  "dependencies": {},
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && node ../../tools/finalize-package.mjs"
+  }
+}

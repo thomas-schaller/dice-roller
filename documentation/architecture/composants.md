@@ -22,7 +22,6 @@ flowchart TD
     V --> K
     R --> N
     C --> N
-    V --> N
     R --> S["REST Spring Boot"]
     C --> J["DicePlugin Java"]
     V -. évolution ultérieure .-> T["Three.js"]
@@ -166,3 +165,12 @@ flowchart TD
 ```
 
 L'APK embarque le moteur natif et les ressources statiques, sans appel REST ni serveur local. Le prototype a validé le moteur natif sur API 36, avec un minimum déclaré à 35 ; voir le [bilan et les limites](../../prototypes/android-compatibility/README.md). Les canaux de publication et l’APK release restent des cibles.
+
+## Squelettes et packaging W03
+
+Les sept bibliothèques et les deux hôtes sont créés dans `frontend/projects/`.
+`dice-animation` est une bibliothèque TypeScript sans Angular et dépend uniquement
+de `dice-contracts` ; les providers Angular de présentation seront assemblés
+par les hôtes. Le packaging pnpm/ESM/APF et les imports publics sont validés par
+un consommateur externe ; les implémentations fonctionnelles et les contrôles
+architecturaux automatisés restent à réaliser.

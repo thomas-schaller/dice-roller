@@ -11,7 +11,7 @@ Le backend REST V1 est implémenté. Le frontend Angular doit être réutilisabl
 
 | ID | Décision retenue | Alternatives écartées et justification |
 | --- | --- | --- |
-| A01 | Workspace Angular CLI multi-projets, création progressive des bibliothèques, sans Nx | Application monolithique : réutilisation moins aisée ; Nx : outillage supplémentaire non nécessaire actuellement. |
+| A01 | Workspace Angular CLI multi-projets complété par un monorepo pnpm, création progressive des bibliothèques, sans Nx | Application monolithique : réutilisation moins aisée ; Nx : outillage supplémentaire non nécessaire actuellement. |
 | A02 | Couche application TypeScript indépendante d'Angular, contrats et adaptateurs séparés | Orchestration dans l'UI : couplage ; domaine TypeScript dupliqué : divergence avec Java. |
 | A03 | Composition explicite dans chaque hôte via fonctions de providers réutilisables | Assemblage implicite ou providers manuels répétés : choix des adaptateurs moins visible ou duplication. |
 | A04 | Interfaces TypeScript pures ; InjectionToken, factories et intégration dans dice-angular | Classes abstraites comme tokens ou tokens Angular dans les contrats : couplage inutile. |
@@ -31,7 +31,7 @@ Le backend REST V1 est implémenté. Le frontend Angular doit être réutilisabl
 - dice-ui : formulaire, validation ergonomique, affichage, événements hôte.
 - dice-adapter-http : HttpClient, DTO REST et mapping.
 - dice-adapter-capacitor : pont natif et mapping.
-- dice-animation : rendu Three.js et stratégie de présentation de secours.
+- dice-animation : bibliothèque TypeScript pure pour les stratégies de présentation, sans Angular ; Three.js reste ultérieur.
 
 Les bibliothèques sont créées selon les besoins. Les répertoires internes suivent leurs responsabilités (models/ports, services/state, tokens/providers/factories, fonctionnalités UI, dto/mappers/adapters, scène/rendu). Les tests unitaires *.spec.ts sont proches du code ; les tests end-to-end sont séparés. Aucun répertoire générique sans responsabilité définie. Les consommateurs passent par public-api.ts et les points d'entrée publics.
 
@@ -59,7 +59,7 @@ Dépendances directes autorisées entre projets (liste exhaustive hors dépendan
 | dice-ui | dice-contracts, dice-application, dice-angular |
 | dice-adapter-http | dice-contracts, dice-angular |
 | dice-adapter-capacitor | dice-contracts, dice-angular |
-| dice-animation | dice-contracts, dice-angular |
+| dice-animation | dice-contracts |
 | dice-app | Toutes les bibliothèques ci-dessus selon les besoins |
 | dice-android | Toutes les bibliothèques ci-dessus selon les besoins, sans dépendance à dice-app |
 
@@ -88,3 +88,23 @@ Davantage de bibliothèques et de configuration, en échange d'une isolation tes
 ## Précision de périmètre (ADR 0009)
 
 Le port d'animation est conservé ; la première livraison utilise un adaptateur sans animation et une représentation HTML/SVG dans dice-ui. Les dépendances Three.js et les scènes 3D ne sont introduites qu'à l'étape ultérieure. La matrice des dépendances cible reste applicable.
+
+## Précision W03 — 22 décembre 2026
+
+Le workspace Angular est complété par des packages pnpm indépendants sous
+`frontend/projects/`, avec manifestes, dépendances `workspace:*` et version commune
+0.1.0. Les trois bibliothèques `dice-contracts`, `dice-application` et
+`dice-animation` utilisent `tsc` ; les quatre bibliothèques Angular utilisent le
+builder officiel Angular 22 `@angular/build:library`, au format APF partiel.
+
+La proposition initiale ng-packagr a été testée : son package 22.3.0 et son ancien
+builder sont dépréciés. Le builder de remplacement a été retenu après validation
+avec pnpm, compilation des hôtes et consommation des archives hors workspace.
+Voir [la stratégie de packaging](../frontend/packaging.md).
+
+`dice-animation` dépend uniquement de `dice-contracts`. Les providers Angular
+concrets d’animation seront assemblés par les hôtes ; aucune dépendance vers
+`dice-angular` n’est autorisée dans ce package. Les contrôles architecturaux
+bloquants restent à installer en W06 : les manifestes ne les remplacent pas.
+Les neuf projets créés en W03 restent des squelettes sans logique métier. Le
+squelette `dice-android` ne modifie pas la priorité d’intégration de Carnet d’aventure.

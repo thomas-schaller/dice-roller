@@ -1,41 +1,222 @@
 {
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
+  "cli": {
+    "packageManager": "pnpm",
+    "analytics": false
+  },
   "newProjectRoot": "projects",
   "projects": {
-    "dice-contracts": {
+    "dice-angular": {
       "projectType": "library",
-      "root": "projects/dice-contracts",
-      "sourceRoot": "projects/dice-contracts/src",
-      "prefix": "dice"
+      "root": "projects/dice-angular",
+      "sourceRoot": "projects/dice-angular/src",
+      "prefix": "dice",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/dice-angular/tsconfig.lib.json",
+            "outputPath": "projects/dice-angular/dist",
+            "compilationMode": "partial",
+            "inlineStyleLanguage": "scss",
+            "allowedNonPeerDependencies": [
+              "^@thomas-schaller/dice-contracts$",
+              "^@thomas-schaller/dice-application$"
+            ]
+          }
+        }
+      }
     },
     "dice-ui": {
       "projectType": "library",
       "root": "projects/dice-ui",
       "sourceRoot": "projects/dice-ui/src",
-      "prefix": "dice"
-    },
-    "dice-animation": {
-      "projectType": "library",
-      "root": "projects/dice-animation",
-      "sourceRoot": "projects/dice-animation/src",
-      "prefix": "dice"
+      "prefix": "dice",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/dice-ui/tsconfig.lib.json",
+            "outputPath": "projects/dice-ui/dist",
+            "compilationMode": "partial",
+            "inlineStyleLanguage": "scss",
+            "allowedNonPeerDependencies": [
+              "^@thomas-schaller/dice-contracts$",
+              "^@thomas-schaller/dice-application$",
+              "^@thomas-schaller/dice-angular$"
+            ]
+          }
+        }
+      }
     },
     "dice-adapter-http": {
       "projectType": "library",
       "root": "projects/dice-adapter-http",
       "sourceRoot": "projects/dice-adapter-http/src",
-      "prefix": "dice"
+      "prefix": "dice",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/dice-adapter-http/tsconfig.lib.json",
+            "outputPath": "projects/dice-adapter-http/dist",
+            "compilationMode": "partial",
+            "inlineStyleLanguage": "scss",
+            "allowedNonPeerDependencies": [
+              "^@thomas-schaller/dice-contracts$",
+              "^@thomas-schaller/dice-angular$"
+            ]
+          }
+        }
+      }
     },
     "dice-adapter-capacitor": {
       "projectType": "library",
       "root": "projects/dice-adapter-capacitor",
       "sourceRoot": "projects/dice-adapter-capacitor/src",
-      "prefix": "dice"
+      "prefix": "dice",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/dice-adapter-capacitor/tsconfig.lib.json",
+            "outputPath": "projects/dice-adapter-capacitor/dist",
+            "compilationMode": "partial",
+            "inlineStyleLanguage": "scss",
+            "allowedNonPeerDependencies": [
+              "^@thomas-schaller/dice-contracts$",
+              "^@thomas-schaller/dice-angular$"
+            ]
+          }
+        }
+      }
     },
     "dice-app": {
       "projectType": "application",
       "root": "projects/dice-app",
       "sourceRoot": "projects/dice-app/src",
+      "prefix": "dice",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/dice-app/src/main.ts",
+            "index": "projects/dice-app/src/index.html",
+            "tsConfig": "projects/dice-app/tsconfig.app.json",
+            "outputPath": "projects/dice-app/dist",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/dice-app/public"
+              }
+            ],
+            "styles": [
+              "projects/dice-app/src/styles.scss"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all",
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                }
+              ]
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "development": {
+              "buildTarget": "dice-app:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "dice-android": {
+      "projectType": "application",
+      "root": "projects/dice-android",
+      "sourceRoot": "projects/dice-android/src",
+      "prefix": "dice",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/dice-android/src/main.ts",
+            "index": "projects/dice-android/src/index.html",
+            "tsConfig": "projects/dice-android/tsconfig.app.json",
+            "outputPath": "projects/dice-android/dist",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/dice-android/public"
+              }
+            ],
+            "styles": [
+              "projects/dice-android/src/styles.scss"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all",
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                }
+              ]
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "development": {
+              "buildTarget": "dice-android:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  },
+  "schematics": {
+    "@schematics/angular:application": {
+      "standalone": true,
+      "style": "scss",
+      "zoneless": true,
+      "ssr": false,
+      "strict": true,
+      "prefix": "dice"
+    },
+    "@schematics/angular:component": {
+      "standalone": true,
+      "style": "scss",
+      "prefix": "dice"
+    },
+    "@schematics/angular:library": {
+      "standalone": true,
       "prefix": "dice"
     }
   }

@@ -23,7 +23,7 @@ Dernière version stable supportée par Angular. Configuration commune strict re
 
 ### T04 — pnpm
 
-Retenir pnpm plutôt que npm ou Yarn pour son stockage mutualisé et sa résolution stricte des dépendances. Version exacte dans packageManager, pnpm-lock.yaml versionné, installation CI avec pnpm install --frozen-lockfile. Ne pas mélanger les gestionnaires. Dépendances et peerDependencies explicites. Le besoin de pnpm workspaces sera évalué à l'initialisation ; le workspace Angular CLI ne l'impose pas.
+Retenir pnpm plutôt que npm ou Yarn pour son stockage mutualisé et sa résolution stricte des dépendances. Version exacte dans packageManager, pnpm-lock.yaml versionné, installation CI avec pnpm install --frozen-lockfile. Ne pas mélanger les gestionnaires. Dépendances et peerDependencies explicites. W03 retient un monorepo pnpm en complément du workspace Angular CLI : un manifeste par bibliothèque et application, dépendances internes explicites via `workspace:*` et version commune. Voir la précision W03 de l’ADR 0004 et la stratégie de packaging.
 
 ### T05 — HTML natif et Angular CDK
 
