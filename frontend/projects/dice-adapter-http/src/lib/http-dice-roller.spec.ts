@@ -27,6 +27,35 @@ describe('Adaptateur HTTP', () => {
     expect(received).toEqual(result);
     expect(Object.isFrozen(received.groups[0]?.values)).toBe(true);
   });
+  it.each([
+    [10, [0, 9], 9],
+    [100, [0, 99], 99],
+    [10, [0], 0],
+    [100, [0], 0],
+  ] as const)('restitue les valeurs du D%i : %j (total %i)', async (faces, values, total) => {
+    const request = { groups: [{ faces, quantity: values.length, modifier: 0 }] };
+    const expected = { groups: [{ faces, values, modifier: 0, total }], total };
+    const operation = adapter.roll(request, new AbortController().signal);
+    const pending = http.expectOne('/api/v1/rolls');
+    expect(pending.request.body).toEqual(request);
+    pending.flush(expected);
+    await expect(operation).resolves.toEqual(expected);
+  });
+  it.each([
+    [10, 10],
+    [100, 100],
+  ] as const)('refuse le D%i de valeur %i', async (faces, value) => {
+    const operation = adapter.roll(
+      { groups: [{ faces, quantity: 1, modifier: 0 }] },
+      new AbortController().signal,
+    );
+    const rejected = expect(operation).rejects.toMatchObject({ code: 'INVALID_RESPONSE' });
+    http.expectOne('/api/v1/rolls').flush({
+      groups: [{ faces, values: [value], modifier: 0, total: value }],
+      total: value,
+    });
+    await rejected;
+  });
   it('annule la souscription HTTP', async () => {
     const controller = new AbortController();
     const operation = adapter.roll(request, controller.signal);
