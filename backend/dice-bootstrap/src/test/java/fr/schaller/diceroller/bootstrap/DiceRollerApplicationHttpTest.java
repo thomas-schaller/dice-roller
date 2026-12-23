@@ -1,6 +1,8 @@
 package fr.schaller.diceroller.bootstrap;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import tools.jackson.databind.JsonNode;
@@ -61,6 +63,18 @@ class DiceRollerApplicationHttpTest {
         assertEquals(first + second, result.get("total").asLong());
     }
 
+    @ParameterizedTest
+    @CsvSource({"10, 0, 9", "100, 0, 99"})
+    void shouldRollZeroBasedDice(int faces, int minValue, int maxValue) throws Exception {
+        var result = roll("""
+                {"groups":[{"faces":%d,"quantity":100,"modifier":-2}]}
+                """.formatted(faces));
+        assertEquals(1, result.get("groups").size());
+        assertEquals(assertGroup(result.get("groups").get(0), faces, 100, -2,
+                        minValue, maxValue),
+                result.get("total").asLong());
+    }
+
     @Test
     void shouldDefaultMissingModifierToZero() throws Exception {
         var result = roll("""
@@ -114,6 +128,11 @@ class DiceRollerApplicationHttpTest {
     }
 
     private long assertGroup(JsonNode group, int faces, int quantity, int modifier) {
+        return assertGroup(group, faces, quantity, modifier, 1, faces);
+    }
+
+    private long assertGroup(JsonNode group, int faces, int quantity, int modifier,
+                             int minValue, int maxValue) {
         assertFields(group, Set.of("faces", "values", "modifier", "total"));
         assertTrue(group.get("faces").isIntegralNumber());
         assertTrue(group.get("modifier").isIntegralNumber());
@@ -127,7 +146,7 @@ class DiceRollerApplicationHttpTest {
         for (var value : values) {
             assertTrue(value.isIntegralNumber());
             long rolled = value.asLong();
-            assertTrue(rolled >= 1 && rolled <= faces, "Invalid die value: " + rolled);
+            assertTrue(rolled >= minValue && rolled <= maxValue, "Invalid die value: " + rolled);
             total += rolled;
         }
         assertEquals(total, group.get("total").asLong());

@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Dice Roller
   version: 0.1.0
-  description: Adaptateur REST implémenté et testé avec MockMvc. Assemblage serveur à réaliser.
+  description: API REST de lancer de dés. D10 de 0 à 9, D100 de 0 à 99 ; autres dés de 1 au nombre de faces.
 paths:
   /api/v1/rolls:
     post:
@@ -84,10 +84,46 @@ components:
                 type: array
                 minItems: 1
                 maxItems: 100
-                description: Valeurs ordonnées, chacune entre 1 et faces inclus. La borne dépendante du type est vérifiée par le domaine.
-                items: {type: integer, minimum: 1, maximum: 100}
+                description: Valeurs ordonnées. D10 de 0 à 9, D100 de 0 à 99 ; autres dés de 1 au nombre de faces inclus.
+                items: {type: integer, minimum: 0, maximum: 99}
               modifier: {type: integer, format: int32}
               total: {type: integer, format: int64, description: Somme brute plus modificateur}
+            oneOf:
+              - properties:
+                  faces: {type: integer, enum: [4]}
+                  values:
+                    type: array
+                    items: {type: integer, minimum: 1, maximum: 4}
+              - properties:
+                  faces: {type: integer, enum: [6]}
+                  values:
+                    type: array
+                    items: {type: integer, minimum: 1, maximum: 6}
+              - properties:
+                  faces: {type: integer, enum: [8]}
+                  values:
+                    type: array
+                    items: {type: integer, minimum: 1, maximum: 8}
+              - properties:
+                  faces: {type: integer, enum: [10]}
+                  values:
+                    type: array
+                    items: {type: integer, minimum: 0, maximum: 9}
+              - properties:
+                  faces: {type: integer, enum: [12]}
+                  values:
+                    type: array
+                    items: {type: integer, minimum: 1, maximum: 12}
+              - properties:
+                  faces: {type: integer, enum: [20]}
+                  values:
+                    type: array
+                    items: {type: integer, minimum: 1, maximum: 20}
+              - properties:
+                  faces: {type: integer, enum: [100]}
+                  values:
+                    type: array
+                    items: {type: integer, minimum: 0, maximum: 99}
         total: {type: integer, format: int64, description: Somme des totaux des groupes}
     ProblemDetail:
       type: object

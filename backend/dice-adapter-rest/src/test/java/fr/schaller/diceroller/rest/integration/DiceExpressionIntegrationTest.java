@@ -64,6 +64,18 @@ class DiceExpressionIntegrationTest {
     }
 
     @Test
+    void shouldPreserveZeroValuesAndZeroTotalAcrossGroups() throws Exception {
+        when(generator.nextInt(0, 10)).thenReturn(0);
+        when(generator.nextInt(0, 100)).thenReturn(0);
+        assertRoll(request(group(10, 1, 0) + "," + group(100, 1, 0)),
+                response(result(10, "0", 0, 0) + "," + result(100, "0", 0, 0), 0));
+        var order = inOrder(generator);
+        order.verify(generator).nextInt(0, 10);
+        order.verify(generator).nextInt(0, 100);
+        verifyNoMoreInteractions(generator);
+    }
+
+    @Test
     void shouldRollMultipleDice() throws Exception {
         when(generator.nextInt(1, 7)).thenReturn(3, 2, 5);
         assertRoll(request(group(6, 3, 0)), response(result(6, "3,2,5", 0, 10), 10));
