@@ -142,6 +142,72 @@ describe('Cycle de vie du lancer', () => {
       service.roll({ groups: [{ faces: 6, quantity: 1, modifier: -10 }] }),
     ).resolves.toEqual(negative);
   });
+  it('accepte valeurs aux bornes sur un d10', async () => {
+    const { service, roll } = setup();
+    const d10 = createRollResult({
+      groups: [{ faces: 10, values: [0, 9], modifier: 0, total: 9 }],
+      total: 9,
+    });
+    roll.mockResolvedValue(d10);
+    await expect(
+      service.roll({ groups: [{ faces: 10, quantity: 2, modifier: 0 }] }),
+    ).resolves.toEqual(d10);
+  });
+  it('accepte valeurs aux bornes sur un d100', async () => {
+    const { service, roll } = setup();
+    const d100 = createRollResult({
+      groups: [{ faces: 100, values: [0, 99], modifier: 0, total: 99 }],
+      total: 99,
+    });
+    roll.mockResolvedValue(d100);
+    await expect(
+      service.roll({ groups: [{ faces: 100, quantity: 2, modifier: 0 }] }),
+    ).resolves.toEqual(d100);
+  });
+  it('accepte 0 sur un d10', async () => {
+    const { service, roll } = setup();
+    const d10 = createRollResult({
+      groups: [{ faces: 10, values: [0], modifier: 0, total: 0 }],
+      total: 0,
+    });
+    roll.mockResolvedValue(d10);
+    await expect(
+      service.roll({ groups: [{ faces: 10, quantity: 1, modifier: 0 }] }),
+    ).resolves.toEqual(d10);
+  });
+  it('accepte 0 sur un d100', async () => {
+    const { service, roll } = setup();
+    const d100 = createRollResult({
+      groups: [{ faces: 100, values: [0], modifier: 0, total: 0 }],
+      total: 0,
+    });
+    roll.mockResolvedValue(d100);
+    await expect(
+      service.roll({ groups: [{ faces: 100, quantity: 1, modifier: 0 }] }),
+    ).resolves.toEqual(d100);
+  });
+  it('accepte 99 sur un d100', async () => {
+    const { service, roll } = setup();
+    const d100 = createRollResult({
+      groups: [{ faces: 100, values: [99], modifier: 0, total: 99 }],
+      total: 99,
+    });
+    roll.mockResolvedValue(d100);
+    await expect(
+      service.roll({ groups: [{ faces: 100, quantity: 1, modifier: 0 }] }),
+    ).resolves.toEqual(d100);
+  });
+  it('accepte 9 sur un d10', async () => {
+    const { service, roll } = setup();
+    const d10 = createRollResult({
+      groups: [{ faces: 10, values: [9], modifier: 0, total: 9 }],
+      total: 9,
+    });
+    roll.mockResolvedValue(d10);
+    await expect(
+      service.roll({ groups: [{ faces: 10, quantity: 1, modifier: 0 }] }),
+    ).resolves.toEqual(d10);
+  });
   it('valide la demande avant tout appel au moteur', async () => {
     const { service, roll } = setup();
     await expect(service.roll({ groups: [] })).rejects.toMatchObject({
