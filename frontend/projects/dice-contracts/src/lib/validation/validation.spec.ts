@@ -2,6 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { parseRollResult, validateRollRequest } from './validation.js';
 const request = { groups: [{ faces: 6, quantity: 1, modifier: 0 }] };
 const result = { groups: [{ faces: 6, values: [4], modifier: 0, total: 4 }], total: 4 };
+const diceMetaInformation = [
+  [4, 1, 4],
+  [6, 1, 6],
+  [8, 1, 8],
+  [10, 0, 9],
+  [12, 1, 12],
+  [20, 1, 20],
+  [100, 0, 99],
+];
+
 describe('Validation des frontières', () => {
   it.each([
     null,
@@ -49,5 +59,24 @@ describe('Validation des frontières', () => {
     expect(() =>
       parseRollResult({ groups: [{ faces: 6, values: holes, modifier: 0, total: 0 }], total: 0 }),
     ).toThrow();
+  });
+
+  it('accepte les valeurs aux bornes de chaque type de dé', () => {
+    for (const [faces, min, max] of diceMetaInformation) {
+      expect(() => {
+        const result = {
+          groups: [{ faces: faces, values: [min], modifier: 0, total: min }],
+          total: min,
+        };
+        parseRollResult(result);
+      }).not.toThrow();
+      expect(() => {
+        const result = {
+          groups: [{ faces: faces, values: [max], modifier: 0, total: max }],
+          total: max,
+        };
+        parseRollResult(result);
+      }).not.toThrow();
+    }
   });
 });

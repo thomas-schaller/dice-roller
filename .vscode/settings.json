@@ -27,5 +27,6 @@
     "**/playwright-report/**": true,
     "**/test-results/**": true,
     "**/android/app/src/main/assets/public/**": true
-  }
+  },
+  "java.compile.nullAnalysis.mode": "disabled"
 }
