@@ -79,4 +79,25 @@ describe('Validation des frontières', () => {
       expect(parseRollResult(result)).toEqual(result);
     },
   );
+
+  it.each(diceMetaInformation)(
+    'refuse les valeurs hors bornes du D%i [%i, %i]',
+    (faces, min, max) => {
+      const invalids = [min - 1, max + 1];
+      for (const value of invalids) {
+        const result = {
+          groups: [
+            {
+              faces,
+              values: [value],
+              modifier: 0,
+              total: value,
+            },
+          ],
+          total: value,
+        };
+        expect(() => parseRollResult(result)).toThrow();
+      }
+    },
+  );
 });
