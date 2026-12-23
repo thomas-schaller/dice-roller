@@ -41,4 +41,18 @@ class DiceTypeTest {
     void shouldRespectMinValue(DiceType diceType,int minValue) {
         Assertions.assertEquals(minValue,diceType.getMinValue());
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "D4,4",
+            "D6,6",
+            "D8,8",
+            "D10,9",
+            "D12,12",
+            "D20,20",
+            "D100,99"
+    })
+    void shouldRespectMaxValue(DiceType diceType,int maxValue) {
+        Assertions.assertEquals(maxValue,diceType.getMaxValue());
+    }
 }
