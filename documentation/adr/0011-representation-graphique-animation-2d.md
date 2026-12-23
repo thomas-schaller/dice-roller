@@ -18,14 +18,49 @@ La première version Web et Android fonctionne avec des SVG statiques. Améliore
 | G04 | Mutualiser les représentations SVG entre le sélecteur et l'affichage animé dans dice-ui ; HTML natif et CDK si nécessaire, couleurs via variables CSS du contrat public. Aucun couplage Android ou Three.js. |
 | G05 | Animation 2D : défilement rapide des valeurs, ralentissement progressif, puis affichage exact du résultat accepté. Durée initiale 1,5 seconde, configurable, compatible avec les délais ADR 0007. |
 | G06 | Le moteur Java reste seul responsable du résultat métier. Les valeurs intermédiaires sont décoratives ; aucun nouveau lancer métier ni modification du résultat. Préserver valeurs, ordre, modificateurs et total. |
-| G07 | D100 représenté par deux D10 (dizaines et unités, 100 = 00 et 0). Conserver le rendu statique comme repli et respecter la réduction de mouvement. |
+| G07 | D100 représenté par deux D10 (dizaines et unités, 0 = 00 et 0 ; maximum 99). Conserver le rendu statique comme repli et respecter la réduction de mouvement. |
 | G08 | Animation 2D pérenne, sélectionnable indépendamment de la future 3D. Conserver le port DiceAnimationPort, le NoOp et la composition explicite par l'hôte. Isoler les ressources et l'état par instance avant toute animation stateful. |
 
 | G09 | Nom Android localisé par les ressources natives : « Lanceur de dés » en français, « Dice Roller » en anglais et par défaut. Le manifeste référence `app_name` et `title_activity_main`. |
 
+## Décisions S11 — SVG (validées le 23 décembre 2026)
+
+| Réf. | Décision |
+| --- | --- |
+| SVG01 | SVG natifs sans dépendance graphique externe. |
+| SVG02 | Composant Angular standalone commun dans dice-ui. |
+| SVG03 | Géométrie spécifique à chaque type de dé. |
+| SVG04 | Valeur facultative fournie par le parent ; sans valeur, afficher numériquement le nombre de faces. Zéro est une valeur présente, distincte de l'absence de valeur. |
+| SVG05 | D6 : points par défaut ou chiffres, configurables par l'hôte pour les résultats ; sans valeur, afficher 6 en chiffres. |
+| SVG06 | D100 : deux D10 ; sans valeur, afficher 10 et 0 pour identifier le type ; avec valeur, afficher dizaines et unités. |
+| SVG07 | Couleurs personnalisables par variables CSS. |
+| SVG08 | Dimensions adaptables au conteneur. |
+| SVG09 | Présentation uniquement, sans état métier ni tirage aléatoire. |
+| SVG10 | Accessibilité et compatibilité SSR. |
+
+L'API précise, les règles de validation des inputs et les géométries définitives restent à concevoir.
+
+## Évolution métier — bornes des dés
+
+Décision validée le 23 décembre 2026, non implémentée à cette date. Elle remplace la convention antérieure 1–10 et 1–100.
+
+| Type | Minimum | Maximum |
+| --- | ---: | ---: |
+| D4 | 1 | 4 |
+| D6 | 1 | 6 |
+| D8 | 1 | 8 |
+| D10 | 0 | 9 |
+| D12 | 1 | 12 |
+| D20 | 1 | 20 |
+| D100 | 0 | 99 |
+
+Le nombre de faces et les identifiants de types ne changent pas. Le moteur Java reste la source du résultat ; le zéro est valide uniquement pour les valeurs individuelles D10 et D100. Les modificateurs et totaux conservent leurs règles. Exemples D100 : 0 = 00 et 0 ; 3 = 00 et 3 ; 10 = 10 et 0 ; 47 = 40 et 7 ; 99 = 90 et 9. Aucun résultat individuel de 100. L'identification du D100 sans valeur (10 et 0) n'est pas un résultat de lancer.
+
+Avant S11, faire évoluer en TCRDD le domaine Java (génération et validation par type), les tests applicatifs, REST/OpenAPI, le contrat et les validations TypeScript, les affichages existants et les tests des transports HTTP et Capacitor. Cette modification est incompatible avec l'ancienne sémantique des résultats D10/D100 : coordonner les versions des producteurs et consommateurs, sans conversion silencieuse. Les schémas exécutables et le code restent inchangés jusqu'à l'implémentation.
+
 ## Cycle de vie et frontières
 
-Conserver le cœur TypeScript indépendant du DOM et d'Angular. Les SVG et leur rendu relèvent de dice-ui ; l'orchestration et l'adaptateur d'animation respectent les frontières ADR 0004 et 0009. Les détails de l'interface de rendu et de son raccordement restent à concevoir avant implémentation, sans imposer de dépendance inverse. Après acceptation du résultat, passer l'animation ou rencontrer une erreur d'animation affiche les mêmes valeurs finales ; respecter les événements et l'annulation définis dans ADR 0007. Nettoyer timers et ressources au démontage. Traiter S02/RV06/RV09 et S09/RV05 avant S13. Pas de modification du domaine Java, du contrat REST ni du pont natif pour ces évolutions graphiques.
+Conserver le cœur TypeScript indépendant du DOM et d'Angular. Les SVG et leur rendu relèvent de dice-ui ; l'orchestration et l'adaptateur d'animation respectent les frontières ADR 0004 et 0009. Les détails de l'interface de rendu et de son raccordement restent à concevoir avant implémentation, sans imposer de dépendance inverse. Après acceptation du résultat, passer l'animation ou rencontrer une erreur d'animation affiche les mêmes valeurs finales ; respecter les événements et l'annulation définis dans ADR 0007. Nettoyer timers et ressources au démontage. Traiter S02/RV06/RV09 et S09/RV05 avant S13. Les évolutions purement graphiques ne modifient pas le moteur. En revanche, la nouvelle règle métier D10/D100 nécessite une évolution préalable du domaine et des contrats, avec vérification REST et native.
 
 ## Vérification TCRDD
 
