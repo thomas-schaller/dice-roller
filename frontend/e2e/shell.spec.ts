@@ -62,3 +62,49 @@ test('refuse une réponse incohérente sans afficher son total', async ({ page }
   await expect(page.getByRole('alert')).toContainText('incohérent');
   await expect(page.getByTestId('roll-total')).toHaveCount(0);
 });
+
+for (const [faces, value] of [
+  [10, 0],
+  [10, 9],
+  [100, 0],
+  [100, 99],
+] as const) {
+  test(`affiche D${faces}=${value} reçu du serveur`, async ({ page }) => {
+    await page.route('**/api/v1/rolls', async (route) => {
+      expect(route.request().postDataJSON()).toEqual({
+        groups: [{ faces, quantity: 1, modifier: 0 }],
+      });
+      await route.fulfill({
+        json: { groups: [{ faces, values: [value], modifier: 0, total: value }], total: value },
+      });
+    });
+    await page.goto('/');
+    await page.getByLabel('Type de dé').selectOption({ label: `D${faces}` });
+    await page.getByRole('button', { name: 'Lancer les dés' }).click();
+    await expect(page.getByTestId('roll-total')).toHaveText(String(value));
+    if (faces === 100) {
+      await expect(page.locator('.percentile-dice svg text')).toHaveText(
+        value === 0 ? ['00', '0'] : ['90', '9'],
+      );
+    } else {
+      await expect(page.getByRole('img', { name: `D10 : ${value}` })).toBeVisible();
+    }
+  });
+}
+for (const faces of [10, 100] as const) {
+  test(`refuse l'ancienne borne maximale du D${faces}`, async ({ page }) => {
+    await page.route('**/api/v1/rolls', (route) =>
+      route.fulfill({
+        json: {
+          groups: [{ faces, values: [faces], modifier: 0, total: faces }],
+          total: faces,
+        },
+      }),
+    );
+    await page.goto('/');
+    await page.getByLabel('Type de dé').selectOption({ label: `D${faces}` });
+    await page.getByRole('button', { name: 'Lancer les dés' }).click();
+    await expect(page.getByRole('alert')).toBeVisible();
+    await expect(page.getByTestId('roll-total')).toHaveCount(0);
+  });
+}
