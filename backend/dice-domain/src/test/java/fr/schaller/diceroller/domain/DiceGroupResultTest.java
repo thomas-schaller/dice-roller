@@ -162,12 +162,12 @@ void shouldRejectZeroResults() {
             "5, D4",
             "7, D6",
             "9, D8",
-            "11, D10",
+            "10, D10",
             "13, D12",
             "21, D20",
-            "101, D100"
+            "100, D100"
     })
-    void shouldRejectResultsGreaterThanDiceFaces(int result, DiceType diceType ) {
+    void shouldRejectResultsGreaterThanMaxValue(int result, DiceType diceType ) {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new DiceGroupResult(
@@ -193,7 +193,7 @@ void shouldRejectZeroResults() {
     @ParameterizedTest
     @EnumSource(DiceType.class)
     void shouldAcceptBoundaryValues(DiceType type) {
-        int[] values = {1, type.getFaces()};
+        int[] values = {1, type.getMaxValue()};
 
         DiceGroupResult result =
                 new DiceGroupResult(values, 0, type);
