@@ -29,14 +29,6 @@ public class DiceGroupResultTest {
         );
     }
 
-    @Test
-        void shouldRejectNegativeResults() {
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> new DiceGroupResult(new int[]{ 1,-2,3},0,DiceType.D6)
-        );
-    }
-
     @ParameterizedTest
     @EnumSource(value = DiceType.class, names = {"D10", "D100"})
     void shouldAcceptZeroResults(DiceType type) {
@@ -45,14 +37,6 @@ public class DiceGroupResultTest {
 
         Assertions.assertArrayEquals(new int[]{1, 0, 3}, result.results());
     }
-
-@Test
-void shouldRejectZeroResults() {
-    assertThrows(
-            IllegalArgumentException.class,
-            () -> new DiceGroupResult(new int[]{ 2,0,3},0,DiceType.D6)
-    );
-}
 
     @Test
     void shouldRejectEmptyArray() {
@@ -189,7 +173,7 @@ void shouldRejectZeroResults() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new DiceGroupResult(
-                        new int[]{value}, 0, type
+                        new int[]{1, value, 2}, 0, type
                 )
         );
     }
