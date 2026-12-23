@@ -23,10 +23,10 @@ public class DiceTest {
             "D20, 1, 21,  17",
             "D100,0, 100, 82"
     })
-    void shouldRoll(DiceType diceType, int minValue,int maxValue, int expectedValue ) {
+    void shouldRoll(DiceType diceType, int minValue,int exclusiveUpperBound, int expectedValue ) {
         // Given
         RandomGenerator randomGenerator = mock(RandomGenerator.class);
-        when(randomGenerator.nextInt(minValue, maxValue)).thenReturn(expectedValue);
+        when(randomGenerator.nextInt(minValue, exclusiveUpperBound)).thenReturn(expectedValue);
 
         Dice dice = new Dice(randomGenerator,diceType);
 
@@ -35,7 +35,7 @@ public class DiceTest {
 
         // Then
         assertEquals(expectedValue, result);
-        verify(randomGenerator).nextInt(minValue, maxValue);
+        verify(randomGenerator).nextInt(minValue, exclusiveUpperBound);
         assertEquals(diceType,dice.getDiceType());
     }
 
