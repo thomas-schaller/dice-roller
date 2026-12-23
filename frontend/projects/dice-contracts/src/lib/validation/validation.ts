@@ -57,9 +57,14 @@ export function parseRollResult(value: unknown): RollResult {
       !Number.isSafeInteger(total)
     )
       return invalid();
-    const numbers = Array.from(values).map((entry: unknown) =>
-      integer(entry, 1, faces) ? entry : invalid(),
-    );
+    const numbers = Array.from(values).map((entry: unknown) => {
+      if (faces === 10) {
+        return integer(entry, 0, 9) ? entry : invalid();
+      } else if (faces === 100) {
+        return integer(entry, 0, 99) ? entry : invalid();
+      }
+      return integer(entry, 1, faces) ? entry : invalid();
+    });
     return { faces, values: numbers, modifier, total };
   });
   return createRollResult({ groups: parsed, total: value['total'] as number });

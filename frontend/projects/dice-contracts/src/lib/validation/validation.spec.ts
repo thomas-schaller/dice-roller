@@ -10,7 +10,7 @@ const diceMetaInformation = [
   [12, 1, 12],
   [20, 1, 20],
   [100, 0, 99],
-];
+] as const;
 
 describe('Validation des frontières', () => {
   it.each([
@@ -61,22 +61,22 @@ describe('Validation des frontières', () => {
     ).toThrow();
   });
 
-  it('accepte les valeurs aux bornes de chaque type de dé', () => {
-    for (const [faces, min, max] of diceMetaInformation) {
-      expect(() => {
-        const result = {
-          groups: [{ faces: faces, values: [min], modifier: 0, total: min }],
-          total: min,
-        };
-        parseRollResult(result);
-      }).not.toThrow();
-      expect(() => {
-        const result = {
-          groups: [{ faces: faces, values: [max], modifier: 0, total: max }],
-          total: max,
-        };
-        parseRollResult(result);
-      }).not.toThrow();
-    }
-  });
+  it.each(diceMetaInformation)(
+    'accepte les valeurs aux bornes du D%i [%i, %i]',
+    (faces, min, max) => {
+      const result = {
+        groups: [
+          {
+            faces,
+            values: [min, max],
+            modifier: 0,
+            total: min + max,
+          },
+        ],
+        total: min + max,
+      };
+
+      expect(parseRollResult(result)).toEqual(result);
+    },
+  );
 });
