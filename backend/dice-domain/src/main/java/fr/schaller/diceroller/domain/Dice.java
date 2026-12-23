@@ -32,7 +32,7 @@ public class Dice {
         return diceType;
     }
     public int roll( ) {
-        return randomGenerator.nextInt(1,diceType.getFaces()+1);
+        return randomGenerator.nextInt(diceType.getMinValue(),diceType.getMaxValue()+1);
     }
 
 
