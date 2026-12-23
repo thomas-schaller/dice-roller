@@ -37,18 +37,13 @@ public class DiceGroupResultTest {
         );
     }
 
-    @Test
-    void shouldAcceptZeroResultsForD10() {
-        DiceGroupResult result1 = new DiceGroupResult(new int []{1,0,3},0,DiceType.D10);
-        DiceGroupResult result2 = new DiceGroupResult(new int[]{1,0,3},0,DiceType.D10);
-        Assertions.assertEquals(result1, result2);
-    }
+    @ParameterizedTest
+    @EnumSource(value = DiceType.class, names = {"D10", "D100"})
+    void shouldAcceptZeroResults(DiceType type) {
+        DiceGroupResult result =
+                new DiceGroupResult(new int[]{1, 0, 3}, 0, type);
 
-    @Test
-    void shouldAcceptZeroResultsForD100() {
-        DiceGroupResult result1 = new DiceGroupResult(new int []{1,0,3},0,DiceType.D100);
-        DiceGroupResult result2 = new DiceGroupResult(new int[]{1,0,3},0,DiceType.D100);
-        Assertions.assertEquals(result1, result2);
+        Assertions.assertArrayEquals(new int[]{1, 0, 3}, result.results());
     }
 
 @Test
@@ -193,7 +188,7 @@ void shouldRejectZeroResults() {
     @ParameterizedTest
     @EnumSource(DiceType.class)
     void shouldAcceptBoundaryValues(DiceType type) {
-        int[] values = {1, type.getMaxValue()};
+        int[] values = {type.getMinValue(), type.getMaxValue()};
 
         DiceGroupResult result =
                 new DiceGroupResult(values, 0, type);
