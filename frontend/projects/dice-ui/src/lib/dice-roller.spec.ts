@@ -172,7 +172,10 @@ describe('Lanceur réutilisable', () => {
   it.each([
     [0, '00 · 0'],
     [1, '00 · 1'],
+    [9, '00 · 9'],
     [10, '10 · 0'],
+    [42, '40 · 2'],
+    [99, '90 · 9'],
   ])('affiche D100=%i avec ses deux D10', async (value, label) => {
     const { component, fixture, element } = await render({
       request: { groups: [{ faces: 100, quantity: 1, modifier: 0 }] },
@@ -185,6 +188,10 @@ describe('Lanceur réutilisable', () => {
     fixture.detectChanges();
     expect(element.querySelector('.percentile')?.textContent?.trim()).toBe(label);
     expect(element.querySelectorAll('svg')).toHaveLength(2);
+    const displayedValues = Array.from(element.querySelectorAll('.percentile-dice svg text')).map(
+      (text) => text.textContent?.trim(),
+    );
+    expect(displayedValues).toEqual(label.split(' · '));
   });
   it('isole réellement les états de deux lanceurs', async () => {
     const first = await render();

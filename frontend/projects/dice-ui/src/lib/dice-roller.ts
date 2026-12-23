@@ -161,7 +161,7 @@ export class DiceRoller implements OnDestroy {
     return '6,6 58,6 58,58 6,58';
   }
   percentileTens(value: number): string {
-    return String(value === 100 ? 0 : Math.floor(value / 10) * 10).padStart(2, '0');
+    return String(Math.floor(value / 10) * 10).padStart(2, '0');
   }
   percentile(value: number): string {
     return `${this.percentileTens(value)} · ${value % 10}`;
