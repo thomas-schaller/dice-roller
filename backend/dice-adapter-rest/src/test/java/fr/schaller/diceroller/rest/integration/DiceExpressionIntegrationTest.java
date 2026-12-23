@@ -1,6 +1,7 @@
 package fr.schaller.diceroller.rest.integration;
 
 import fr.schaller.diceroller.application.service.DiceExpressionService;
+import fr.schaller.diceroller.domain.DiceType;
 import fr.schaller.diceroller.rest.controller.DiceExpressionController;
 import fr.schaller.diceroller.rest.exception.RestExceptionHandler;
 import fr.schaller.diceroller.rest.mapper.DiceExpressionRestMapper;
@@ -47,10 +48,11 @@ class DiceExpressionIntegrationTest {
     @ParameterizedTest
     @ValueSource(ints = {4, 6, 8, 10, 12, 20, 100})
     void shouldRollAllSupportedDiceTypes(int faces) throws Exception {
-        when(generator.nextInt(1, faces + 1)).thenReturn(1, faces);
+        DiceType type = DiceType.fromFaces(faces);
+        when(generator.nextInt(type.getMinValue(), type.getMaxValue() + 1)).thenReturn(type.getMinValue(), type.getMaxValue());
         assertRoll(request(group(faces, 2, 0)),
-                response(result(faces, "1," + faces, 0, faces + 1L), faces + 1L));
-        verify(generator, times(2)).nextInt(1, faces + 1);
+                response(result(faces, type.getMinValue()+"," + type.getMaxValue(), 0, type.getMaxValue() + type.getMinValue()), type.getMaxValue() + type.getMinValue()));
+        verify(generator, times(2)).nextInt(type.getMinValue(), type.getMaxValue() + 1);
         verifyNoMoreInteractions(generator);
     }
 
@@ -130,12 +132,12 @@ class DiceExpressionIntegrationTest {
 
     @Test
     void shouldRollMaximumAllowedExpression() throws Exception {
-        when(generator.nextInt(1, 101)).thenReturn(100);
+        when(generator.nextInt(0, 100)).thenReturn(99);
         String groups = String.join(",", Collections.nCopies(20, group(100, 100, 0)));
-        String values = String.join(",", Collections.nCopies(100, "100"));
-        String results = String.join(",", Collections.nCopies(20, result(100, values, 0, 10000)));
-        assertRoll(request(groups), response(results, 200000));
-        verify(generator, times(2000)).nextInt(1, 101);
+        String values = String.join(",", Collections.nCopies(100, "99"));
+        String results = String.join(",", Collections.nCopies(20, result(100, values, 0, 9900)));
+        assertRoll(request(groups), response(results, 198000));
+        verify(generator, times(2000)).nextInt(0, 100);
         verifyNoMoreInteractions(generator);
     }
 
