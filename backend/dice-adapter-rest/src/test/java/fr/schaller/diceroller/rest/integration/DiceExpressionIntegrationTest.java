@@ -1,14 +1,13 @@
 package fr.schaller.diceroller.rest.integration;
 
 import fr.schaller.diceroller.application.service.DiceExpressionService;
-import fr.schaller.diceroller.domain.DiceType;
 import fr.schaller.diceroller.rest.controller.DiceExpressionController;
 import fr.schaller.diceroller.rest.exception.RestExceptionHandler;
 import fr.schaller.diceroller.rest.mapper.DiceExpressionRestMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.http.MediaType;
 import org.springframework.test.json.JsonCompareMode;
 import org.springframework.test.web.servlet.MockMvc;
@@ -46,13 +45,21 @@ class DiceExpressionIntegrationTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {4, 6, 8, 10, 12, 20, 100})
-    void shouldRollAllSupportedDiceTypes(int faces) throws Exception {
-        DiceType type = DiceType.fromFaces(faces);
-        when(generator.nextInt(type.getMinValue(), type.getMaxValue() + 1)).thenReturn(type.getMinValue(), type.getMaxValue());
+    @CsvSource({
+            "4,   1, 4",
+            "6,   1, 6",
+            "8,   1, 8",
+            "10,  0, 9",
+            "12,  1, 12",
+            "20,  1, 20",
+            "100, 0, 99"
+    })
+    void shouldRollAllSupportedDiceTypes(int faces, int minValue, int maxValue) throws Exception {
+        when(generator.nextInt(minValue, maxValue + 1)).thenReturn(minValue, maxValue);
+        long total = (long) minValue + maxValue;
         assertRoll(request(group(faces, 2, 0)),
-                response(result(faces, type.getMinValue()+"," + type.getMaxValue(), 0, type.getMaxValue() + type.getMinValue()), type.getMaxValue() + type.getMinValue()));
-        verify(generator, times(2)).nextInt(type.getMinValue(), type.getMaxValue() + 1);
+                response(result(faces, minValue + "," + maxValue, 0, total), total));
+        verify(generator, times(2)).nextInt(minValue, maxValue + 1);
         verifyNoMoreInteractions(generator);
     }
 
