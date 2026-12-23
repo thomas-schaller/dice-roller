@@ -37,6 +37,13 @@ public class DiceGroupResultTest {
         );
     }
 
+    @Test
+    void shouldAcceptZeroResultsForD10() {
+        DiceGroupResult result1 = new DiceGroupResult(new int []{1,0,3},0,DiceType.D10);
+        DiceGroupResult result2 = new DiceGroupResult(new int[]{1,0,3},0,DiceType.D10);
+        Assertions.assertEquals(result1, result2);
+    }
+
 @Test
 void shouldRejectZeroResults() {
     assertThrows(

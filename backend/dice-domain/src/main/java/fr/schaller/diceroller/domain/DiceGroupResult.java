@@ -13,9 +13,9 @@ public record DiceGroupResult(int[] results, int modifier, DiceType type) {
             throw new IllegalArgumentException("Le nombre de résultats doit être compris entre 1 et "+DiceGroup.MAX_QUANTITY);
         }
         results = results.clone();
-        if (Arrays.stream(results).anyMatch(i -> i<= 0 || i > type.getFaces()))
+        if (Arrays.stream(results).anyMatch(i -> i< type.getMinValue() || i > type.getFaces()))
         {
-            throw new IllegalArgumentException( "Les résultats doivent être compris entre 1 et "
+            throw new IllegalArgumentException( "Les résultats doivent être compris entre "+type.getMinValue() +" et "
                     + type.getFaces()
             );
         }
