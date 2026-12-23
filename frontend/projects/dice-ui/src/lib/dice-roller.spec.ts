@@ -170,7 +170,7 @@ describe('Lanceur réutilisable', () => {
     expect(cancelled).not.toHaveBeenCalled();
   });
   it.each([
-    [100, '00 · 0'],
+    [0, '00 · 0'],
     [1, '00 · 1'],
     [10, '10 · 0'],
   ])('affiche D100=%i avec ses deux D10', async (value, label) => {
