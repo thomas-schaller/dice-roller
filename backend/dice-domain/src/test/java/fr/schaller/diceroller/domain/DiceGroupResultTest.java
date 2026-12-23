@@ -173,6 +173,27 @@ void shouldRejectZeroResults() {
         );
     }
 
+    @ParameterizedTest
+    @CsvSource({
+            "0, D4",
+            "0, D6",
+            "0, D8",
+            "-1, D10",
+            "0, D12",
+            "0, D20",
+            "-1, D100"
+    })
+    void shouldRejectResultsLowerThanMinValue(
+            int value, DiceType type) {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new DiceGroupResult(
+                        new int[]{value}, 0, type
+                )
+        );
+    }
+
     @Test
     void shouldRejectNullDiceType() {
         assertThrows(
