@@ -1,8 +1,7 @@
 // Contrats publics indépendants du transport et du framework.
 export { createRollRequest } from './lib/models/roll-request.js';
-export type { DiceType } from './lib/models/dice-type.js';
+export { type DiceType, type DiceBounds, DICE_TYPES, DICE_BOUNDS } from './lib/models/dice-type.js';
 export type { RollRequest, RollGroupRequest } from './lib/models/roll-request.js';
-export { DICE_TYPES } from './lib/models/dice-type.js';
 export { createRollResult } from './lib/models/roll-result.js';
 export type { RollResult, RollGroupResult } from './lib/models/roll-result.js';
 
