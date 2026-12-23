@@ -1,7 +1,8 @@
 import { DiceError } from '../errors/dice-error.js';
+import { DICE_TYPES } from '../models/dice-type.js';
 import { createRollResult, type RollResult } from '../models/roll-result.js';
-import type { DiceType, RollRequest } from '../models/roll-request.js';
-export const DICE_TYPES: readonly DiceType[] = Object.freeze([4, 6, 8, 10, 12, 20, 100]);
+import type { DiceType } from '../models/dice-type.js';
+import type { RollRequest } from '../models/roll-request.js';
 export const DICE_LIMITS = Object.freeze({
   minGroups: 1,
   maxGroups: 20,
