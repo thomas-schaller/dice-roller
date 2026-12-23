@@ -96,7 +96,9 @@ describe('Validation des frontières', () => {
           ],
           total: value,
         };
-        expect(() => parseRollResult(result)).toThrow();
+        expect(() => parseRollResult(result)).toThrow(
+          expect.objectContaining({ code: 'INVALID_RESPONSE' }),
+        );
       }
     },
   );
