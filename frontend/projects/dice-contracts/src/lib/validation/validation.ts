@@ -1,7 +1,8 @@
 import { DiceError } from '../errors/dice-error.js';
+import { DICE_TYPES, DICE_BOUNDS, type DiceType } from '../models/dice-type.js';
 import { createRollResult, type RollResult } from '../models/roll-result.js';
-import type { DiceType, RollRequest } from '../models/roll-request.js';
-export const DICE_TYPES: readonly DiceType[] = Object.freeze([4, 6, 8, 10, 12, 20, 100]);
+import type { RollRequest } from '../models/roll-request.js';
+
 export const DICE_LIMITS = Object.freeze({
   minGroups: 1,
   maxGroups: 20,
@@ -57,9 +58,10 @@ export function parseRollResult(value: unknown): RollResult {
       !Number.isSafeInteger(total)
     )
       return invalid();
-    const numbers = Array.from(values).map((entry: unknown) =>
-      integer(entry, 1, faces) ? entry : invalid(),
-    );
+    const bounds = DICE_BOUNDS[faces];
+    const numbers = Array.from(values).map((entry: unknown) => {
+      return integer(entry, bounds.minValue, bounds.maxValue) ? entry : invalid();
+    });
     return { faces, values: numbers, modifier, total };
   });
   return createRollResult({ groups: parsed, total: value['total'] as number });

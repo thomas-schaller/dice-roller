@@ -113,12 +113,12 @@ Voir [ADR 0011](adr/0011-representation-graphique-animation-2d.md). S10 est term
 | Tâche | Objectif | Dépendances / validation |
 | --- | --- | --- |
 | S10 | Icône Android trois D6 en perspective, Adaptive Icon, monochrome et nom localisé | Terminé ; PR #15 fusionnée, rendu couleur et nom français validés sur appareil |
-| S11 | Représentations SVG mutualisées | Évolution métier des bornes préalable ; sept types, D100, thèmes et accessibilité |
+| S11 | Représentations SVG mutualisées | Évolution métier des bornes validée localement ; sept types, D100, thèmes et accessibilité |
 | S12 | Sélecteur visuel à choix unique | S11 ; tests fonctionnels TCRDD |
 | S13 | Animation 2D, durée initiale 1,5 s configurable | S11, S02 et S09 ; résultat Java inchangé, isolation, annulation et repli |
 | S14 | Tests d'intégration et validation Android | S10–S13 ; Web, Android hors ligne, accessibilité et régressions |
 
-S10 est terminée ; réaliser l’évolution métier des bornes D10/D100 avant S11, puis S12. S13 intervient après consolidation du cycle de vie et isolation des animations. La 3D reste ultérieure ; l'animation 2D reste disponible.
+S10 et l’évolution métier des bornes D10/D100 sont validées localement ; réaliser S11 puis S12. S13 intervient après consolidation du cycle de vie et isolation des animations. La 3D reste ultérieure ; l'animation 2D reste disponible.
 
 ### S10 — Icône Android et nom localisé — terminé le 23 décembre 2026
 
@@ -126,10 +126,10 @@ La PR #15 est fusionnée dans main. Le visuel définitif représente trois D6 en
 
 Le nom natif est « Lanceur de dés » en français et « Dice Roller » en anglais et par défaut. Les ressources françaises sont dans `values-fr/strings.xml`. La compilation debug et le rendu couleur ont été validés par le développeur sur son téléphone API 36. La commande aapt dump badging a confirmé les libellés français et par défaut ; le nom français est ensuite apparu correctement sur le téléphone. Le rendu monochrome, les autres masques et le changement vers l’anglais sur appareil restent à vérifier en S14. Aucun nouvel essai API 35 ni APK release signé n’est annoncé.
 
-Prochaine étape graphique : S11, représentations SVG mutualisées des sept types de dés, après l’évolution métier ci-dessous.
+Prochaine étape graphique : S11, représentations SVG mutualisées des sept types de dés, après intégration de l’évolution métier ci-dessous dans main.
 
 ## Prérequis métier de S11 — bornes D10 et D100
 
-Décision validée le 23 décembre 2026, à réaliser en TCRDD : D10 de 0 à 9, D100 de 0 à 99 ; autres dés inchangés. Le D100 00 et 0 vaut zéro. Voir ADR 0009 et 0011. Les dix décisions SVG01 à SVG10 sont validées ; le contrat public précis reste à concevoir.
+Décision validée le 23 décembre 2026, réalisée en TCRDD : D10 de 0 à 9, D100 de 0 à 99 ; autres dés inchangés. Le D100 00 et 0 vaut zéro. Voir ADR 0009 et 0011. Les dix décisions SVG01 à SVG10 sont validées ; le contrat public précis reste à concevoir.
 
-Ordre de réalisation : domaine Java et tests de bornes, application et REST/OpenAPI, contrats et validations TypeScript, affichage existant et tests d'intégration HTTP/Capacitor. Vérifier zéro valide pour D10/D100, rejet de 10/100 respectivement, rejet de zéro pour les autres dés, totaux et modificateurs, cohérence Web/Android. Coordonner les versions car la sémantique du contrat change. Aucun code ni schéma OpenAPI exécutable n'est encore modifié.
+Ordre de réalisation : domaine Java et tests de bornes, application et REST/OpenAPI, contrats et validations TypeScript, affichage existant et tests d'intégration HTTP/Capacitor. Vérifier zéro valide pour D10/D100, rejet de 10/100 respectivement, rejet de zéro pour les autres dés, totaux et modificateurs, cohérence Web/Android. Coordonner les versions car la sémantique du contrat change. Code et OpenAPI actualisés. Le 24 décembre 2026, le développeur confirme les tests Maven, Vitest, Playwright simulé et réel, les trois tests instrumentés Android API 36 via ADB sans attribution automatique des permissions, la validation manuelle avec et sans mode avion et les contrôles typecheck, lint, format et architecture. CI et fusion restent à confirmer. S11 reste à concevoir et implémenter.

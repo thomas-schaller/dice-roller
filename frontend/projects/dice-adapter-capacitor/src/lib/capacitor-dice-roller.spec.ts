@@ -47,3 +47,32 @@ it('refuse les données natives invalides', async () => {
     new CapacitorDiceRollerAdapter({ roll }).roll(request, new AbortController().signal),
   ).rejects.toMatchObject({ code: 'INVALID_RESPONSE' });
 });
+it.each([
+  [10, [0, 9], 9],
+  [100, [0, 99], 99],
+  [10, [0], 0],
+  [100, [0], 0],
+] as const)('restitue les valeurs natives du D%i : %j (total %i)', async (faces, values, total) => {
+  const request = { groups: [{ faces, quantity: values.length, modifier: 0 }] };
+  const expected = { groups: [{ faces, values, modifier: 0, total }], total };
+  const roll = vi.fn<NativeDicePlugin['roll']>().mockResolvedValue(expected);
+  await expect(
+    new CapacitorDiceRollerAdapter({ roll }).roll(request, new AbortController().signal),
+  ).resolves.toEqual(expected);
+  expect(roll).toHaveBeenCalledExactlyOnceWith(request);
+});
+it.each([
+  [10, 10],
+  [100, 100],
+] as const)('refuse le D%i natif de valeur %i', async (faces, value) => {
+  const roll = vi.fn<NativeDicePlugin['roll']>().mockResolvedValue({
+    groups: [{ faces, values: [value], modifier: 0, total: value }],
+    total: value,
+  });
+  await expect(
+    new CapacitorDiceRollerAdapter({ roll }).roll(
+      { groups: [{ faces, quantity: 1, modifier: 0 }] },
+      new AbortController().signal,
+    ),
+  ).rejects.toMatchObject({ code: 'INVALID_RESPONSE' });
+});

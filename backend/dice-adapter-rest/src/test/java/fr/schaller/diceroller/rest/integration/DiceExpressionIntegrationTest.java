@@ -7,7 +7,7 @@ import fr.schaller.diceroller.rest.mapper.DiceExpressionRestMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.http.MediaType;
 import org.springframework.test.json.JsonCompareMode;
 import org.springframework.test.web.servlet.MockMvc;
@@ -45,12 +45,33 @@ class DiceExpressionIntegrationTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {4, 6, 8, 10, 12, 20, 100})
-    void shouldRollAllSupportedDiceTypes(int faces) throws Exception {
-        when(generator.nextInt(1, faces + 1)).thenReturn(1, faces);
+    @CsvSource({
+            "4,   1, 4",
+            "6,   1, 6",
+            "8,   1, 8",
+            "10,  0, 9",
+            "12,  1, 12",
+            "20,  1, 20",
+            "100, 0, 99"
+    })
+    void shouldRollAllSupportedDiceTypes(int faces, int minValue, int maxValue) throws Exception {
+        when(generator.nextInt(minValue, maxValue + 1)).thenReturn(minValue, maxValue);
+        long total = (long) minValue + maxValue;
         assertRoll(request(group(faces, 2, 0)),
-                response(result(faces, "1," + faces, 0, faces + 1L), faces + 1L));
-        verify(generator, times(2)).nextInt(1, faces + 1);
+                response(result(faces, minValue + "," + maxValue, 0, total), total));
+        verify(generator, times(2)).nextInt(minValue, maxValue + 1);
+        verifyNoMoreInteractions(generator);
+    }
+
+    @Test
+    void shouldPreserveZeroValuesAndZeroTotalAcrossGroups() throws Exception {
+        when(generator.nextInt(0, 10)).thenReturn(0);
+        when(generator.nextInt(0, 100)).thenReturn(0);
+        assertRoll(request(group(10, 1, 0) + "," + group(100, 1, 0)),
+                response(result(10, "0", 0, 0) + "," + result(100, "0", 0, 0), 0));
+        var order = inOrder(generator);
+        order.verify(generator).nextInt(0, 10);
+        order.verify(generator).nextInt(0, 100);
         verifyNoMoreInteractions(generator);
     }
 
@@ -130,12 +151,12 @@ class DiceExpressionIntegrationTest {
 
     @Test
     void shouldRollMaximumAllowedExpression() throws Exception {
-        when(generator.nextInt(1, 101)).thenReturn(100);
+        when(generator.nextInt(0, 100)).thenReturn(99);
         String groups = String.join(",", Collections.nCopies(20, group(100, 100, 0)));
-        String values = String.join(",", Collections.nCopies(100, "100"));
-        String results = String.join(",", Collections.nCopies(20, result(100, values, 0, 10000)));
-        assertRoll(request(groups), response(results, 200000));
-        verify(generator, times(2000)).nextInt(1, 101);
+        String values = String.join(",", Collections.nCopies(100, "99"));
+        String results = String.join(",", Collections.nCopies(20, result(100, values, 0, 9900)));
+        assertRoll(request(groups), response(results, 198000));
+        verify(generator, times(2000)).nextInt(0, 100);
         verifyNoMoreInteractions(generator);
     }
 

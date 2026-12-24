@@ -15,18 +15,18 @@ public class DiceTest {
 
     @ParameterizedTest
     @CsvSource({
-            "D4,   5,   3",
-            "D6,   7,   4",
-            "D8,   9,   5",
-            "D10,  11,  7",
-            "D12,  13,  9",
-            "D20,  21,  17",
-            "D100, 101, 82"
+            "D4,  1, 5,   3",
+            "D6,  1, 7,   4",
+            "D8, 1,  9,   5",
+            "D10, 0, 10,  7",
+            "D12, 1, 13,  9",
+            "D20, 1, 21,  17",
+            "D100,0, 100, 82"
     })
-    void shouldRoll(DiceType diceType, int maxValue, int expectedValue ) {
+    void shouldRoll(DiceType diceType, int minValue,int exclusiveUpperBound, int expectedValue ) {
         // Given
         RandomGenerator randomGenerator = mock(RandomGenerator.class);
-        when(randomGenerator.nextInt(1, maxValue)).thenReturn(expectedValue);
+        when(randomGenerator.nextInt(minValue, exclusiveUpperBound)).thenReturn(expectedValue);
 
         Dice dice = new Dice(randomGenerator,diceType);
 
@@ -35,7 +35,7 @@ public class DiceTest {
 
         // Then
         assertEquals(expectedValue, result);
-        verify(randomGenerator).nextInt(1, maxValue);
+        verify(randomGenerator).nextInt(minValue, exclusiveUpperBound);
         assertEquals(diceType,dice.getDiceType());
     }
 

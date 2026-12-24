@@ -8,7 +8,15 @@ test('lance les sept types avec le vrai moteur Java via le proxy', async ({ page
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
-  for (const faces of [4, 6, 8, 10, 12, 20, 100]) {
+  for (const [faces, min, max] of [
+    [4, 1, 4],
+    [6, 1, 6],
+    [8, 1, 8],
+    [10, 0, 9],
+    [12, 1, 12],
+    [20, 1, 20],
+    [100, 0, 99],
+  ] as const) {
     await page.getByLabel('Type de dé').selectOption({ label: `D${faces}` });
     await page.getByLabel('Nombre de dés').fill('3');
     await page.getByLabel('Modificateur', { exact: true }).fill('-2');
@@ -25,6 +33,12 @@ test('lance les sept types avec le vrai moteur Java via le proxy', async ({ page
     expect(group).toBeDefined();
     expect(group?.faces).toBe(faces);
     expect(group?.values).toHaveLength(3);
+    expect(group?.modifier).toBe(-2);
+    for (const value of group?.values ?? []) {
+      expect(value).toBeGreaterThanOrEqual(min);
+      expect(value).toBeLessThanOrEqual(max);
+    }
+    expect(group?.total).toBe(result.total);
     expect(result.total).toBe(group?.values.reduce((sum, value) => sum + value, -2));
     await expect(page.getByTestId('roll-total')).toHaveText(String(result.total));
   }

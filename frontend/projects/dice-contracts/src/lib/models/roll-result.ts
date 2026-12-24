@@ -1,4 +1,4 @@
-import type { DiceType } from './roll-request.js';
+import type { DiceType } from './dice-type.js';
 
 export interface RollGroupResult {
   readonly faces: DiceType;

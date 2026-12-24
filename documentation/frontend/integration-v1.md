@@ -119,7 +119,7 @@ Le composant hérite des variables CSS de son hôte : `--dice-primary`,
 `--dice-die-text`, `--dice-font` et `--dice-radius`. Les valeurs par défaut
 constituent le thème clair ; les applications fournissent un thème sombre.
 Le nombre d’un D4 se lit au centre. Le D100 utilise dizaines et unités ;
-100 s’affiche 00 et 0. Le total et toutes les valeurs restent textuellement lisibles.
+0 s’affiche 00 et 0 ; 99 s’affiche 90 et 9. Le D10 accepte 0 à 9 et le D100 0 à 99. Le total et toutes les valeurs restent textuellement lisibles.
 
 ## Android hors connexion
 

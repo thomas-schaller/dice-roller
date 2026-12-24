@@ -29,21 +29,14 @@ public class DiceGroupResultTest {
         );
     }
 
-    @Test
-        void shouldRejectNegativeResults() {
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> new DiceGroupResult(new int[]{ 1,-2,3},0,DiceType.D6)
-        );
-    }
+    @ParameterizedTest
+    @EnumSource(value = DiceType.class, names = {"D10", "D100"})
+    void shouldAcceptZeroResults(DiceType type) {
+        DiceGroupResult result =
+                new DiceGroupResult(new int[]{1, 0, 3}, 0, type);
 
-@Test
-void shouldRejectZeroResults() {
-    assertThrows(
-            IllegalArgumentException.class,
-            () -> new DiceGroupResult(new int[]{ 2,0,3},0,DiceType.D6)
-    );
-}
+        Assertions.assertArrayEquals(new int[]{1, 0, 3}, result.results());
+    }
 
     @Test
     void shouldRejectEmptyArray() {
@@ -148,18 +141,39 @@ void shouldRejectZeroResults() {
             "5, D4",
             "7, D6",
             "9, D8",
-            "11, D10",
+            "10, D10",
             "13, D12",
             "21, D20",
-            "101, D100"
+            "100, D100"
     })
-    void shouldRejectResultsGreaterThanDiceFaces(int result, DiceType diceType ) {
+    void shouldRejectResultsGreaterThanMaxValue(int result, DiceType diceType ) {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new DiceGroupResult(
                         new int[]{1, result, 2},
                         0,
                         diceType
+                )
+        );
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "0, D4",
+            "0, D6",
+            "0, D8",
+            "-1, D10",
+            "0, D12",
+            "0, D20",
+            "-1, D100"
+    })
+    void shouldRejectResultsLowerThanMinValue(
+            int value, DiceType type) {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new DiceGroupResult(
+                        new int[]{1, value, 2}, 0, type
                 )
         );
     }
@@ -179,7 +193,7 @@ void shouldRejectZeroResults() {
     @ParameterizedTest
     @EnumSource(DiceType.class)
     void shouldAcceptBoundaryValues(DiceType type) {
-        int[] values = {1, type.getFaces()};
+        int[] values = {type.getMinValue(), type.getMaxValue()};
 
         DiceGroupResult result =
                 new DiceGroupResult(values, 0, type);
