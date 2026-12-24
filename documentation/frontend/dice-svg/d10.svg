@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 165" role="img" aria-label="D10 : 7">
+  <g stroke="#334155" stroke-width="1.5" stroke-linejoin="round" fill="#6486b5">
+    <path d="M70 6 L132 95 L70 154 L8 95 Z" fill-opacity=".13"/>
+    <path d="M70 6 L8 95 L27 91 Z M70 6 L132 95 L113 91 Z" fill-opacity=".22"/>
+    <path d="M8 95 L27 91 L70 102 L70 154 Z M132 95 L113 91 L70 102 L70 154 Z" fill-opacity=".07"/>
+  </g>
+  <text x="70" y="77" font-size="30" font-weight="500" text-anchor="middle" fill="#334155">7</text>
+</svg>
