@@ -201,6 +201,23 @@ describe('Lanceur réutilisable', () => {
     expect(first.component.state().result).toEqual(result);
     expect(second.component.state().result).toBeNull();
   });
+  it('traduit le nom du lanceur sans perdre le résultat ni relancer les dés', async () => {
+    const { component, fixture, element } = await render();
+    await component.start();
+    fixture.detectChanges();
+    expect(element.querySelector('.eyebrow')?.textContent).toBe('LANCEUR DE DÉS');
+    fixture.componentRef.setInput('language', 'en');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(element.querySelector('.eyebrow')?.textContent).toBe('DICE ROLLER');
+    expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('4');
+    fixture.componentRef.setInput('language', 'fr');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(element.querySelector('.eyebrow')?.textContent).toBe('LANCEUR DE DÉS');
+    expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('4');
+    expect(roll).toHaveBeenCalledTimes(1);
+  });
   it('traduit les contrôles en anglais', async () => {
     const { element } = await render({ language: 'en' });
     expect(element.textContent).toContain('Roll the dice');
