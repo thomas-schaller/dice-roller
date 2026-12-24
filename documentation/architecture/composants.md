@@ -174,3 +174,17 @@ de `dice-contracts` ; les providers Angular de présentation seront assemblés
 par les hôtes. Le packaging pnpm/ESM/APF et les imports publics sont validés par
 un consommateur externe ; les implémentations fonctionnelles et les contrôles
 architecturaux automatisés restent à réaliser.
+
+## Composant SVG mutualisé S11 (cible validée)
+
+Voir [ADR 0012](../adr/0012-composant-svg-dice-face.md).
+
+```mermaid
+flowchart TD
+    W[dice-app] --> U["dice-ui : DiceFace"]
+    M[dice-android] --> U
+    R["dice-ui : DiceRoller"] -. intégration prévue .-> U
+    U --> K["dice-contracts : DiceType, DICE_BOUNDS"]
+```
+
+DiceFace est un composant standalone de présentation, sans dépendance directe aux services applicatifs ou adaptateurs. Les hôtes et DiceRoller peuvent le réutiliser. Aucun nouveau module ni changement des frontières existantes.
