@@ -1,6 +1,6 @@
 <div class="page" [class.dark]="dark()" [attr.lang]="language()">
   <header class="topbar">
-    <a class="brand" href="#main"><span aria-hidden="true">◇</span> Dice Roller</a>
+    <a class="brand" href="#main"><span aria-hidden="true">◇</span> {{ applicationName() }}</a>
     <nav [attr.aria-label]="language() === 'fr' ? 'Préférences' : 'Preferences'">
       <button
         type="button"
@@ -42,7 +42,7 @@
     <dice-roller [language]="language()" />
   </main>
   <footer>
-    <span>Dice Roller</span
+    <span>{{ applicationName() }}</span
     ><span>{{
       language() === 'fr' ? 'Sept dés. Toutes vos aventures.' : 'Seven dice. Endless adventures.'
     }}</span>

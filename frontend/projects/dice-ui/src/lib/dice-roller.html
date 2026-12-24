@@ -1,6 +1,6 @@
 <section class="roller" [attr.lang]="language()" [attr.aria-labelledby]="id + '-title'">
   <header>
-    <span class="eyebrow">DICE ROLLER</span>
+    <span class="eyebrow">{{ copy().applicationName }}</span>
     <h2 [id]="id + '-title'">{{ copy().title }}</h2>
     <p>{{ copy().subtitle }}</p>
   </header>

@@ -38,6 +38,7 @@ const errorsEn: Record<DiceErrorCode, string> = {
 };
 export const translations = {
   fr: {
+    applicationName: 'LANCEUR DE DÉS',
     title: 'À vous de jouer',
     subtitle: 'Choisissez vos dés, le moteur s’occupe du hasard.',
     faces: 'Type de dé',
@@ -67,6 +68,7 @@ export const translations = {
     errors: errorsFr,
   },
   en: {
+    applicationName: 'DICE ROLLER',
     title: 'Your next move',
     subtitle: 'Choose your dice. Let the engine handle chance.',
     faces: 'Die type',
