@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="D12 : 12">
+  <g fill="#6486b5" stroke="#334155" stroke-width="1.5" stroke-linejoin="round">
+    <polygon points="80,30 80,7 122.908,20.942 149.427,57.442 127.553,64.549" fill-opacity=".09"/>
+    <polygon points="127.553,64.549 149.427,57.442 149.427,102.558 122.908,139.058 109.389,120.451" fill-opacity=".09"/>
+    <polygon points="109.389,120.451 122.908,139.058 80,153 37.092,139.058 50.611,120.451" fill-opacity=".09"/>
+    <polygon points="50.611,120.451 37.092,139.058 10.573,102.558 10.573,57.442 32.447,64.549" fill-opacity=".09"/>
+    <polygon points="32.447,64.549 10.573,57.442 37.092,20.942 80,7 80,30" fill-opacity=".09"/>
+    <polygon points="80,30 127.553,64.549 109.389,120.451 50.611,120.451 32.447,64.549" fill-opacity=".23"/>
+  </g>
+  <text x="80" y="80" dominant-baseline="central" text-anchor="middle" font-size="50" font-weight="500" fill="#334155">12</text>
+</svg>
