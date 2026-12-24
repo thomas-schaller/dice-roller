@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 0 156 150" role="img" aria-label="D8 : 8">
   <g fill="#6486b5" stroke="#334155" stroke-width="1.5" stroke-linejoin="round">
-    <path d="M70 6 L2 62 L18 96.067 Z M70 6 L138 62 L122 96.067 Z" fill-opacity=".22"/>
+    <path d="M70 6 L18 62 L18 96.067 Z M70 6 L122 62 L122 96.067 Z" fill-opacity=".22"/>
     <path d="M70 6 L122 96.067 L18 96.067 Z" fill-opacity=".13"/>
     <path d="M18 96.067 L122 96.067 L70 137.067 Z" fill-opacity=".07"/>
   </g>
