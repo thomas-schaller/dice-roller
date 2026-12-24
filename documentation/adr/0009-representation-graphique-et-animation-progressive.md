@@ -36,7 +36,7 @@ Les choix détaillés 3D (physique, géométries, orientations, caméra, plateau
 3. Three.js dans dice-animation, géométries, caméra, matériaux et plateau ; adaptateur choisi explicitement par l'hôte.
 4. Réalisme, collisions, son et optimisation.
 
-Noms indicatifs : NoOpDiceAnimationAdapter, SvgDiceAnimationAdapter, ThreeJsDiceAnimationAdapter. Créer les classes et bibliothèques progressivement. Aucun type Three.js dans le cœur ou l'UI. Le rendu statique reste dans dice-ui ; les futurs adaptateurs sont isolés derrière le port. Le D100 logique (1–100) se représente par deux D10 : dizaines et unités ; 100 = 00 et 0. Le D4 nécessite une convention de lecture adaptée. Préserver toutes les valeurs et leur ordre, sans nouveau tirage en cas de repli.
+Noms indicatifs : NoOpDiceAnimationAdapter, SvgDiceAnimationAdapter, ThreeJsDiceAnimationAdapter. Créer les classes et bibliothèques progressivement. Aucun type Three.js dans le cœur ou l'UI. Le rendu statique reste dans dice-ui ; les futurs adaptateurs sont isolés derrière le port. Le D10 logique produit des valeurs de 0 à 9 et le D100 de 0 à 99 (règle métier validée le 23 décembre 2026, implémentée et validée localement le 24 décembre 2026). Le D100 se représente par deux D10 : dizaines (00, 10, …, 90) et unités (0 à 9) ; 00 et 0 = 0. Aucun résultat de 100. Voir ADR 0011 pour la distinction entre identification du type et résultat. Le D4 nécessite une convention de lecture adaptée. Préserver toutes les valeurs et leur ordre, sans nouveau tirage en cas de repli.
 
 ## Thèmes et ressources
 
@@ -44,4 +44,4 @@ Couleurs SVG via contrat CSS de F12, réactives aux changements de thème. Pour 
 
 ## Vérifications
 
-TCRDD : affichage de chaque type et valeur, D100 aux bornes, thème, accessibilité, résultat et événements identiques sans animation, erreurs et annulations, indépendance des instances. Les tests WebGL et mesures Android sont reportés à la phase concernée. Aucun prototype graphique ni dépendance ajoutés par cet ADR.
+TCRDD : affichage de chaque type et valeur, D10 et D100 aux nouvelles bornes, thème, accessibilité, résultat et événements identiques sans animation, erreurs et annulations, indépendance des instances. Les tests WebGL et mesures Android sont reportés à la phase concernée. Aucun prototype graphique ni dépendance ajoutés par cet ADR.

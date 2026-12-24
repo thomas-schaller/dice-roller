@@ -117,7 +117,7 @@ sequenceDiagram
         E->>G: roll()
         loop quantity fois
             G->>D: roll()
-            D->>R: nextInt(1, faces + 1)
+            D->>R: nextInt(minValue, maxValue + 1)
             R-->>D: valeur
             D-->>G: valeur
         end

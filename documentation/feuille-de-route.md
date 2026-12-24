@@ -108,18 +108,28 @@ Terminée le 22 décembre 2026 : ruleset actif, PR obligatoire, CI status requis
 
 ## Évolutions graphiques validées — ADR 0011
 
-Voir [ADR 0011](adr/0011-representation-graphique-animation-2d.md). Ces tâches sont validées mais non implémentées.
+Voir [ADR 0011](adr/0011-representation-graphique-animation-2d.md). S10 est terminée ; S11 à S14 restent à réaliser.
 
 | Tâche | Objectif | Dépendances / validation |
 | --- | --- | --- |
-| S10 | Icône Android D6 classique stylisé, Adaptive Icon et monochrome | Indépendante ; vérifier sur appareil |
-| S11 | Représentations SVG mutualisées | Sept types, D100, thèmes et accessibilité |
+| S10 | Icône Android trois D6 en perspective, Adaptive Icon, monochrome et nom localisé | Terminé ; PR #15 fusionnée, rendu couleur et nom français validés sur appareil |
+| S11 | Représentations SVG mutualisées | Évolution métier des bornes validée localement ; sept types, D100, thèmes et accessibilité |
 | S12 | Sélecteur visuel à choix unique | S11 ; tests fonctionnels TCRDD |
 | S13 | Animation 2D, durée initiale 1,5 s configurable | S11, S02 et S09 ; résultat Java inchangé, isolation, annulation et repli |
 | S14 | Tests d'intégration et validation Android | S10–S13 ; Web, Android hors ligne, accessibilité et régressions |
 
-S10 peut être réalisée indépendamment, puis S11 et S12. S13 intervient après consolidation du cycle de vie et isolation des animations. La 3D reste ultérieure ; l'animation 2D reste disponible.
+S10 et l’évolution métier des bornes D10/D100 sont validées localement ; réaliser S11 puis S12. S13 intervient après consolidation du cycle de vie et isolation des animations. La 3D reste ultérieure ; l'animation 2D reste disponible.
 
-### S10 — Icône Android
+### S10 — Icône Android et nom localisé — terminé le 23 décembre 2026
 
-Ressources vectorielles proposées : D6 de face à cinq points, blanc sur bleu #2459A6, points bleu nuit, variante monochrome avec évidements. Le carré arrondi de 54 unités est centré dans le viewport 108 × 108 ; ses coins arrondis restent dans la zone centrale de sécurité. Les deux Adaptive Icons référencées par le manifeste utilisent ces ressources. Le minimum API 35 rend les anciens PNG de secours inutilisés pour le lanceur ; ils sont conservés sans modification, ainsi que le splash screen et le prototype Android. Compilation Android et validation visuelle sur appareil (masques, thème monochrome) restent à effectuer avant clôture S10.
+La PR #15 est fusionnée dans main. Le visuel définitif représente trois D6 en perspective sur fond bleu lumineux. Les deux Adaptive Icons utilisent la composition matricielle `drawable-nodpi/dice_launcher_art.png` en arrière-plan, un premier plan transparent et une variante monochrome vectorielle distincte. Les anciens PNG de secours sont conservés ; le minimum API 35 reste inchangé.
+
+Le nom natif est « Lanceur de dés » en français et « Dice Roller » en anglais et par défaut. Les ressources françaises sont dans `values-fr/strings.xml`. La compilation debug et le rendu couleur ont été validés par le développeur sur son téléphone API 36. La commande aapt dump badging a confirmé les libellés français et par défaut ; le nom français est ensuite apparu correctement sur le téléphone. Le rendu monochrome, les autres masques et le changement vers l’anglais sur appareil restent à vérifier en S14. Aucun nouvel essai API 35 ni APK release signé n’est annoncé.
+
+Prochaine étape graphique : S11, représentations SVG mutualisées des sept types de dés, après intégration de l’évolution métier ci-dessous dans main.
+
+## Prérequis métier de S11 — bornes D10 et D100
+
+Décision validée le 23 décembre 2026, réalisée en TCRDD : D10 de 0 à 9, D100 de 0 à 99 ; autres dés inchangés. Le D100 00 et 0 vaut zéro. Voir ADR 0009 et 0011. Les dix décisions SVG01 à SVG10 sont validées ; le contrat public précis reste à concevoir.
+
+Ordre de réalisation : domaine Java et tests de bornes, application et REST/OpenAPI, contrats et validations TypeScript, affichage existant et tests d'intégration HTTP/Capacitor. Vérifier zéro valide pour D10/D100, rejet de 10/100 respectivement, rejet de zéro pour les autres dés, totaux et modificateurs, cohérence Web/Android. Coordonner les versions car la sémantique du contrat change. Code et OpenAPI actualisés. Le 24 décembre 2026, le développeur confirme les tests Maven, Vitest, Playwright simulé et réel, les trois tests instrumentés Android API 36 via ADB sans attribution automatique des permissions, la validation manuelle avec et sans mode avion et les contrôles typecheck, lint, format et architecture. CI et fusion restent à confirmer. S11 reste à concevoir et implémenter.

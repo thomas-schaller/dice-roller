@@ -14,6 +14,8 @@ classDiagram
         D20
         D100
         +getFaces() int
+        +getMinValue() int
+        +getMaxValue() int
         +fromFaces(int faces) DiceType
     }
     class RandomGenerator {
@@ -59,10 +61,10 @@ classDiagram
 
 ## Invariants
 
-- Types autorisés : D4, D6, D8, D10, D12, D20 et D100. Le D100 est un seul dé logique de 1 à 100.
+- Types autorisés : D4, D6, D8, D10, D12, D20 et D100. Le D100 est un seul dé logique de 0 à 99 ; le D10 va de 0 à 9.
 - Chaque groupe contient de 1 à 100 dés du même type et un modificateur signé int (0 par défaut).
 - Une expression contient de 1 à 20 groupes, soit au plus 2 000 dés.
-- Chaque valeur appartient à [1, faces]. Le générateur reçoit les bornes 1 et faces + 1 (borne supérieure exclusive).
+- Chaque valeur appartient à [minValue, maxValue] : D10 [0, 9], D100 [0, 99], autres dés [1, faces]. Le générateur reçoit minValue et maxValue + 1 (borne supérieure exclusive).
 - Les résultats respectent les mêmes limites quantitatives. Les références obligatoires et les éléments nuls sont rejetés.
 - Les listes sont copiées et non modifiables ; les tableaux de résultats sont copiés à la construction et à la lecture.
 - La somme brute et le total sont des long. Le total d'un groupe vaut somme + modificateur ; le total de l'expression additionne les totaux des groupes. Zéro et les totaux négatifs sont valides.
@@ -85,7 +87,8 @@ Les valeurs individuelles restent dans l'ordre du tirage pour l'animation. Deux 
 | --- | --- | --- |
 | (3D6 + 2) + (2D8 - 1) | [3,2,5], [7,4] | 22 |
 | 1D4 - 3 | [1] | -2 |
-| 1D100 | [100] | 100 |
+| 1D100 | [99] | 99 |
+| 1D10 + 1D100 | [0], [0] | 0 |
 
 ## Couche application (implémentée)
 
