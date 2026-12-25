@@ -10,4 +10,5 @@ import { type DiceType } from '@thomas-schaller/dice-contracts';
 })
 export class DiceFace {
   readonly type = input.required<DiceType>();
+  readonly displayValue = input.required<number>();
 }
