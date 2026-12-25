@@ -72,6 +72,36 @@ describe('DiceFace', () => {
     );
 
     expect(element.querySelector('svg text')).toBeNull();
+  });
+
+  it('should display three diagonal pips in default mode', () => {
+    const faces = 6;
+    const value = 3;
+    const fixture = TestBed.createComponent(DiceFace);
+
+    fixture.componentRef.setInput('type', faces);
+    fixture.componentRef.setInput('value', value);
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    const circles = element.querySelectorAll('svg circle');
+
+    const coordinates = Array.from(circles, (circle) => ({
+      cx: circle.getAttribute('cx'),
+      cy: circle.getAttribute('cy'),
+    }));
+
+    expect(circles.length).toBe(3);
+
+    expect(coordinates).toEqual(
+      expect.arrayContaining([
+        { cx: '38', cy: '38' },
+        { cx: '102', cy: '102' },
+        { cx: '70', cy: '70' },
+      ]),
+    );
+
     expect(element.querySelector('svg text')).toBeNull();
   });
 });
