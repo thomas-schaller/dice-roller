@@ -20,11 +20,9 @@
     fill="#334155"
   >
     @if (value() === undefined) {
-      6
-    } @else {
-      @if (d6DisplayMode() === 'numeric') {
-        {{ value() }}
-      }
+      {{ type() }}
+    } @else if (d6DisplayMode() === 'numeric') {
+      {{ value() }}
     }
   </text>
 </svg>
