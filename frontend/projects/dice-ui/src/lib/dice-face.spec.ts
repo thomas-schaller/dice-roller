@@ -28,4 +28,20 @@ describe('DiceFace', () => {
 
     expect(element.querySelector('svg text')?.textContent?.trim()).toBe(String(value));
   });
+  it('should display one centered pip in default mode', () => {
+    const faces = 6;
+    const value = 1;
+    const fixture = TestBed.createComponent(DiceFace);
+
+    fixture.componentRef.setInput('type', faces);
+    fixture.componentRef.setInput('value', value);
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelectorAll('svg circle').length).toBe(1);
+    expect(element.querySelector('svg circle')?.getAttribute('cx')).toBe('70');
+    expect(element.querySelector('svg circle')?.getAttribute('cy')).toBe('70');
+    expect(element.querySelector('svg text')).toBeUndefined();
+  });
 });
