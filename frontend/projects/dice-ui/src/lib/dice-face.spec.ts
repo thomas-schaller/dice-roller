@@ -12,6 +12,6 @@ describe('DiceFace', () => {
 
     const element = fixture.nativeElement as HTMLElement;
 
-    expect(element.querySelector('svg text')?.textContent).toBe(String(faces));
+    expect(element.querySelector('svg text')?.textContent?.trim()).toBe(String(faces));
   });
 });
