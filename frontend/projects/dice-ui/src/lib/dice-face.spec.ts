@@ -55,11 +55,23 @@ describe('DiceFace', () => {
 
     const element = fixture.nativeElement as HTMLElement;
 
-    expect(element.querySelectorAll('svg circle').length).toBe(2);
-    expect(element.querySelectorAll('svg circle').item(0)?.getAttribute('cx')).toBe('38');
-    expect(element.querySelectorAll('svg circle').item(0)?.getAttribute('cy')).toBe('38');
-    expect(element.querySelectorAll('svg circle').item(1)?.getAttribute('cx')).toBe('102');
-    expect(element.querySelectorAll('svg circle').item(1)?.getAttribute('cy')).toBe('102');
+    const circles = element.querySelectorAll('svg circle');
+
+    const coordinates = Array.from(circles, (circle) => ({
+      cx: circle.getAttribute('cx'),
+      cy: circle.getAttribute('cy'),
+    }));
+
+    expect(circles.length).toBe(2);
+
+    expect(coordinates).toEqual(
+      expect.arrayContaining([
+        { cx: '38', cy: '38' },
+        { cx: '102', cy: '102' },
+      ]),
+    );
+
+    expect(element.querySelector('svg text')).toBeNull();
     expect(element.querySelector('svg text')).toBeNull();
   });
 });
