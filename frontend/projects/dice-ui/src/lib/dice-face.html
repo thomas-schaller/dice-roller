@@ -10,19 +10,23 @@
     stroke="#334155"
     stroke-width="1.5"
   />
-  <text
-    x="70"
-    y="70"
-    dominant-baseline="central"
-    text-anchor="middle"
-    font-size="64"
-    font-weight="500"
-    fill="#334155"
-  >
-    @if (value() === undefined) {
-      {{ type() }}
-    } @else if (d6DisplayMode() === 'numeric') {
-      {{ value() }}
-    }
-  </text>
+  @if (value() === undefined || d6DisplayMode() === 'numeric') {
+    <text
+      x="70"
+      y="70"
+      dominant-baseline="central"
+      text-anchor="middle"
+      font-size="64"
+      font-weight="500"
+      fill="#334155"
+    >
+      @if (value() === undefined) {
+        {{ type() }}
+      } @else if (d6DisplayMode() === 'numeric') {
+        {{ value() }}
+      }
+    </text>
+  } @else {
+    <circle cx="70" cy="70" r="10" fill="#334155" />
+  }
 </svg>

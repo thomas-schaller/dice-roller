@@ -42,6 +42,6 @@ describe('DiceFace', () => {
     expect(element.querySelectorAll('svg circle').length).toBe(1);
     expect(element.querySelector('svg circle')?.getAttribute('cx')).toBe('70');
     expect(element.querySelector('svg circle')?.getAttribute('cy')).toBe('70');
-    expect(element.querySelector('svg text')).toBeUndefined();
+    expect(element.querySelector('svg text')).toBeNull();
   });
 });
