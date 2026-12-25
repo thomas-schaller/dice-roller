@@ -44,4 +44,22 @@ describe('DiceFace', () => {
     expect(element.querySelector('svg circle')?.getAttribute('cy')).toBe('70');
     expect(element.querySelector('svg text')).toBeNull();
   });
+  it('should display two diagonal pips in default mode', () => {
+    const faces = 6;
+    const value = 2;
+    const fixture = TestBed.createComponent(DiceFace);
+
+    fixture.componentRef.setInput('type', faces);
+    fixture.componentRef.setInput('value', value);
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelectorAll('svg circle').length).toBe(2);
+    expect(element.querySelectorAll('svg circle').item(0)?.getAttribute('cx')).toBe('38');
+    expect(element.querySelectorAll('svg circle').item(0)?.getAttribute('cy')).toBe('38');
+    expect(element.querySelectorAll('svg circle').item(1)?.getAttribute('cx')).toBe('102');
+    expect(element.querySelectorAll('svg circle').item(1)?.getAttribute('cy')).toBe('102');
+    expect(element.querySelector('svg text')).toBeNull();
+  });
 });

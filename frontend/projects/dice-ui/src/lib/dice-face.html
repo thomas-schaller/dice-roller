@@ -22,7 +22,10 @@
     >
       {{ value() ?? type() }}
     </text>
-  } @else {
+  } @else if (value() === 1) {
     <circle cx="70" cy="70" r="10" fill="#334155" />
+  } @else {
+    <circle cx="38" cy="38" r="10" fill="#334155" />
+    <circle cx="102" cy="102" r="10" fill="#334155" />
   }
 </svg>
