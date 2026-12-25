@@ -14,4 +14,17 @@ describe('DiceFace', () => {
 
     expect(element.querySelector('svg text')?.textContent?.trim()).toBe(String(faces));
   });
+  it('should display the provided value in numeric mode', () => {
+    const faces = 6;
+    const value = 3;
+    const fixture = TestBed.createComponent(DiceFace);
+
+    fixture.componentRef.setInput('type', faces);
+    fixture.componentRef.setInput('value', value);
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('svg text')?.textContent?.trim()).toBe(String(value));
+  });
 });
