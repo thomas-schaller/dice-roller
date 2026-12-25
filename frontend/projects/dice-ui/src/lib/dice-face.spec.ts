@@ -19,6 +19,7 @@ describe('DiceFace', () => {
     const value = 3;
     const fixture = TestBed.createComponent(DiceFace);
 
+    fixture.componentRef.setInput('d6DisplayMode', 'numeric');
     fixture.componentRef.setInput('type', faces);
     fixture.componentRef.setInput('value', value);
     fixture.detectChanges();
