@@ -20,11 +20,7 @@
       font-weight="500"
       fill="#334155"
     >
-      @if (value() === undefined) {
-        {{ type() }}
-      } @else if (d6DisplayMode() === 'numeric') {
-        {{ value() }}
-      }
+      {{ value() ?? type() }}
     </text>
   } @else {
     <circle cx="70" cy="70" r="10" fill="#334155" />
