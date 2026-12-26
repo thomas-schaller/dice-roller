@@ -211,7 +211,7 @@ describe('Lanceur réutilisable', () => {
     const { component, fixture, element } = await render();
     await component.start();
     fixture.detectChanges();
-    expect(element.querySelector('.eyebrow')?.textContent).toBe('LANCEUR DE DÉS');
+    expect(element.querySelector('.roller')?.getAttribute('aria-label')).toBe('Lanceur de dés');
     fixture.componentRef.setInput('language', 'en');
     fixture.detectChanges();
     await fixture.whenStable();
@@ -220,7 +220,7 @@ describe('Lanceur réutilisable', () => {
     fixture.componentRef.setInput('language', 'fr');
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(element.querySelector('.eyebrow')?.textContent).toBe('LANCEUR DE DÉS');
+    expect(element.querySelector('.roller')?.getAttribute('aria-label')).toBe('Lanceur de dés');
     expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('4');
     expect(roll).toHaveBeenCalledTimes(1);
   });
