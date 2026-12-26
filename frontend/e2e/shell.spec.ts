@@ -112,7 +112,9 @@ for (const faces of [10, 100] as const) {
 test('affiche le D4 détaillé à partir de 95 px et compact en dessous', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.route('**/api/v1/rolls', (route) =>
-    route.fulfill({ json: { groups: [{ faces: 4, values: [3], modifier: 0, total: 3 }], total: 3 } }),
+    route.fulfill({
+      json: { groups: [{ faces: 4, values: [3], modifier: 0, total: 3 }], total: 3 },
+    }),
   );
   await page.goto('/');
   await page.getByLabel('Type de dé').selectOption({ label: 'D4' });
