@@ -188,8 +188,12 @@ Le contrôle local a aussi été exécuté avec le JAR Java réel sur le port 18
 Le formulaire utilise Signal Forms (`@angular/forms/signals`), dont les API `form`
 et `FormField` sont stables depuis Angular 22.0 dans la version 22.3.4 retenue.
 Le modèle signal constitue la source de vérité ; le schéma fournit validation et
-attributs natifs min/max. Les valeurs du select sont converties explicitement en
-DiceType lors du mapping vers les contrats. Les tests vérifient les champs vides,
+attributs natifs min/max. Le sélecteur S12 regroupe sept boutons radio natifs.
+Chaque option associe un libellé de D4 à D100 à un `DiceFace` décoratif sans valeur.
+La touche Tab place le focus sur le choix actif et les flèches changent le type
+sans lancer les dés. Le groupe est désactivé pendant le lancer, l’animation et
+en lecture seule. La réinitialisation restaure le type de la requête initiale.
+Le formulaire convertit la valeur choisie en `DiceType` lors du lancement. Les tests vérifient les champs vides,
 les entiers, les limites, la réinitialisation et le fonctionnement zoneless.
 Le repli Typed Reactive Forms n’est donc pas nécessaire pour cette V1.
 Référence : [API Angular form](https://angular.dev/api/forms/signals/form).
