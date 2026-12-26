@@ -9,7 +9,9 @@ it('compose le lanceur natif sans lancer automatique', async () => {
   fixture.detectChanges();
   await fixture.whenStable();
   expect((fixture.nativeElement as HTMLElement).querySelector('dice-roller')).not.toBeNull();
-  expect((fixture.nativeElement as HTMLElement).textContent).toContain('À vous de jouer');
+  const element = fixture.nativeElement as HTMLElement;
+  expect(element.querySelector('.intro, footer, dice-roller header')).toBeNull();
+  expect(element.querySelector('.brand img')?.getAttribute('src')).toBe('dice_launcher_art.png');
 });
 it('actualise le nom, le titre et la langue du document sans rechargement', async () => {
   TestBed.configureTestingModule({ imports: [App], providers: appConfig.providers });
@@ -22,8 +24,8 @@ it('actualise le nom, le titre et la langue du document sans rechargement', asyn
     fixture.detectChanges();
     await fixture.whenStable();
     const assertLanguage = (language: string, name: string) => {
-      expect(element.querySelector('.brand')?.textContent?.trim()).toBe('◇ ' + name);
-      expect(element.querySelector('footer span')?.textContent).toBe(name);
+      expect(element.querySelector('.brand')?.textContent?.trim()).toBe(name);
+      expect(element.querySelector('footer')).toBeNull();
       expect(document.title).toBe(name);
       expect(document.documentElement.lang).toBe(language);
     };

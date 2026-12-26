@@ -1,9 +1,4 @@
-<section class="roller" [attr.lang]="language()" [attr.aria-labelledby]="id + '-title'">
-  <header>
-    <span class="eyebrow">{{ copy().applicationName }}</span>
-    <h2 [id]="id + '-title'">{{ copy().title }}</h2>
-    <p>{{ copy().subtitle }}</p>
-  </header>
+<section class="roller" [attr.lang]="language()" [attr.aria-label]="copy().title">
   @if (configurationError()) {
     <p class="error" role="alert">{{ copy().configuration }}</p>
   }
@@ -88,7 +83,7 @@
           <span
             >{{ group.values.length }}D{{ group.faces }} {{ group.modifier >= 0 ? '+' : '−' }}
             {{ group.modifier < 0 ? -group.modifier : group.modifier }}</span
-          ><span>{{ copy().group }} {{ $index + 1 }} · {{ group.total }}</span>
+          >
         </div>
         <ol class="dice-values">
           @for (value of group.values; track $index) {
