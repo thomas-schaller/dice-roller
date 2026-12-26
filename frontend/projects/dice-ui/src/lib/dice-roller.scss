@@ -16,32 +16,9 @@
   border-radius: var(--dice-radius, 1.5rem);
 }
 
-header {
-  margin-bottom: 2rem;
-}
-
-.eyebrow {
-  color: var(--dice-primary, #256347);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-}
-
-h2 {
-  font-size: clamp(1.6rem, 4vw, 2.1rem);
-  margin: 0.65rem 0;
-  letter-spacing: -0.04em;
-}
-
-header p,
 .hint,
 .status {
   color: var(--dice-secondary-text, #53665e);
-}
-
-header p {
-  line-height: 1.5;
-  margin: 0;
 }
 
 fieldset {
