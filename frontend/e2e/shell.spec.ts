@@ -122,10 +122,34 @@ test('affiche le D4 détaillé à partir de 95 px et compact en dessous', async 
   const face = page.locator('dice-face');
   await expect(face.locator('.details')).toBeVisible();
   await expect(face.locator('.compact')).toBeHidden();
+  const desktopWidth = await face.evaluate((element) => element.clientWidth);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(face.locator('.compact')).toBeVisible();
+  await expect(face.locator('.details')).toBeHidden();
+  expect(await face.evaluate((element) => element.clientWidth)).toBeLessThan(desktopWidth);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(face.locator('.details')).toBeVisible();
   await face.evaluate((element) => element.style.setProperty('width', '94px'));
   await expect(face.locator('.details')).toBeHidden();
   await expect(face.locator('.compact')).toBeVisible();
   await face.evaluate((element) => element.style.setProperty('width', '95px'));
   await expect(face.locator('.details')).toBeVisible();
   await expect(face.locator('.compact')).toBeHidden();
+});
+
+test('trace les arêtes du D8 indépendamment des remplissages', async ({ page }) => {
+  await page.route('**/api/v1/rolls', (route) =>
+    route.fulfill({
+      json: { groups: [{ faces: 8, values: [3], modifier: 0, total: 3 }], total: 3 },
+    }),
+  );
+  await page.goto('/');
+  await page.getByLabel('Type de dé').selectOption({ label: 'D8' });
+  await page.getByRole('button', { name: 'Lancer les dés' }).click();
+  const face = page.locator('dice-d8-face');
+  await expect(face.locator('.edges')).toHaveCSS('fill', 'none');
+  await expect(face.locator('.edges')).not.toHaveCSS('stroke', 'none');
+  await expect(face.locator('.facets path')).toHaveCount(3);
+  for (const facet of await face.locator('.facets path').all())
+    await expect(facet).toHaveCSS('stroke', 'none');
 });

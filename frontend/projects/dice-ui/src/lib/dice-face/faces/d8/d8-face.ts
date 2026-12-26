@@ -5,7 +5,7 @@ import type { FaceValue } from '../face-value';
   selector: 'dice-d8-face',
   standalone: true,
   templateUrl: './d8-face.html',
-  styleUrl: '../face.scss',
+  styleUrls: ['../face.scss', './d8-face.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class D8Face {
