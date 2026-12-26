@@ -116,4 +116,18 @@ describe('DiceFace', () => {
     expect(element.querySelector('svg text')?.textContent?.trim()).toBe('?');
     expect(element.querySelectorAll('svg circle').length).toBe(0);
   });
+
+  it('should display a question mark when D6 value is above maximum', () => {
+    const value = 7;
+    const faces = 6;
+    const fixture = TestBed.createComponent(DiceFace);
+    fixture.componentRef.setInput('type', faces);
+    fixture.componentRef.setInput('value', value);
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('svg text')?.textContent?.trim()).toBe('?');
+    expect(element.querySelectorAll('svg circle').length).toBe(0);
+  });
 });
