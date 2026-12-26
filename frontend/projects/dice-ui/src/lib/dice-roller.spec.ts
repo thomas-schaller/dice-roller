@@ -215,7 +215,7 @@ describe('Lanceur réutilisable', () => {
     fixture.componentRef.setInput('language', 'en');
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(element.querySelector('.eyebrow')?.textContent).toBe('DICE ROLLER');
+    expect(element.querySelector('.roller')?.getAttribute('aria-label')).toBe('Dice Roller');
     expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('4');
     fixture.componentRef.setInput('language', 'fr');
     fixture.detectChanges();
