@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/.angular
+**/coverage
+**/work
+**/.env*
+**/test-results
+**/playwright-report
+.vscode
+projects/dice-android/android

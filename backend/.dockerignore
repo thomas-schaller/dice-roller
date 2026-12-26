@@ -1,0 +1,6 @@
+**
+!pom.xml
+!dice-*/
+!dice-*/pom.xml
+!dice-*/src/
+!dice-*/src/**

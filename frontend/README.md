@@ -4,6 +4,12 @@ Frontend V1 : lanceur réutilisable, rendu statique et compositions Web/Android.
 Le workspace Angular CLI est aussi un monorepo pnpm : chaque bibliothèque et
 application sous `projects/` a son manifeste et ses dépendances explicites.
 
+## Démarrage avec Docker Compose
+
+Voir les [commandes de démarrage](../README.md#démarrage-web-avec-docker-compose)
+pour lancer le backend seul avec Angular local et rechargement à chaud, ou
+le backend et le frontend conteneurisés avec le profil `full`.
+
 ## Versions
 
 Node 26.15.1 LTS, pnpm 12.30.1, Angular/compiler-cli 22.3.4,

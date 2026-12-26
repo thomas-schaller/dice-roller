@@ -75,7 +75,64 @@ La stratégie de tests frontend est validée (ADR 0006) : Vitest, TestBed ciblé
 
 Les dix décisions de communication sont validées (ADR 0007) : Promise, contrats immuables, validation multiniveau, erreurs normalisées, configuration HTTP injectée, proxies, timeouts, absence de retry automatique et annulation coopérative. L'enrichissement des erreurs Java et d'OpenAPI reste à implémenter en TCRDD.
 
-## Démarrage rapide du serveur
+## Démarrage Web avec Docker Compose
+
+Depuis la racine du dépôt, utiliser Docker avec BuildKit et Compose v2 récent
+(prise en charge de `--wait`). Les ports 8080 et 4200 doivent être libres.
+Les deux modes utilisent le même backend Spring Boot. Choisir un seul mode à la fois.
+
+### Développement avec Angular local
+
+Docker lance uniquement le backend. Pour le frontend, installer Node 26.15.1 et
+pnpm 12.30.1 selon le [README frontend](frontend/README.md#versions).
+
+```bash
+docker compose up --build --wait
+cd frontend
+pnpm prepare:dev
+pnpm start
+```
+
+Ouvrir http://localhost:4200. Angular recharge les modifications de l’application
+Web et relaie `/api/**` vers `127.0.0.1:8080`. Après modification des bibliothèques
+du workspace, relancer `pnpm build:libs` dans un second terminal depuis `frontend/`.
+Pour publier le backend sur un autre port, utiliser par exemple
+`BACKEND_PORT=18080 docker compose up --build --wait` à la racine puis
+`DICE_BACKEND_URL=http://127.0.0.1:18080 pnpm start` depuis `frontend/`.
+Pour passer au mode complet, arrêter Angular avec Ctrl+C et revenir à la racine.
+
+### Mode complet
+
+```bash
+docker compose --profile full up --build --wait
+```
+
+Ouvrir http://127.0.0.1:4200. Docker compile le JAR avec Maven et Java 25 et
+l’application Angular avec Node et pnpm. Seuls le JRE et le JAR côté serveur,
+et Nginx et les fichiers statiques côté Web, sont nécessaires à l’exécution.
+Nginx démarre après validation du backend et relaie `/api/` vers `backend:8080`.
+Relancer la commande après une modification du code.
+
+### Vérification et arrêt
+
+Les ports Docker sont publiés sur la boucle locale uniquement. Le contrôle
+Spring Boot Actuator doit renvoyer `{"status":"UP"}`. Le test de lancer ci-dessous
+passe par le proxy Web dans les deux modes.
+
+```bash
+docker compose --profile full ps
+curl -fsS http://127.0.0.1:8080/actuator/health/readiness
+curl -fsS http://localhost:4200/api/v1/rolls \
+  -H 'Content-Type: application/json' \
+  -d '{"groups":[{"faces":6,"quantity":3,"modifier":2}]}'
+docker compose --profile full logs --tail=100
+```
+
+Pour arrêter les conteneurs dans les deux modes, exécuter depuis la racine
+`docker compose --profile full down`. En développement, arrêter aussi Angular
+avec Ctrl+C.
+
+## Démarrage rapide du serveur sans Docker
 
 Depuis la racine, avec JDK 25 et Maven :
 
