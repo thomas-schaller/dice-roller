@@ -19,7 +19,7 @@ test('lance avec le serveur, conserve le résultat après erreur et réinitialis
   ).toBeVisible();
   await page.getByRole('button', { name: 'Lancer les dés' }).click();
   await expect(page.getByTestId('roll-total')).toHaveText('4');
-  await expect(page.getByRole('img', { name: 'D6 : 4' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Dé à 6 faces : 4' })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('desktop.png'), fullPage: true });
   await page.getByRole('button', { name: 'Lancer les dés' }).click();
   await expect(page.getByRole('alert')).toContainText('moteur');
@@ -83,11 +83,11 @@ for (const [faces, value] of [
     await page.getByRole('button', { name: 'Lancer les dés' }).click();
     await expect(page.getByTestId('roll-total')).toHaveText(String(value));
     if (faces === 100) {
-      await expect(page.locator('.percentile-dice svg text')).toHaveText(
+      await expect(page.locator('dice-face svg text')).toHaveText(
         value === 0 ? ['00', '0'] : ['90', '9'],
       );
     } else {
-      await expect(page.getByRole('img', { name: `D10 : ${value}` })).toBeVisible();
+      await expect(page.getByRole('img', { name: `Dé à 10 faces : ${value}` })).toBeVisible();
     }
   });
 }
