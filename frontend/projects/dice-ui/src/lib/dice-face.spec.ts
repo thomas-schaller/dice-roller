@@ -109,7 +109,11 @@ describe('DiceFace', () => {
     const fixture = TestBed.createComponent(DiceFace);
     fixture.componentRef.setInput('type', faces);
     fixture.componentRef.setInput('value', value);
+    fixture.detectChanges();
+
     const element = fixture.nativeElement as HTMLElement;
-    expect(element.querySelector('svg text')?.textContent?.trim()).toBe(String('?'));
+
+    expect(element.querySelector('svg text')?.textContent?.trim()).toBe('?');
+    expect(element.querySelectorAll('svg circle').length).toBe(0);
   });
 });
