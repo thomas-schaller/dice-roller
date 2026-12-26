@@ -163,4 +163,34 @@ describe('DiceFace', () => {
       ]),
     );
   });
+  it('should display six pips in default mode', () => {
+    const faces = 6;
+    const value = 6;
+    const fixture = TestBed.createComponent(DiceFace);
+    fixture.componentRef.setInput('type', faces);
+    fixture.componentRef.setInput('value', value);
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    const circles = element.querySelectorAll('svg circle');
+
+    const coordinates = Array.from(circles, (circle) => ({
+      cx: circle.getAttribute('cx'),
+      cy: circle.getAttribute('cy'),
+    }));
+
+    expect(circles.length).toBe(6);
+
+    expect(coordinates).toEqual(
+      expect.arrayContaining([
+        { cx: '38', cy: '38' },
+        { cx: '102', cy: '102' },
+        { cx: '102', cy: '38' },
+        { cx: '38', cy: '102' },
+        { cx: '38', cy: '70' },
+        { cx: '102', cy: '70' },
+      ]),
+    );
+  });
 });
