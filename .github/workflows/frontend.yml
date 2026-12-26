@@ -29,6 +29,7 @@ jobs:
       - run: pnpm architecture
       - run: pnpm test:coverage
       - run: pnpm verify:packages "$RUNNER_TEMP"
+      - run: node tools/publish-packages.mjs --dry-run
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v7
