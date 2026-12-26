@@ -97,6 +97,7 @@ const devDependencies = Object.fromEntries(
   ]),
 );
 dependencies['@capacitor/core'] = '9.2.0';
+dependencies['@angular/platform-server'] = source.dependencies['@angular/core'];
 await save(join(consumer, 'package.json'), {
   name: 'dice-packaging-consumer',
   private: true,
@@ -179,9 +180,62 @@ for (const name of ${JSON.stringify(libraries)}) {
 console.log('Imports ESM et interdiction des imports profonds : OK.');
 `,
 );
+await writeFile(
+  join(consumer, 'verify-ssr.mjs'),
+  `import assert from 'node:assert/strict';
+import '@angular/compiler';
+import { Component } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideServerRendering, renderApplication } from '@angular/platform-server';
+import { DiceFace } from '@thomas-schaller/dice-ui';
+
+class Consumer {}
+Component({
+  selector: 'consumer-root',
+  standalone: true,
+  imports: [DiceFace],
+  template: \`
+    <dice-face [type]="4" [value]="3" />
+    <dice-face [type]="6" [value]="4" />
+    <dice-face [type]="8" [value]="5" />
+    <dice-face [type]="10" [value]="0" />
+    <dice-face [type]="12" [value]="7" />
+    <dice-face [type]="20" [value]="19" />
+    <dice-face [type]="100" [value]="42" language="en" />
+    <dice-face [type]="8" [value]="9" language="en" />
+    <dice-face [type]="6" [decorative]="true" />
+  \`,
+})(Consumer);
+
+const html = await renderApplication(
+  (context) => bootstrapApplication(Consumer, { providers: [provideServerRendering()] }, context),
+  { document: '<html><head></head><body><consumer-root></consumer-root></body></html>' },
+);
+const faces = [...html.matchAll(/<dice-face\\b[^>]*>[\\s\\S]*?<\\/dice-face>/g)].map((match) => match[0]);
+assert.equal(faces.length, 9);
+for (const [index, label] of [
+  'Dé à 4 faces : 3', 'Dé à 6 faces : 4', 'Dé à 8 faces : 5',
+  'Dé à 10 faces : 0', 'Dé à 12 faces : 7', 'Dé à 20 faces : 19',
+  'Percentile die: 42', 'Eight-sided die: invalid value',
+].entries()) {
+  assert(faces[index].includes('aria-label="' + label + '"'));
+  assert(faces[index].includes('role="img"'));
+  assert(faces[index].includes('<svg'));
+}
+assert.equal((faces[1].match(/<circle\\b/g) ?? []).length, 4);
+assert.equal((faces[6].match(/<svg\\b/g) ?? []).length, 2);
+assert(faces[7].includes('dice-face-error'));
+assert(faces[7].includes('>?</text>'));
+assert(faces[8].includes('aria-hidden="true"'));
+assert(!faces[8].includes('aria-label='));
+assert(!faces[8].includes('role="img"'));
+console.log('Rendu SSR DiceFace : OK.');
+`,
+);
 command(['install'], consumer);
 command(['install', '--frozen-lockfile'], consumer);
 execFileSync(process.execPath, ['verify.mjs'], { cwd: consumer, stdio: 'inherit' });
+execFileSync(process.execPath, ['verify-ssr.mjs'], { cwd: consumer, stdio: 'inherit' });
 command(['build'], consumer);
 console.log(
   `Packaging validé pour ${libraries.length} bibliothèques. Consommateur conservé : ${consumer}`,
