@@ -102,4 +102,14 @@ describe('DiceFace', () => {
       expect(element.querySelector('svg text')).toBeNull();
     },
   );
+
+  it('should display a question mark when D6 value is below minimum', () => {
+    const value = 0;
+    const faces = 6;
+    const fixture = TestBed.createComponent(DiceFace);
+    fixture.componentRef.setInput('type', faces);
+    fixture.componentRef.setInput('value', value);
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('svg text')?.textContent?.trim()).toBe(String('?'));
+  });
 });
