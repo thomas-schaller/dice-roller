@@ -23,22 +23,9 @@ La première version Web et Android fonctionne avec des SVG statiques. Améliore
 
 | G09 | Nom Android localisé par les ressources natives : « Lanceur de dés » en français, « Dice Roller » en anglais et par défaut. Le manifeste référence `app_name` et `title_activity_main`. |
 
-## Décisions S11 — SVG (validées le 23 décembre 2026)
+## Décisions S11 — SVG
 
-| Réf. | Décision |
-| --- | --- |
-| SVG01 | SVG natifs sans dépendance graphique externe. |
-| SVG02 | Composant Angular standalone commun dans dice-ui. |
-| SVG03 | Géométrie spécifique à chaque type de dé. |
-| SVG04 | Valeur facultative fournie par le parent ; sans valeur, afficher numériquement le nombre de faces. Zéro est une valeur présente, distincte de l'absence de valeur. |
-| SVG05 | D6 : points par défaut ou chiffres, configurables par l'hôte pour les résultats ; sans valeur, afficher 6 en chiffres. |
-| SVG06 | D100 : deux D10 ; sans valeur, afficher 10 et 0 pour identifier le type ; avec valeur, afficher dizaines et unités. |
-| SVG07 | Couleurs personnalisables par variables CSS. |
-| SVG08 | Dimensions adaptables au conteneur. |
-| SVG09 | Présentation uniquement, sans état métier ni tirage aléatoire. |
-| SVG10 | Accessibilité et compatibilité SSR. |
-
-L'API précise, les règles de validation des inputs et les géométries définitives restent à concevoir.
+Les décisions SVG01 à SVG17 sont consolidées dans l'[ADR 0012](0012-composant-svg-dice-face.md). Conception validée le 24 décembre 2026 ; implémentation et tests à réaliser.
 
 ## Évolution métier — bornes des dés
 

@@ -44,7 +44,8 @@ describe('Lanceur réutilisable', () => {
     expect(rolled).toHaveBeenCalledTimes(1);
     expect(Object.isFrozen(rolled.mock.calls[0]?.[0])).toBe(true);
     expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('4');
-    expect(element.querySelector('svg')?.getAttribute('aria-label')).toBe('D6 : 4');
+    expect(element.querySelector('dice-face')?.getAttribute('aria-label')).toBe('Dé à 6 faces : 4');
+    expect(element.querySelectorAll('dice-face svg circle')).toHaveLength(4);
   });
   it.each([
     { editable: true, autoRoll: false, calls: 0 },
@@ -186,10 +187,12 @@ describe('Lanceur réutilisable', () => {
     });
     await component.start();
     fixture.detectChanges();
-    expect(element.querySelector('.percentile')?.textContent?.trim()).toBe(label);
+    expect(element.querySelector('dice-face')?.getAttribute('aria-label')).toBe(
+      `Dé à 100 faces : ${value}`,
+    );
     expect(element.querySelectorAll('svg')).toHaveLength(2);
-    const displayedValues = Array.from(element.querySelectorAll('.percentile-dice svg text')).map(
-      (text) => text.textContent?.trim(),
+    const displayedValues = Array.from(element.querySelectorAll('dice-face svg text')).map((text) =>
+      text.textContent?.trim(),
     );
     expect(displayedValues).toEqual(label.split(' · '));
   });

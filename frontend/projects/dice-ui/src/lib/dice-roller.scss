@@ -141,6 +141,7 @@ fieldset:disabled {
 }
 
 .result {
+  container-type: inline-size;
   padding: 1.25rem;
   border-radius: 1rem;
   background: var(--dice-result-surface, #f1f5ee);
@@ -157,8 +158,10 @@ fieldset:disabled {
 }
 
 .dice-values {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  --die-size: clamp(4rem, 25cqi, 6rem);
+
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
   list-style: none;
   margin: 1.25rem 0;
@@ -166,31 +169,18 @@ fieldset:disabled {
 }
 
 .dice-values li {
-  max-width: 5rem;
+  width: min(100%, var(--die-size));
   text-align: center;
 }
 
-svg {
-  display: block;
-  width: 100%;
-  overflow: visible;
+dice-face {
+  --dice-face-fill: var(--dice-die-surface, #fff);
+  --dice-face-stroke: var(--dice-primary, #256347);
+  --dice-face-ink: var(--dice-die-text, #182824);
 }
 
-polygon {
-  fill: var(--dice-die-surface, #fff);
-  stroke: var(--dice-primary, #256347);
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
-text {
-  fill: var(--dice-die-text, #182824);
-  font-size: 1.3rem;
-  font-weight: 750;
-}
-
-.percentile {
-  font-size: 0.7rem;
+.dice-values li:has(dice-face.percentile) {
+  width: min(100%, 2 * var(--die-size));
 }
 
 .total {
@@ -245,13 +235,4 @@ text {
   .actions > button {
     width: 100%;
   }
-}
-
-.percentile-dice {
-  display: flex;
-  gap: 0.15rem;
-}
-
-.percentile-dice svg {
-  width: calc(50% - 0.075rem);
 }

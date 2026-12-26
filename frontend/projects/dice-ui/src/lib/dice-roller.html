@@ -84,41 +84,7 @@
         <ol class="dice-values">
           @for (value of group.values; track $index) {
             <li>
-              @if (group.faces === 100) {
-                <div class="percentile-dice">
-                  <svg
-                    viewBox="0 0 64 64"
-                    role="img"
-                    [attr.aria-label]="'D100 : ' + value + ' / ' + percentileTens(value)"
-                  >
-                    <title>D100 : {{ value }} / {{ percentileTens(value) }}</title>
-                    <polygon [attr.points]="polygon(10)" />
-                    <text x="32" y="39" text-anchor="middle">{{ percentileTens(value) }}</text>
-                  </svg>
-                  <svg
-                    viewBox="0 0 64 64"
-                    role="img"
-                    [attr.aria-label]="'D100 : ' + value + ' / ' + (value % 10)"
-                  >
-                    <title>D100 : {{ value }} / {{ value % 10 }}</title>
-                    <polygon [attr.points]="polygon(10)" />
-                    <text x="32" y="39" text-anchor="middle">{{ value % 10 }}</text>
-                  </svg>
-                </div>
-                <span class="percentile">{{ percentile(value) }}</span>
-              } @else {
-                <svg
-                  viewBox="0 0 64 64"
-                  role="img"
-                  [attr.aria-label]="'D' + group.faces + ' : ' + value"
-                >
-                  <title>D{{ group.faces }} : {{ value }}</title>
-                  <polygon [attr.points]="polygon(group.faces)" />
-                  <text x="32" [attr.y]="group.faces === 4 ? 43 : 39" text-anchor="middle">
-                    {{ value }}
-                  </text>
-                </svg>
-              }
+              <dice-face [type]="group.faces" [value]="value" [language]="language()" />
             </li>
           }
         </ol>

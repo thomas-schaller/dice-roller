@@ -1,0 +1,13 @@
+.details {
+  display: none;
+}
+
+@container (min-width: 95px) {
+  .compact:has(+ .details) {
+    display: none;
+  }
+
+  .details {
+    display: inline;
+  }
+}
