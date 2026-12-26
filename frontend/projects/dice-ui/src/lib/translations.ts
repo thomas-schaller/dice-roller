@@ -38,9 +38,7 @@ const errorsEn: Record<DiceErrorCode, string> = {
 };
 export const translations = {
   fr: {
-    applicationName: 'LANCEUR DE DÉS',
-    title: 'À vous de jouer',
-    subtitle: 'Choisissez vos dés, le moteur s’occupe du hasard.',
+    title: 'Lanceur de dés',
     faces: 'Type de dé',
     quantity: 'Nombre de dés',
     modifier: 'Modificateur',
@@ -49,7 +47,6 @@ export const translations = {
     cancel: 'Annuler l’attente',
     skip: 'Passer la présentation',
     total: 'Total',
-    group: 'Groupe',
     empty: 'Votre prochain résultat apparaîtra ici.',
     validation: 'De 1 à 100 dés. Modificateur entier, positif ou négatif.',
     quantityError: 'Choisissez un nombre entier de dés entre 1 et 100.',
@@ -68,9 +65,7 @@ export const translations = {
     errors: errorsFr,
   },
   en: {
-    applicationName: 'DICE ROLLER',
-    title: 'Your next move',
-    subtitle: 'Choose your dice. Let the engine handle chance.',
+    title: 'Dice Roller',
     faces: 'Die type',
     quantity: 'Number of dice',
     modifier: 'Modifier',
@@ -79,7 +74,6 @@ export const translations = {
     cancel: 'Cancel the wait',
     skip: 'Skip presentation',
     total: 'Total',
-    group: 'Group',
     empty: 'Your next result will appear here.',
     validation: 'From 1 to 100 dice. Use a whole-number modifier, positive or negative.',
     quantityError: 'Choose a whole number of dice between 1 and 100.',
