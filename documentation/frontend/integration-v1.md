@@ -5,6 +5,12 @@ et la cohérence des réponses sans remplacer les résultats calculés. Le compo
 V1 expose un seul groupe ; les contrats et transports acceptent de 1 à 20 groupes.
 Le rendu est statique HTML/SVG, sans Three.js ni ressources distantes.
 
+## Démarrage avec Docker Compose
+
+Voir les [commandes de démarrage](../../README.md#démarrage-web-avec-docker-compose)
+pour lancer le backend seul avec Angular local et rechargement à chaud, ou
+le backend et le frontend conteneurisés avec le profil `full`.
+
 ## Démarrage local Web
 
 Depuis `frontend/` :

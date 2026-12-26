@@ -1,5 +1,11 @@
 # Backend Maven
 
+## Démarrage avec Docker Compose
+
+Voir les [commandes de démarrage](../README.md#démarrage-web-avec-docker-compose)
+pour lancer le backend seul avec Angular local et rechargement à chaud, ou
+le backend et le frontend conteneurisés avec le profil `full`.
+
 ## Réacteur
 
 Le POM parent `dice-parent` (0.1.0-SNAPSHOT) cible Java 25 par défaut et UTF-8 ; dice-domain et dice-application surchargent la cible à Java 17. Il déclare les modules suivants :
