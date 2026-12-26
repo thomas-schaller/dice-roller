@@ -14,7 +14,7 @@ Les étapes sont des objectifs, sauf celles explicitement marquées terminées. 
 | 8     | Intégration dans Carnet d'aventure                                                                                 | À faire                                                                                                                       |
 | 9     | Application Android hors connexion, adaptateur natif et APK signé                                                  | APK debug validé sur API 36, y compris après redémarrage en mode avion ; essai API 35 et distribution signée à terminer       |
 | 10    | Refonte Carnet d'aventure / Gestion-personnage, déplacement de la création de personnage et intégration du lanceur | À faire                                                                                                                       |
-| 11    | Sélecteur visuel et animation 2D                                                                                   | Validés, à réaliser (S11–S14)                                                                                                                     |
+| 11    | Sélecteur visuel et animation 2D                                                                                   | S11 validée localement ; fusion en attente ; S12–S14 à réaliser                                                                                                                     |
 | 12    | Animation 3D Three.js et enrichissements                                                                           | Ultérieur ; ADR 3D à étudier                                                                                                |
 
 Dice-app sert de banc de développement et de tests ; déploiement public facultatif. La distribution Maven/npm, JAR, image Docker et APK est mise en place progressivement selon les besoins d'intégration et ADR 0010. La CI frontend distante a réussi sur 8b0097c ; la CI backend/natif, le parcours REST réel distant restent à terminer ; la protection de main est validée. Le minimum Android retenu est Android 15 (API 35) ; l’exécution du prototype a été validée sur API 36, et un essai sur API 35 reste à faire. Les versions frontend, seuils graphiques et signatures non finalisées seront vérifiés lors des étapes correspondantes.
@@ -108,12 +108,12 @@ Terminée le 22 décembre 2026 : ruleset actif, PR obligatoire, CI status requis
 
 ## Évolutions graphiques validées — ADR 0011
 
-Voir [ADR 0011](adr/0011-representation-graphique-animation-2d.md). S10 est terminée ; S11 à S14 restent à réaliser.
+Voir [ADR 0011](adr/0011-representation-graphique-animation-2d.md). S10 est terminée ; S11 est validée localement, fusion en attente ; S12 à S14 restent à réaliser.
 
 | Tâche | Objectif | Dépendances / validation |
 | --- | --- | --- |
 | S10 | Icône Android trois D6 en perspective, Adaptive Icon, monochrome et nom localisé | Terminé ; PR #15 fusionnée, rendu couleur et nom français validés sur appareil |
-| S11 | Représentations SVG mutualisées | Conception validée : sept géométries, SVG01–SVG17 ([ADR 0012](adr/0012-composant-svg-dice-face.md)) ; implémentation et tests à réaliser |
+| S11 | Représentations SVG mutualisées | Implémentée et validée localement : Web, Android hors connexion, SSR et packaging ([ADR 0012](adr/0012-composant-svg-dice-face.md)) ; fusion en attente |
 | S12 | Sélecteur visuel à choix unique | S11 ; tests fonctionnels TCRDD |
 | S13 | Animation 2D, durée initiale 1,5 s configurable | S11, S02 et S09 ; résultat Java inchangé, isolation, annulation et repli |
 | S14 | Tests d'intégration et validation Android | S10–S13 ; Web, Android hors ligne, accessibilité et régressions |
@@ -132,4 +132,13 @@ Prochaine étape graphique : S11, représentations SVG mutualisées des sept typ
 
 Décision validée le 23 décembre 2026, réalisée en TCRDD : D10 de 0 à 9, D100 de 0 à 99 ; autres dés inchangés. Le D100 00 et 0 vaut zéro. Voir ADR 0009 et 0011. Les dix décisions SVG01 à SVG10 sont validées ; le contrat public précis reste à concevoir.
 
-Ordre de réalisation : domaine Java et tests de bornes, application et REST/OpenAPI, contrats et validations TypeScript, affichage existant et tests d'intégration HTTP/Capacitor. Vérifier zéro valide pour D10/D100, rejet de 10/100 respectivement, rejet de zéro pour les autres dés, totaux et modificateurs, cohérence Web/Android. Coordonner les versions car la sémantique du contrat change. Code et OpenAPI actualisés. Le 24 décembre 2026, le développeur confirme les tests Maven, Vitest, Playwright simulé et réel, les trois tests instrumentés Android API 36 via ADB sans attribution automatique des permissions, la validation manuelle avec et sans mode avion et les contrôles typecheck, lint, format et architecture. PR #17 fusionnée dans main ; résultat CI non vérifié indépendamment ici. S11 : conception validée, implémentation et tests à réaliser.
+Ordre de réalisation : domaine Java et tests de bornes, application et REST/OpenAPI, contrats et validations TypeScript, affichage existant et tests d'intégration HTTP/Capacitor. Vérifier zéro valide pour D10/D100, rejet de 10/100 respectivement, rejet de zéro pour les autres dés, totaux et modificateurs, cohérence Web/Android. Coordonner les versions car la sémantique du contrat change. Code et OpenAPI actualisés. Le 24 décembre 2026, le développeur confirme les tests Maven, Vitest, Playwright simulé et réel, les trois tests instrumentés Android API 36 via ADB sans attribution automatique des permissions, la validation manuelle avec et sans mode avion et les contrôles typecheck, lint, format et architecture. PR #17 fusionnée dans main ; résultat CI non vérifié indépendamment ici. S11 : implémentation et validation locale terminées le 26 décembre 2026 ; fusion en attente.
+
+## S11 — Représentations SVG mutualisées — 26 décembre 2026
+
+DiceFace est exporté par dice-ui et intégré dans DiceRoller. Les sept types,
+le D4 responsive, les thèmes, les traductions et les contrôles qualité sont
+validés localement. Le développeur confirme Playwright, les 17 contrôles
+manuels Android hors connexion, les tests instrumentés et le packaging avec
+rendu SSR. La prochaine étape fonctionnelle est S12 après fusion de S11.
+La CI distante et la fusion restent à confirmer.
