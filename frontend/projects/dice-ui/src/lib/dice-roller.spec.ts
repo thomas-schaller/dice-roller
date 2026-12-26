@@ -191,8 +191,8 @@ describe('Lanceur réutilisable', () => {
       `Dé à 100 faces : ${value}`,
     );
     expect(element.querySelectorAll('svg')).toHaveLength(2);
-    const displayedValues = Array.from(element.querySelectorAll('dice-face svg text')).map(
-      (text) => text.textContent?.trim(),
+    const displayedValues = Array.from(element.querySelectorAll('dice-face svg text')).map((text) =>
+      text.textContent?.trim(),
     );
     expect(displayedValues).toEqual(label.split(' · '));
   });
