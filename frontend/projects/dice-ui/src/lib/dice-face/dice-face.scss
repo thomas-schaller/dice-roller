@@ -1,0 +1,10 @@
+:host {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+:host(.percentile) {
+  aspect-ratio: 2;
+}

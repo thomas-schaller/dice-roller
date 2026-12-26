@@ -23,17 +23,17 @@ import {
   normalizeDiceError,
   isDiceType,
   validateRollRequest,
-  type DiceType,
   type RollRequest,
   type RollResult,
 } from '@thomas-schaller/dice-contracts';
 import { translations, type DiceLanguage } from './translations';
+import { DiceFace } from './dice-face/dice-face';
 const DEFAULT_REQUEST = createRollRequest({ groups: [{ faces: 6, quantity: 1, modifier: 0 }] });
 @Component({
   host: { '[attr.lang]': 'language()' },
   selector: 'dice-roller',
   standalone: true,
-  imports: [FormField],
+  imports: [FormField, DiceFace],
   providers: [provideDiceRollerInstance()],
   templateUrl: './dice-roller.html',
   styleUrl: './dice-roller.scss',
@@ -151,20 +151,6 @@ export class DiceRoller implements OnDestroy {
   }
   message(error: DiceError): string {
     return this.copy().errors[error.code];
-  }
-  polygon(faces: DiceType): string {
-    if (faces === 4) return '32,4 60,58 4,58';
-    if (faces === 8) return '32,3 61,32 32,61 3,32';
-    if (faces === 10 || faces === 100) return '32,3 60,24 49,58 15,58 4,24';
-    if (faces === 12) return '16,5 48,5 62,32 48,59 16,59 2,32';
-    if (faces === 20) return '32,3 60,18 60,46 32,61 4,46 4,18';
-    return '6,6 58,6 58,58 6,58';
-  }
-  percentileTens(value: number): string {
-    return String(Math.floor(value / 10) * 10).padStart(2, '0');
-  }
-  percentile(value: number): string {
-    return `${this.percentileTens(value)} · ${value % 10}`;
   }
   ngOnDestroy(): void {
     this.destroyed = true;

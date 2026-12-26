@@ -1,0 +1,23 @@
+@switch (type()) {
+  @case (4) {
+    <dice-d4-face [value]="displayValue()" />
+  }
+  @case (6) {
+    <dice-d6-face [value]="displayValue()" [displayMode]="d6DisplayMode()" />
+  }
+  @case (8) {
+    <dice-d8-face [value]="displayValue()" />
+  }
+  @case (10) {
+    <dice-d10-face [value]="displayValue()" />
+  }
+  @case (12) {
+    <dice-d12-face [value]="displayValue()" />
+  }
+  @case (20) {
+    <dice-d20-face [value]="displayValue()" />
+  }
+  @case (100) {
+    <dice-d100-face [value]="displayValue()" />
+  }
+}

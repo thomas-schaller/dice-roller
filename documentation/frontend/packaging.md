@@ -90,3 +90,12 @@ lors des mises à jour ; aucune surcharge de version n’est introduite sans ess
 - [Création de bibliothèques Angular](https://angular.dev/tools/libraries/creating-libraries)
 - [Protocole workspace pnpm](https://pnpm.io/workspaces)
 - [Répertoire de publication et liens pnpm](https://pnpm.io/package_json#publishconfigdirectory)
+
+## Validation SSR de S11 — 26 décembre 2026
+
+`pnpm verify:packages` vérifie également le rendu serveur du package compilé
+DiceFace dans le consommateur indépendant, avec `renderApplication` et
+`@angular/platform-server`. Le test couvre les sept types, les points du D6,
+les deux SVG du D100, une valeur invalide, les libellés FR/EN et le mode
+décoratif. Le développeur confirme le succès local. La dépendance serveur
+reste limitée au consommateur temporaire ; les deux hôtes restent CSR.
