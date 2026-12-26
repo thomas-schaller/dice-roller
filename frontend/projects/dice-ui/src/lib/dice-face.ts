@@ -17,6 +17,9 @@ export class DiceFace {
   protected readonly isInvalidValue = computed(() => {
     const value = this.value();
 
-    return value !== undefined && value < DICE_BOUNDS[this.type()].minValue;
+    return (
+      value !== undefined &&
+      (value < DICE_BOUNDS[this.type()].minValue || value > DICE_BOUNDS[this.type()].maxValue)
+    );
   });
 }
