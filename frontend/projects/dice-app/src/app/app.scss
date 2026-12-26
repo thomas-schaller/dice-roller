@@ -15,7 +15,7 @@
 .topbar {
   max-width: 1200px;
   margin: auto;
-  min-height: 6rem;
+  min-height: 4rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -34,8 +34,11 @@
   gap: 0.65rem;
 }
 
-.brand span {
-  font-size: 2rem;
+.brand img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  object-fit: cover;
 }
 
 nav {
@@ -61,66 +64,9 @@ button:focus-visible {
 }
 
 main {
-  max-width: 1100px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  align-items: start;
-  gap: clamp(2rem, 6vw, 6rem);
-  padding: clamp(3rem, 9vw, 7rem) 0;
-}
-
-.intro {
-  padding-top: 1.5rem;
-}
-
-.kicker {
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
-  font-weight: 700;
-  color: #48634f;
-}
-
-h1 {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(2.5rem, 5vw, 4.7rem);
-  line-height: 1.08;
-  letter-spacing: -0.065em;
-  margin: 2rem 0;
-}
-
-.intro > p:not(.kicker) {
-  color: #53665e;
-  font-size: 1rem;
-  line-height: 1.8;
-  max-width: 23rem;
-}
-
-.transport {
-  font-size: 0.7rem;
-  color: #48634f;
-  margin-top: 2.5rem;
-  line-height: 1.6;
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-}
-
-.transport span {
-  font-size: 0.5rem;
-}
-
-footer {
-  max-width: 1200px;
+  max-width: 42rem;
   margin: auto;
   padding: 1.5rem 0;
-  border-top: 1px solid #d6dace;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.7rem;
-  color: #53665e;
 }
 
 .dark {
@@ -142,42 +88,13 @@ footer {
   --dice-selection: #f4c47f;
 }
 
-.dark :is(.kicker, .transport, .intro > p:not(.kicker), footer) {
-  color: #bdcbbf;
-}
-
-.dark :is(.topbar, footer) {
+.dark .topbar {
   border-color: #49624f;
-}
-
-@media (width <= 800px) {
-  main {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    padding: 2rem 0;
-  }
-
-  .intro {
-    padding: 0;
-  }
-
-  h1 {
-    max-width: 38rem;
-    margin: 1rem 0;
-  }
-
-  .transport {
-    margin-top: 1rem;
-  }
 }
 
 @media (width <= 420px) {
   .topbar {
     flex-wrap: wrap;
-    padding: 1rem 0;
-  }
-
-  footer {
-    flex-direction: column;
+    padding: 0.75rem 0;
   }
 }
