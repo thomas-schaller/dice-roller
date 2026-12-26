@@ -14,12 +14,11 @@ export class DiceFace {
   readonly type = input.required<DiceType>();
   readonly value = input<number>();
   readonly d6DisplayMode = input<D6DisplayMode>('pips');
+
   protected readonly isInvalidValue = computed(() => {
     const value = this.value();
+    const { minValue, maxValue } = DICE_BOUNDS[this.type()];
 
-    return (
-      value !== undefined &&
-      (value < DICE_BOUNDS[this.type()].minValue || value > DICE_BOUNDS[this.type()].maxValue)
-    );
+    return value !== undefined && (value < minValue || value > maxValue);
   });
 }
