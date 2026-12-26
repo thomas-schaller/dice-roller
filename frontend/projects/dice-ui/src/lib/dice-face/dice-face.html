@@ -2,6 +2,9 @@
   @case (8) {
     <dice-d8-face [value]="displayValue()" />
   }
+  @case (12) {
+    <dice-d12-face [value]="displayValue()" />
+  }
   @default {
     @for (face of faces(); track $index) {
       <svg [class.dice-face-error]="isInvalidValue()" [attr.viewBox]="viewBox()" aria-hidden="true">
@@ -44,35 +47,6 @@
             }
           }
 
-          @case (12) {
-            <g>
-              <polygon
-                points="80,30 80,7 122.908,20.942 149.427,57.442 127.553,64.549"
-                fill-opacity=".09"
-              />
-              <polygon
-                points="127.553,64.549 149.427,57.442 149.427,102.558 122.908,139.058 109.389,120.451"
-                fill-opacity=".09"
-              />
-              <polygon
-                points="109.389,120.451 122.908,139.058 80,153 37.092,139.058 50.611,120.451"
-                fill-opacity=".09"
-              />
-              <polygon
-                points="50.611,120.451 37.092,139.058 10.573,102.558 10.573,57.442 32.447,64.549"
-                fill-opacity=".09"
-              />
-              <polygon
-                points="32.447,64.549 10.573,57.442 37.092,20.942 80,7 80,30"
-                fill-opacity=".09"
-              />
-              <polygon
-                points="80,30 127.553,64.549 109.389,120.451 50.611,120.451 32.447,64.549"
-                fill-opacity=".23"
-              />
-            </g>
-            <text x="80" y="80" dominant-baseline="central" font-size="50">{{ face }}</text>
-          }
           @case (20) {
             <g>
               <path d="M80 5 L15 42 L80 34 Z M80 5 L145 42 L80 34 Z" fill-opacity=".09" />
