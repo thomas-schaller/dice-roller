@@ -213,6 +213,51 @@ describe('SVG dice', () => {
     expect(host.querySelector('[role]')).toBeNull();
   });
 
+  it('distinguishes a missing D10 value from zero and restores the missing value', () => {
+    const { fixture, host, digits } = render(10);
+    expect(digits()).toEqual(['10']);
+    expect(host.getAttribute('aria-label')).toBe('Dé à 10 faces');
+
+    fixture.componentRef.setInput('value', 0);
+    fixture.detectChanges();
+    expect(digits()).toEqual(['0']);
+    expect(host.getAttribute('aria-label')).toBe('Dé à 10 faces : 0');
+
+    fixture.componentRef.setInput('value', undefined);
+    fixture.detectChanges();
+    expect(digits()).toEqual(['10']);
+    expect(host.getAttribute('aria-label')).toBe('Dé à 10 faces');
+  });
+
+  it('revalidates the current value when the die type changes', () => {
+    const { fixture, host, digits } = render(8, 8);
+    expect(digits()).toEqual(['8']);
+
+    fixture.componentRef.setInput('type', 6);
+    fixture.detectChanges();
+    expect(digits()).toEqual(['?']);
+    expect(host.getAttribute('aria-label')).toBe('Dé à 6 faces : valeur invalide');
+
+    fixture.componentRef.setInput('type', 10);
+    fixture.detectChanges();
+    expect(digits()).toEqual(['8']);
+    expect(host.querySelector('.dice-face-error')).toBeNull();
+  });
+
+  it('restores accessibility when decorative mode is disabled', () => {
+    const { fixture, host } = render(100, 0);
+    fixture.componentRef.setInput('language', 'en');
+    fixture.componentRef.setInput('decorative', true);
+    fixture.detectChanges();
+    expect(host.getAttribute('aria-hidden')).toBe('true');
+
+    fixture.componentRef.setInput('decorative', false);
+    fixture.detectChanges();
+    expect(host.hasAttribute('aria-hidden')).toBe(false);
+    expect(host.getAttribute('role')).toBe('img');
+    expect(host.getAttribute('aria-label')).toBe('Percentile die: 0');
+  });
+
   it('updates the accessible name and hides decorative dice independently', () => {
     const { fixture, host } = render(8);
     const other = render(6, 2);
