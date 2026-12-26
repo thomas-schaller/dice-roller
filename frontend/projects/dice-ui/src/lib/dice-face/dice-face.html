@@ -2,6 +2,9 @@
   @case (4) {
     <dice-d4-face [value]="displayValue()" />
   }
+  @case (6) {
+    <dice-d6-face [value]="displayValue()" [displayMode]="d6DisplayMode()" />
+  }
   @case (8) {
     <dice-d8-face [value]="displayValue()" />
   }
@@ -16,36 +19,5 @@
   }
   @case (100) {
     <dice-d100-face [value]="displayValue()" />
-  }
-  @default {
-    @let face = displayValue() ?? type();
-    <svg [class.dice-face-error]="isInvalidValue()" [attr.viewBox]="viewBox()" aria-hidden="true">
-      @switch (type()) {
-        @case (6) {
-          <rect x="8" y="8" width="124" height="124" rx="22" fill-opacity=".13" />
-          @if (isInvalidValue() || value() === undefined || d6DisplayMode() === 'numeric') {
-            <text x="70" y="70" dominant-baseline="central" font-size="64">
-              {{ face }}
-            </text>
-          } @else {
-            @if (value()! % 2 === 1) {
-              <circle cx="70" cy="70" r="10" />
-            }
-            @if (value()! >= 2) {
-              <circle cx="38" cy="38" r="10" />
-              <circle cx="102" cy="102" r="10" />
-            }
-            @if (value()! >= 4) {
-              <circle cx="38" cy="102" r="10" />
-              <circle cx="102" cy="38" r="10" />
-            }
-            @if (value()! === 6) {
-              <circle cx="38" cy="70" r="10" />
-              <circle cx="102" cy="70" r="10" />
-            }
-          }
-        }
-      }
-    </svg>
   }
 }

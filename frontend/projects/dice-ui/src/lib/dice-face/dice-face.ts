@@ -9,6 +9,7 @@ import { D20Face } from './faces/d20/d20-face';
 import { D10Face } from './faces/d10/d10-face';
 import { D100Face } from './faces/d100/d100-face';
 import { D4Face } from './faces/d4/d4-face';
+import { D6Face, type D6DisplayMode } from './faces/d6/d6-face';
 
 const englishNames: Record<DiceType, string> = {
   4: 'Four-sided die',
@@ -20,17 +21,7 @@ const englishNames: Record<DiceType, string> = {
   100: 'Percentile die',
 };
 
-const viewBoxes: Record<DiceType, string> = {
-  4: '0 0 140 140',
-  6: '0 0 140 140',
-  8: '-8 0 156 150',
-  10: '0 0 140 165',
-  12: '0 0 160 160',
-  20: '0 0 160 160',
-  100: '0 0 140 165',
-};
-
-export type D6DisplayMode = 'pips' | 'numeric';
+export type { D6DisplayMode } from './faces/d6/d6-face';
 
 @Component({
   selector: 'dice-face',
@@ -40,7 +31,7 @@ export type D6DisplayMode = 'pips' | 'numeric';
     '[attr.aria-label]': 'decorative() ? null : label()',
     '[class.percentile]': 'type() === 100',
   },
-  imports: [D8Face, D12Face, D20Face, D10Face, D100Face, D4Face],
+  imports: [D8Face, D12Face, D20Face, D10Face, D100Face, D4Face, D6Face],
   standalone: true,
   templateUrl: './dice-face.html',
   styleUrl: './dice-face.scss',
@@ -66,7 +57,6 @@ export class DiceFace {
   readonly language = input<DiceLanguage>('fr');
   readonly decorative = input(false);
 
-  protected readonly viewBox = computed(() => viewBoxes[this.type()]);
   protected readonly label = computed(() => {
     const french = this.language() === 'fr';
     const name = french ? `Dé à ${this.type()} faces` : englishNames[this.type()];
