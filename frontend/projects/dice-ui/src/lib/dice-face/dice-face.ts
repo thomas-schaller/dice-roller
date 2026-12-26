@@ -8,6 +8,7 @@ import { D12Face } from './faces/d12/d12-face';
 import { D20Face } from './faces/d20/d20-face';
 import { D10Face } from './faces/d10/d10-face';
 import { D100Face } from './faces/d100/d100-face';
+import { D4Face } from './faces/d4/d4-face';
 
 const englishNames: Record<DiceType, string> = {
   4: 'Four-sided die',
@@ -39,7 +40,7 @@ export type D6DisplayMode = 'pips' | 'numeric';
     '[attr.aria-label]': 'decorative() ? null : label()',
     '[class.percentile]': 'type() === 100',
   },
-  imports: [D8Face, D12Face, D20Face, D10Face, D100Face],
+  imports: [D8Face, D12Face, D20Face, D10Face, D100Face, D4Face],
   standalone: true,
   templateUrl: './dice-face.html',
   styleUrl: './dice-face.scss',
@@ -72,17 +73,5 @@ export class DiceFace {
     if (this.value() === undefined) return name;
     const error = french ? 'valeur invalide' : 'invalid value';
     return name + (french ? ' : ' : ': ') + (this.isInvalidValue() ? error : this.value());
-  });
-
-  protected readonly secondaryDigits = computed(() => {
-    const value = this.value();
-    if (this.type() !== 4 || value === undefined || this.isInvalidValue()) return null;
-    // Right and left vertices, indexed by the top result.
-    return [
-      [3, 2],
-      [4, 1],
-      [1, 4],
-      [2, 3],
-    ][value - 1];
   });
 }

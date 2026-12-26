@@ -39,17 +39,3 @@ path {
     stroke: var(--dice-face-error-stroke, #a32626);
   }
 }
-
-.details {
-  display: none;
-}
-
-@container (min-width: 95px) {
-  .compact:has(+ .details) {
-    display: none;
-  }
-
-  .details {
-    display: inline;
-  }
-}
