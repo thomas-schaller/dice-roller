@@ -1,11 +1,55 @@
+:host {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+:host(.percentile) {
+  aspect-ratio: 2;
+}
+
+svg {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  fill: var(--dice-face-ink, #334155);
+  font-family: var(--dice-face-font-family, inherit);
+  font-weight: var(--dice-face-font-weight, 500);
+  text-anchor: middle;
+}
+
+rect,
+polygon,
+path {
+  fill: var(--dice-face-fill, #6486b5);
+  stroke: var(--dice-face-stroke, #334155);
+  stroke-width: var(--dice-face-stroke-width, 1.5);
+  stroke-linejoin: round;
+}
+
 .dice-face-error {
-  rect {
+  fill: var(--dice-face-error-ink, #7f1d1d);
+
+  rect,
+  polygon,
+  path {
     fill: var(--dice-face-error-fill, #fee2e2);
     fill-opacity: 1;
     stroke: var(--dice-face-error-stroke, #a32626);
   }
+}
 
-  text {
-    fill: var(--dice-face-error-ink, #7f1d1d);
+.details {
+  display: none;
+}
+
+@container (min-width: 95px) {
+  .compact:has(+ .details) {
+    display: none;
+  }
+
+  .details {
+    display: inline;
   }
 }

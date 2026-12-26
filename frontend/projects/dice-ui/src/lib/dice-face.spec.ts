@@ -144,3 +144,91 @@ describe('DiceFace', () => {
     });
   });
 });
+
+describe('SVG dice', () => {
+  function render(type: number, value?: number) {
+    const fixture = TestBed.createComponent(DiceFace);
+    fixture.componentRef.setInput('type', type);
+    fixture.componentRef.setInput('value', value);
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    const digits = () =>
+      Array.from(host.querySelectorAll('text'), (node) => node.textContent?.trim());
+    return { fixture, host, digits };
+  }
+
+  it.each([
+    [4, 1, 4, '0 0 140 140', 'polygon', 1],
+    [8, 1, 8, '-8 0 156 150', 'path', 3],
+    [10, 0, 9, '0 0 140 165', 'path', 3],
+    [12, 1, 12, '0 0 160 160', 'polygon', 6],
+    [20, 1, 20, '0 0 160 160', 'path', 6],
+    [100, 0, 99, '0 0 140 165', 'path', 6],
+  ] as const)(
+    'renders D%i geometry and validates its range',
+    (type, min, max, box, shape, count) => {
+      const { fixture, host, digits } = render(type);
+      expect(host.querySelector('svg')?.getAttribute('viewBox')).toBe(box);
+      expect(host.querySelectorAll(shape)).toHaveLength(count);
+      expect(digits()).toEqual(type === 100 ? ['10', '0'] : [String(type)]);
+      for (const value of [min - 1, max + 1, 1.5, NaN, Infinity, -Infinity]) {
+        fixture.componentRef.setInput('value', value);
+        fixture.detectChanges();
+        expect(digits()).toEqual(type === 100 ? ['?', '?'] : ['?']);
+        expect(host.querySelector('.dice-face-error')).not.toBeNull();
+      }
+      for (const value of [min, max]) {
+        fixture.componentRef.setInput('value', value);
+        fixture.detectChanges();
+        expect(host.querySelector('.dice-face-error')).toBeNull();
+        expect(host.querySelector('circle')).toBeNull();
+        if (type !== 100) expect(digits()[0]).toBe(String(value));
+      }
+    },
+  );
+
+  it.each([
+    [1, 3, 2],
+    [2, 4, 1],
+    [3, 1, 4],
+    [4, 2, 3],
+  ])('places D4 result %i above its secondary digits', (top, right, left) => {
+    const { host, digits } = render(4, top);
+    expect(digits()).toEqual([top, top, right, left].map(String));
+    expect(host.getAttribute('aria-label')).toBe('Dé à 4 faces : ' + top);
+  });
+
+  it.each([
+    [0, '00', '0'],
+    [3, '00', '3'],
+    [10, '10', '0'],
+    [42, '40', '2'],
+    [99, '90', '9'],
+  ] as const)('splits percentile %i into two D10s', (value, tens, units) => {
+    const { host, digits } = render(100, value);
+    expect(host.querySelectorAll('svg')).toHaveLength(2);
+    expect(digits()).toEqual([tens, units]);
+    expect(host.getAttribute('role')).toBe('img');
+    expect(host.getAttribute('aria-label')).toBe('Dé à 100 faces : ' + value);
+    expect(host.querySelector('[role]')).toBeNull();
+  });
+
+  it('updates the accessible name and hides decorative dice independently', () => {
+    const { fixture, host } = render(8);
+    const other = render(6, 2);
+    expect(host.getAttribute('aria-label')).toBe('Dé à 8 faces');
+    fixture.componentRef.setInput('language', 'en');
+    fixture.componentRef.setInput('value', 9);
+    fixture.detectChanges();
+    expect(host.getAttribute('aria-label')).toBe('Eight-sided die: invalid value');
+    fixture.componentRef.setInput('type', 100);
+    fixture.detectChanges();
+    expect(host.getAttribute('aria-label')).toBe('Percentile die: 9');
+    fixture.componentRef.setInput('decorative', true);
+    fixture.detectChanges();
+    expect(host.getAttribute('aria-hidden')).toBe('true');
+    expect(host.hasAttribute('aria-label')).toBe(false);
+    expect(host.hasAttribute('role')).toBe(false);
+    expect(other.host.getAttribute('aria-label')).toBe('Dé à 6 faces : 2');
+  });
+});
