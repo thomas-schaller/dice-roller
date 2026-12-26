@@ -1,6 +1,6 @@
 # ADR 0012 — Composant SVG DiceFace
 
-- Statut : accepté ; implémentation à réaliser.
+- Statut : accepté ; implémenté et validé localement le 26 décembre 2026 ; fusion en attente.
 - Date : 2026-12-24
 - Références : ADR 0004, 0005, 0006, 0007, 0009, 0011.
 
@@ -59,8 +59,17 @@ Mode informatif : rôle img et libellé traduit, par exemple « Dé à 8 faces :
 
 ## Vérification prévue
 
-TDD/TCRDD : tests fonctionnels et implémentation par le développeur, tests techniques/défensifs et intégration selon la répartition habituelle. Couvrir les sept types, absence et zéro, bornes explicites, fractions/NaN/Infinity, retour à une valeur valide, D6 points/chiffres, D100 dizaines/unités, D4 compact/détaillé à 94/95 px et redimensionnement, libellés FR/EN, mode décoratif, isolation des instances, thèmes et compatibilité SSR. Les tests de dimensions CSS nécessitent un navigateur réel. Aucun test ni code Angular réalisé par cet ADR.
+TDD/TCRDD : tests fonctionnels et implémentation par le développeur, tests techniques/défensifs et intégration selon la répartition habituelle. Couvrir les sept types, absence et zéro, bornes explicites, fractions/NaN/Infinity, retour à une valeur valide, D6 points/chiffres, D100 dizaines/unités, D4 compact/détaillé à 94/95 px et redimensionnement, libellés FR/EN, mode décoratif, isolation des instances, thèmes et compatibilité SSR. Les tests de dimensions CSS nécessitent un navigateur réel. Les contrôles ont été réalisés sur la branche S11 ; voir le bilan ci-dessous.
 
 ## Conséquences
 
-Pas de nouveau module ni dépendance externe. S12 et S13 réutiliseront DiceFace ; les décisions de sélection et d'animation restent dans ADR 0011. La conception est terminée, S11 reste à implémenter et vérifier.
+Pas de nouveau module ni dépendance externe. S12 et S13 réutiliseront DiceFace ; les décisions de sélection et d'animation restent dans ADR 0011. La conception, l'implémentation et la validation locale de S11 sont terminées. La fusion reste soumise à la PR et à la CI.
+
+## Bilan de validation — 26 décembre 2026
+
+Le développeur confirme le succès de `pnpm check`, des parcours Playwright,
+du rendu D4 à 94/95 px, des contrôles visuels Web, des 17 contrôles manuels
+Android hors connexion et des tests instrumentés Android. Le contrôle
+`pnpm verify:packages` réussit également avec le rendu SSR du package compilé
+via `renderApplication` dans un consommateur indépendant. Les applications
+restent CSR. La CI distante et la fusion ne sont pas encore confirmées.
