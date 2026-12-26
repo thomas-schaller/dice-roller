@@ -170,27 +170,15 @@ fieldset:disabled {
   text-align: center;
 }
 
-svg {
-  display: block;
-  width: 100%;
-  overflow: visible;
+dice-face {
+  --dice-face-fill: var(--dice-die-surface, #fff);
+  --dice-face-stroke: var(--dice-primary, #256347);
+  --dice-face-ink: var(--dice-die-text, #182824);
 }
 
-polygon {
-  fill: var(--dice-die-surface, #fff);
-  stroke: var(--dice-primary, #256347);
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
-text {
-  fill: var(--dice-die-text, #182824);
-  font-size: 1.3rem;
-  font-weight: 750;
-}
-
-.percentile {
-  font-size: 0.7rem;
+.dice-values li:has(dice-face.percentile) {
+  grid-column: span 2;
+  max-width: 10rem;
 }
 
 .total {
@@ -247,11 +235,3 @@ text {
   }
 }
 
-.percentile-dice {
-  display: flex;
-  gap: 0.15rem;
-}
-
-.percentile-dice svg {
-  width: calc(50% - 0.075rem);
-}
