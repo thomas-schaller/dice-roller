@@ -177,3 +177,19 @@ test('sélectionne au clavier et conserve le choix en anglais et en thème sombr
   await expect(eight).not.toBeChecked();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('affiche uniquement le bandeau et le lanceur avec leur icône locale', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.brand')).toHaveText('Lanceur de dés');
+  await expect(page.locator('.intro, footer, dice-roller header')).toHaveCount(0);
+  const icon = page.locator('.brand img');
+  await expect(icon).toBeVisible();
+  expect(
+    await icon.evaluate((element) => (element as HTMLImageElement).naturalWidth),
+  ).toBeGreaterThan(0);
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', 'dice_launcher_art.png');
+  await page.route('**/api/v1/rolls', (route) => route.fulfill({ json: response }));
+  await page.getByRole('button', { name: 'Lancer les dés' }).click();
+  await expect(page.getByTestId('roll-total')).toHaveText('4');
+  await expect(page.locator('.result-heading')).not.toContainText('Groupe');
+});
