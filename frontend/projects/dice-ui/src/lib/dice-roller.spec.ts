@@ -44,8 +44,10 @@ describe('Lanceur réutilisable', () => {
     expect(rolled).toHaveBeenCalledTimes(1);
     expect(Object.isFrozen(rolled.mock.calls[0]?.[0])).toBe(true);
     expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('4');
-    expect(element.querySelector('dice-face')?.getAttribute('aria-label')).toBe('Dé à 6 faces : 4');
-    expect(element.querySelectorAll('dice-face svg circle')).toHaveLength(4);
+    expect(element.querySelector('.result dice-face')?.getAttribute('aria-label')).toBe(
+      'Dé à 6 faces : 4',
+    );
+    expect(element.querySelectorAll('.result dice-face svg circle')).toHaveLength(4);
   });
   it.each([
     { editable: true, autoRoll: false, calls: 0 },
@@ -150,6 +152,7 @@ describe('Lanceur réutilisable', () => {
     component.rolled.subscribe(rolled);
     const operation = component.start();
     fixture.detectChanges();
+    expect(element.querySelectorAll('input[type="radio"]:disabled')).toHaveLength(7);
     expect(element.querySelector('.result')?.getAttribute('aria-busy')).toBe('true');
     expect(element.querySelector('[role="status"]')?.closest('[aria-busy="true"]')).toBeNull();
     component.cancel();
@@ -187,12 +190,12 @@ describe('Lanceur réutilisable', () => {
     });
     await component.start();
     fixture.detectChanges();
-    expect(element.querySelector('dice-face')?.getAttribute('aria-label')).toBe(
+    expect(element.querySelector('.result dice-face')?.getAttribute('aria-label')).toBe(
       `Dé à 100 faces : ${value}`,
     );
-    expect(element.querySelectorAll('svg')).toHaveLength(2);
-    const displayedValues = Array.from(element.querySelectorAll('dice-face svg text')).map((text) =>
-      text.textContent?.trim(),
+    expect(element.querySelectorAll('.result svg')).toHaveLength(2);
+    const displayedValues = Array.from(element.querySelectorAll('.result dice-face svg text')).map(
+      (text) => text.textContent?.trim(),
     );
     expect(displayedValues).toEqual(label.split(' · '));
   });
@@ -236,5 +239,37 @@ it('crée deux instances dont les services et identifiants sont indépendants', 
   const elements = (fixture.nativeElement as HTMLElement).querySelectorAll('dice-roller');
   const inputs = (fixture.nativeElement as HTMLElement).querySelectorAll('input');
   expect(elements.length).toBe(2);
+  elements[0]?.querySelector<HTMLInputElement>('input[value="12"]')?.click();
+  fixture.detectChanges();
+  expect(elements[0]?.querySelector('input[value="12"]:checked')).not.toBeNull();
+  expect(elements[1]?.querySelector('input[value="6"]:checked')).not.toBeNull();
   expect(new Set(Array.from(inputs, (input) => input.id)).size).toBe(inputs.length);
+});
+
+describe('Sélecteur visuel', () => {
+  it('propose les sept types sans lancer et conserve un seul choix', async () => {
+    const { element, component, fixture } = await render();
+    const radios = element.querySelectorAll<HTMLInputElement>('input[type=radio]');
+    expect(Array.from(radios, (r) => r.value)).toEqual(['4', '6', '8', '10', '12', '20', '100']);
+    expect(element.querySelectorAll('label dice-face[aria-hidden=true]')).toHaveLength(7);
+    expect(radios[1]?.checked).toBe(true);
+    for (const radio of radios) {
+      radio.click();
+      fixture.detectChanges();
+      expect(component.form.faces().value()).toBe(radio.value);
+      expect(element.querySelectorAll('input:checked')).toHaveLength(1);
+    }
+    expect(roll).not.toHaveBeenCalled();
+    component.reset();
+    fixture.detectChanges();
+    expect(radios[1]?.checked).toBe(true);
+  });
+  it('respecte le dé imposé en lecture seule', async () => {
+    const { element } = await render({
+      editable: false,
+      request: { groups: [{ faces: 20, quantity: 1, modifier: 0 }] },
+    });
+    expect(element.querySelectorAll('input[type=radio]:disabled')).toHaveLength(7);
+    expect(element.querySelector('input[value="20"]:checked')).not.toBeNull();
+  });
 });

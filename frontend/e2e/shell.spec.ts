@@ -79,11 +79,11 @@ for (const [faces, value] of [
       });
     });
     await page.goto('/');
-    await page.getByLabel('Type de dé').selectOption({ label: `D${faces}` });
+    await page.getByRole('radio', { name: `D${faces}`, exact: true }).check();
     await page.getByRole('button', { name: 'Lancer les dés' }).click();
     await expect(page.getByTestId('roll-total')).toHaveText(String(value));
     if (faces === 100) {
-      await expect(page.locator('dice-face svg text')).toHaveText(
+      await expect(page.locator('.result dice-face svg text')).toHaveText(
         value === 0 ? ['00', '0'] : ['90', '9'],
       );
     } else {
@@ -102,7 +102,7 @@ for (const faces of [10, 100] as const) {
       }),
     );
     await page.goto('/');
-    await page.getByLabel('Type de dé').selectOption({ label: `D${faces}` });
+    await page.getByRole('radio', { name: `D${faces}`, exact: true }).check();
     await page.getByRole('button', { name: 'Lancer les dés' }).click();
     await expect(page.getByRole('alert')).toBeVisible();
     await expect(page.getByTestId('roll-total')).toHaveCount(0);
@@ -117,9 +117,9 @@ test('affiche le D4 détaillé à partir de 95 px et compact en dessous', async 
     }),
   );
   await page.goto('/');
-  await page.getByLabel('Type de dé').selectOption({ label: 'D4' });
+  await page.getByRole('radio', { name: 'D4', exact: true }).check();
   await page.getByRole('button', { name: 'Lancer les dés' }).click();
-  const face = page.locator('dice-face');
+  const face = page.locator('.result dice-face');
   await expect(face.locator('.details')).toBeVisible();
   await expect(face.locator('.compact')).toBeHidden();
   const desktopWidth = await face.evaluate((element) => element.clientWidth);
@@ -144,12 +144,36 @@ test('trace les arêtes du D8 indépendamment des remplissages', async ({ page }
     }),
   );
   await page.goto('/');
-  await page.getByLabel('Type de dé').selectOption({ label: 'D8' });
+  await page.getByRole('radio', { name: 'D8', exact: true }).check();
   await page.getByRole('button', { name: 'Lancer les dés' }).click();
-  const face = page.locator('dice-d8-face');
+  const face = page.locator('.result dice-d8-face');
   await expect(face.locator('.edges')).toHaveCSS('fill', 'none');
   await expect(face.locator('.edges')).not.toHaveCSS('stroke', 'none');
   await expect(face.locator('.facets path')).toHaveCount(3);
   for (const facet of await face.locator('.facets path').all())
     await expect(facet).toHaveCSS('stroke', 'none');
+});
+
+test('sélectionne au clavier et conserve le choix en anglais et en thème sombre', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const group = page.getByRole('radiogroup', { name: 'Type de dé' });
+  await expect(group.getByRole('radio')).toHaveCount(7);
+  const six = group.getByRole('radio', { name: 'D6' });
+  await expect(six).toBeChecked();
+  await six.focus();
+  await page.keyboard.press('ArrowRight');
+  const eight = page.getByRole('radio', { name: 'D8' });
+  await expect(eight).toBeFocused();
+  await expect(eight).toBeChecked();
+  await expect(eight.locator('..')).toHaveCSS('outline-style', 'solid');
+  await page.getByRole('button', { name: 'Passer en anglais' }).click();
+  await page.getByRole('button', { name: 'Dark theme' }).click();
+  await expect(page.getByRole('radiogroup', { name: 'Die type' })).toBeVisible();
+  await expect(eight).toBeChecked();
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.getByRole('radio', { name: 'D100' }).check();
+  await expect(eight).not.toBeChecked();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

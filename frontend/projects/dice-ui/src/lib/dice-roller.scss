@@ -46,13 +46,14 @@ header p {
 
 fieldset {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   border: 0;
   padding: 0;
   margin: 0;
 }
 
+.selector,
 label {
   font-size: 0.8rem;
   font-weight: 650;
@@ -61,13 +62,11 @@ label {
 }
 
 input,
-select,
 button {
   font: inherit;
 }
 
-input,
-select {
+input[type='number'] {
   width: 100%;
   min-height: 3rem;
   padding: 0.65rem;
@@ -103,7 +102,7 @@ fieldset:disabled {
   cursor: default;
 }
 
-:where(input, select, button):focus-visible {
+:where(input[type='number'], button):focus-visible {
   outline: 3px solid var(--dice-selection, #cd7d26);
   outline-offset: 3px;
 }
@@ -234,5 +233,87 @@ dice-face {
 
   .actions > button {
     width: 100%;
+  }
+}
+
+.selector {
+  grid-column: 1 / -1;
+  container-type: inline-size;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.choice {
+  position: relative;
+  place-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0;
+  background: var(--dice-field-surface, #f7faf8);
+  border: 1px solid var(--dice-border, #d6dfd9);
+  border-radius: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.choice dice-face {
+  width: min(80%, 3rem);
+}
+
+.choice.percentile {
+  grid-column: span 2;
+}
+
+.choice.percentile dice-face {
+  width: min(76%, 6rem);
+}
+
+.choice input {
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice input:disabled {
+  cursor: default;
+}
+
+.choice:has(:enabled):hover {
+  border-color: var(--dice-primary, #256347);
+}
+
+.choice:has(:checked) {
+  border-color: var(--dice-primary, #256347);
+  box-shadow: inset 0 0 0 1px var(--dice-primary, #256347);
+  background: var(--dice-button, #256347);
+  color: var(--dice-button-text, #fff);
+}
+
+.choice:has(:checked) dice-face {
+  --dice-face-ink: currentcolor;
+  --dice-face-fill: currentcolor;
+  --dice-face-stroke: currentcolor;
+}
+
+.choice:has(:checked) span::before {
+  content: '✓' / '';
+  margin-right: 0.25rem;
+}
+
+.choice:has(:focus-visible) {
+  outline: 3px solid var(--dice-selection, #cd7d26);
+  outline-offset: 2px;
+}
+
+@container (min-width: 28rem) {
+  .choices {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
   }
 }

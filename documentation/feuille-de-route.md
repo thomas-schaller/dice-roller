@@ -14,7 +14,7 @@ Les étapes sont des objectifs, sauf celles explicitement marquées terminées. 
 | 8     | Intégration dans Carnet d'aventure                                                                                 | À faire                                                                                                                       |
 | 9     | Application Android hors connexion, adaptateur natif et APK signé                                                  | APK debug validé sur API 36, y compris après redémarrage en mode avion ; essai API 35 et distribution signée à terminer       |
 | 10    | Refonte Carnet d'aventure / Gestion-personnage, déplacement de la création de personnage et intégration du lanceur | À faire                                                                                                                       |
-| 11    | Sélecteur visuel et animation 2D                                                                                   | S11 validée localement ; fusion en attente ; S12–S14 à réaliser                                                                                                                     |
+| 11    | Sélecteur visuel et animation 2D                                                                                   | S11 intégrée, S12 implémentée, S13 et S14 à réaliser                                                                                                                     |
 | 12    | Animation 3D Three.js et enrichissements                                                                           | Ultérieur ; ADR 3D à étudier                                                                                                |
 
 Dice-app sert de banc de développement et de tests ; déploiement public facultatif. La distribution Maven/npm, JAR, image Docker et APK est mise en place progressivement selon les besoins d'intégration et ADR 0010. La CI frontend distante a réussi sur 8b0097c ; la CI backend/natif, le parcours REST réel distant restent à terminer ; la protection de main est validée. Le minimum Android retenu est Android 15 (API 35) ; l’exécution du prototype a été validée sur API 36, et un essai sur API 35 reste à faire. Les versions frontend, seuils graphiques et signatures non finalisées seront vérifiés lors des étapes correspondantes.
@@ -108,17 +108,17 @@ Terminée le 22 décembre 2026 : ruleset actif, PR obligatoire, CI status requis
 
 ## Évolutions graphiques validées — ADR 0011
 
-Voir [ADR 0011](adr/0011-representation-graphique-animation-2d.md). S10 est terminée ; S11 est validée localement, fusion en attente ; S12 à S14 restent à réaliser.
+Voir [ADR 0011](adr/0011-representation-graphique-animation-2d.md). S10 est terminée ; S11 est intégrée et S12 implémentée. S13 et S14 restent à réaliser.
 
 | Tâche | Objectif | Dépendances / validation |
 | --- | --- | --- |
 | S10 | Icône Android trois D6 en perspective, Adaptive Icon, monochrome et nom localisé | Terminé ; PR #15 fusionnée, rendu couleur et nom français validés sur appareil |
 | S11 | Représentations SVG mutualisées | Implémentée et validée localement : Web, Android hors connexion, SSR et packaging ([ADR 0012](adr/0012-composant-svg-dice-face.md)) ; fusion en attente |
-| S12 | Sélecteur visuel à choix unique | S11 ; tests fonctionnels TCRDD |
+| S12 | Sélecteur visuel à choix unique | Implémenté avec DiceFace et des boutons radio natifs. Tests Angular et Playwright |
 | S13 | Animation 2D, durée initiale 1,5 s configurable | S11, S02 et S09 ; résultat Java inchangé, isolation, annulation et repli |
 | S14 | Tests d'intégration et validation Android | S10–S13 ; Web, Android hors ligne, accessibilité et régressions |
 
-S10 et l’évolution métier des bornes D10/D100 sont validées localement ; réaliser S11 puis S12. S13 intervient après consolidation du cycle de vie et isolation des animations. La 3D reste ultérieure ; l'animation 2D reste disponible.
+S10, S11 et l’évolution métier des bornes D10/D100 sont intégrées. S13 intervient après consolidation du cycle de vie et isolation des animations. La 3D reste ultérieure ; l'animation 2D reste disponible.
 
 ### S10 — Icône Android et nom localisé — terminé le 23 décembre 2026
 
@@ -140,5 +140,5 @@ DiceFace est exporté par dice-ui et intégré dans DiceRoller. Les sept types,
 le D4 responsive, les thèmes, les traductions et les contrôles qualité sont
 validés localement. Le développeur confirme Playwright, les 17 contrôles
 manuels Android hors connexion, les tests instrumentés et le packaging avec
-rendu SSR. La prochaine étape fonctionnelle est S12 après fusion de S11.
+rendu SSR. S12 réutilise ces SVG dans le sélecteur de type de dé.
 La CI distante et la fusion restent à confirmer.

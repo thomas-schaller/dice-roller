@@ -17,7 +17,7 @@ test('lance les sept types avec le vrai moteur Java via le proxy', async ({ page
     [20, 1, 20],
     [100, 0, 99],
   ] as const) {
-    await page.getByLabel('Type de dé').selectOption({ label: `D${faces}` });
+    await page.getByRole('radio', { name: `D${faces}`, exact: true }).check();
     await page.getByLabel('Nombre de dés').fill('3');
     await page.getByLabel('Modificateur', { exact: true }).fill('-2');
     const pending = page.waitForResponse(
