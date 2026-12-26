@@ -6,6 +6,7 @@ import type { DiceLanguage } from '../translations';
 import { D8Face } from './faces/d8/d8-face';
 import { D12Face } from './faces/d12/d12-face';
 import { D20Face } from './faces/d20/d20-face';
+import { D10Face } from './faces/d10/d10-face';
 
 const englishNames: Record<DiceType, string> = {
   4: 'Four-sided die',
@@ -37,7 +38,7 @@ export type D6DisplayMode = 'pips' | 'numeric';
     '[attr.aria-label]': 'decorative() ? null : label()',
     '[class.percentile]': 'type() === 100',
   },
-  imports: [D8Face, D12Face, D20Face],
+  imports: [D8Face, D12Face, D20Face, D10Face],
   standalone: true,
   templateUrl: './dice-face.html',
   styleUrl: './dice-face.scss',
