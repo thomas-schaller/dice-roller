@@ -28,169 +28,78 @@ describe('DiceFace', () => {
 
     expect(element.querySelector('svg text')?.textContent?.trim()).toBe(String(value));
   });
-  it('should display one centered pip in default mode', () => {
-    const faces = 6;
-    const value = 1;
-    const fixture = TestBed.createComponent(DiceFace);
 
-    fixture.componentRef.setInput('type', faces);
-    fixture.componentRef.setInput('value', value);
-    fixture.detectChanges();
-
-    const element = fixture.nativeElement as HTMLElement;
-
-    expect(element.querySelectorAll('svg circle').length).toBe(1);
-    expect(element.querySelector('svg circle')?.getAttribute('cx')).toBe('70');
-    expect(element.querySelector('svg circle')?.getAttribute('cy')).toBe('70');
-    expect(element.querySelector('svg text')).toBeNull();
-  });
-  it('should display two diagonal pips in default mode', () => {
-    const faces = 6;
-    const value = 2;
-    const fixture = TestBed.createComponent(DiceFace);
-
-    fixture.componentRef.setInput('type', faces);
-    fixture.componentRef.setInput('value', value);
-    fixture.detectChanges();
-
-    const element = fixture.nativeElement as HTMLElement;
-
-    const circles = element.querySelectorAll('svg circle');
-
-    const coordinates = Array.from(circles, (circle) => ({
-      cx: circle.getAttribute('cx'),
-      cy: circle.getAttribute('cy'),
-    }));
-
-    expect(circles.length).toBe(2);
-
-    expect(coordinates).toEqual(
-      expect.arrayContaining([
+  it.each([
+    {
+      value: 1,
+      expectedCoordinates: [{ cx: '70', cy: '70' }],
+    },
+    {
+      value: 2,
+      expectedCoordinates: [
         { cx: '38', cy: '38' },
         { cx: '102', cy: '102' },
-      ]),
-    );
-
-    expect(element.querySelector('svg text')).toBeNull();
-  });
-
-  it('should display three diagonal pips in default mode', () => {
-    const faces = 6;
-    const value = 3;
-    const fixture = TestBed.createComponent(DiceFace);
-
-    fixture.componentRef.setInput('type', faces);
-    fixture.componentRef.setInput('value', value);
-    fixture.detectChanges();
-
-    const element = fixture.nativeElement as HTMLElement;
-
-    const circles = element.querySelectorAll('svg circle');
-
-    const coordinates = Array.from(circles, (circle) => ({
-      cx: circle.getAttribute('cx'),
-      cy: circle.getAttribute('cy'),
-    }));
-
-    expect(circles.length).toBe(3);
-
-    expect(coordinates).toEqual(
-      expect.arrayContaining([
+      ],
+    },
+    {
+      value: 3,
+      expectedCoordinates: [
         { cx: '38', cy: '38' },
         { cx: '102', cy: '102' },
         { cx: '70', cy: '70' },
-      ]),
-    );
-
-    expect(element.querySelector('svg text')).toBeNull();
-  });
-
-  it('should display four corner pips in default mode', () => {
-    const faces = 6;
-    const value = 4;
-    const fixture = TestBed.createComponent(DiceFace);
-    fixture.componentRef.setInput('type', faces);
-    fixture.componentRef.setInput('value', value);
-    fixture.detectChanges();
-
-    const element = fixture.nativeElement as HTMLElement;
-
-    const circles = element.querySelectorAll('svg circle');
-
-    const coordinates = Array.from(circles, (circle) => ({
-      cx: circle.getAttribute('cx'),
-      cy: circle.getAttribute('cy'),
-    }));
-
-    expect(circles.length).toBe(4);
-
-    expect(coordinates).toEqual(
-      expect.arrayContaining([
+      ],
+    },
+    {
+      value: 4,
+      expectedCoordinates: [
         { cx: '38', cy: '38' },
         { cx: '102', cy: '102' },
         { cx: '102', cy: '38' },
         { cx: '38', cy: '102' },
-      ]),
-    );
-  });
-
-  it('should display five pips in default mode', () => {
-    const faces = 6;
-    const value = 5;
-    const fixture = TestBed.createComponent(DiceFace);
-    fixture.componentRef.setInput('type', faces);
-    fixture.componentRef.setInput('value', value);
-    fixture.detectChanges();
-
-    const element = fixture.nativeElement as HTMLElement;
-
-    const circles = element.querySelectorAll('svg circle');
-
-    const coordinates = Array.from(circles, (circle) => ({
-      cx: circle.getAttribute('cx'),
-      cy: circle.getAttribute('cy'),
-    }));
-
-    expect(circles.length).toBe(5);
-
-    expect(coordinates).toEqual(
-      expect.arrayContaining([
+      ],
+    },
+    {
+      value: 5,
+      expectedCoordinates: [
         { cx: '38', cy: '38' },
         { cx: '102', cy: '102' },
         { cx: '102', cy: '38' },
         { cx: '38', cy: '102' },
         { cx: '70', cy: '70' },
-      ]),
-    );
-  });
-  it('should display six pips in default mode', () => {
-    const faces = 6;
-    const value = 6;
-    const fixture = TestBed.createComponent(DiceFace);
-    fixture.componentRef.setInput('type', faces);
-    fixture.componentRef.setInput('value', value);
-    fixture.detectChanges();
-
-    const element = fixture.nativeElement as HTMLElement;
-
-    const circles = element.querySelectorAll('svg circle');
-
-    const coordinates = Array.from(circles, (circle) => ({
-      cx: circle.getAttribute('cx'),
-      cy: circle.getAttribute('cy'),
-    }));
-
-    expect(circles.length).toBe(6);
-
-    expect(coordinates).toEqual(
-      expect.arrayContaining([
+      ],
+    },
+    {
+      value: 6,
+      expectedCoordinates: [
         { cx: '38', cy: '38' },
         { cx: '102', cy: '102' },
         { cx: '102', cy: '38' },
         { cx: '38', cy: '102' },
         { cx: '38', cy: '70' },
         { cx: '102', cy: '70' },
-      ]),
-    );
-  });
+      ],
+    },
+  ])(
+    'should display $value pips at expected coordinates in default mode',
+    ({ value, expectedCoordinates }) => {
+      const faces = 6;
+      const fixture = TestBed.createComponent(DiceFace);
+
+      fixture.componentRef.setInput('type', faces);
+      fixture.componentRef.setInput('value', value);
+      fixture.detectChanges();
+
+      const element = fixture.nativeElement as HTMLElement;
+      const circles = element.querySelectorAll('svg circle');
+
+      const coordinates = Array.from(circles, (circle) => ({
+        cx: circle.getAttribute('cx'),
+        cy: circle.getAttribute('cy'),
+      }));
+
+      expect(circles.length).toBe(value);
+      expect(coordinates).toEqual(expect.arrayContaining(expectedCoordinates));
+      expect(element.querySelector('svg text')).toBeNull();
+    },
+  );
 });
