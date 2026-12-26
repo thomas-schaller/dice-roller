@@ -10,7 +10,19 @@
     stroke="#334155"
     stroke-width="1.5"
   />
-  @if (value() === undefined || d6DisplayMode() === 'numeric') {
+  @if (isInvalidValue()) {
+    <text
+      x="70"
+      y="70"
+      dominant-baseline="central"
+      text-anchor="middle"
+      font-size="64"
+      font-weight="500"
+      fill="#334155"
+    >
+      ?
+    </text>
+  } @else if (value() === undefined || d6DisplayMode() === 'numeric') {
     <text
       x="70"
       y="70"

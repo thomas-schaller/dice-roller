@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { type DiceType } from '@thomas-schaller/dice-contracts';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { DICE_BOUNDS, type DiceType } from '@thomas-schaller/dice-contracts';
 
 export type D6DisplayMode = 'pips' | 'numeric';
 
@@ -14,4 +14,9 @@ export class DiceFace {
   readonly type = input.required<DiceType>();
   readonly value = input<number>();
   readonly d6DisplayMode = input<D6DisplayMode>('pips');
+  protected readonly isInvalidValue = computed(() => {
+    const value = this.value();
+
+    return value !== undefined && value < DICE_BOUNDS[this.type()].minValue;
+  });
 }
