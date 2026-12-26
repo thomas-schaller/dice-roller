@@ -1,0 +1,8 @@
+<svg [class.dice-face-error]="value() === '?'" viewBox="-8 0 156 150" aria-hidden="true">
+  <g>
+    <path d="M70 6 L18 62 L18 96.067 Z M70 6 L122 62 L122 96.067 Z" fill-opacity=".22" />
+    <path d="M70 6 L122 96.067 L18 96.067 Z" fill-opacity=".13" />
+    <path d="M18 96.067 L122 96.067 L70 137.067 Z" fill-opacity=".07" />
+  </g>
+  <text x="70" y="66" dominant-baseline="central" font-size="40">{{ value() ?? 8 }}</text>
+</svg>

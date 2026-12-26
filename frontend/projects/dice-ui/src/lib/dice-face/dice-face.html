@@ -1,0 +1,111 @@
+@switch (type()) {
+  @case (8) {
+    <dice-d8-face [value]="displayValue()" />
+  }
+  @default {
+    @for (face of faces(); track $index) {
+      <svg [class.dice-face-error]="isInvalidValue()" [attr.viewBox]="viewBox()" aria-hidden="true">
+        @switch (type()) {
+          @case (4) {
+            <polygon points="70,12 132,119.387 8,119.387" fill-opacity=".13" />
+            <text class="compact" x="70" y="83.591" dominant-baseline="central" font-size="64">
+              {{ face }}
+            </text>
+            @if (secondaryDigits(); as digits) {
+              <g class="details" font-size="30" dominant-baseline="central">
+                <text x="70" y="46">{{ face }}</text>
+                <text x="70" y="46" transform="rotate(120,70,83.591)">{{ digits[0] }}</text>
+                <text x="70" y="46" transform="rotate(240,70,83.591)">{{ digits[1] }}</text>
+              </g>
+            }
+          }
+          @case (6) {
+            <rect x="8" y="8" width="124" height="124" rx="22" fill-opacity=".13" />
+            @if (isInvalidValue() || value() === undefined || d6DisplayMode() === 'numeric') {
+              <text x="70" y="70" dominant-baseline="central" font-size="64">
+                {{ face }}
+              </text>
+            } @else {
+              @if (value()! % 2 === 1) {
+                <circle cx="70" cy="70" r="10" />
+              }
+              @if (value()! >= 2) {
+                <circle cx="38" cy="38" r="10" />
+                <circle cx="102" cy="102" r="10" />
+              }
+              @if (value()! >= 4) {
+                <circle cx="38" cy="102" r="10" />
+                <circle cx="102" cy="38" r="10" />
+              }
+              @if (value()! === 6) {
+                <circle cx="38" cy="70" r="10" />
+                <circle cx="102" cy="70" r="10" />
+              }
+            }
+          }
+
+          @case (12) {
+            <g>
+              <polygon
+                points="80,30 80,7 122.908,20.942 149.427,57.442 127.553,64.549"
+                fill-opacity=".09"
+              />
+              <polygon
+                points="127.553,64.549 149.427,57.442 149.427,102.558 122.908,139.058 109.389,120.451"
+                fill-opacity=".09"
+              />
+              <polygon
+                points="109.389,120.451 122.908,139.058 80,153 37.092,139.058 50.611,120.451"
+                fill-opacity=".09"
+              />
+              <polygon
+                points="50.611,120.451 37.092,139.058 10.573,102.558 10.573,57.442 32.447,64.549"
+                fill-opacity=".09"
+              />
+              <polygon
+                points="32.447,64.549 10.573,57.442 37.092,20.942 80,7 80,30"
+                fill-opacity=".09"
+              />
+              <polygon
+                points="80,30 127.553,64.549 109.389,120.451 50.611,120.451 32.447,64.549"
+                fill-opacity=".23"
+              />
+            </g>
+            <text x="80" y="80" dominant-baseline="central" font-size="50">{{ face }}</text>
+          }
+          @case (20) {
+            <g>
+              <path d="M80 5 L15 42 L80 34 Z M80 5 L145 42 L80 34 Z" fill-opacity=".09" />
+              <path
+                d="M15 42 L80 34 L33 115.406 Z M145 42 L80 34 L127 115.406 Z"
+                fill-opacity=".16"
+              />
+              <path
+                d="M15 42 L15 118 L33 115.406 Z M145 42 L145 118 L127 115.406 Z"
+                fill-opacity=".09"
+              />
+              <path d="M80 34 L33 115.406 L127 115.406 Z" fill-opacity=".23" />
+              <path
+                d="M15 118 L33 115.406 L80 155 Z M145 118 L127 115.406 L80 155 Z"
+                fill-opacity=".09"
+              />
+              <path d="M33 115.406 L127 115.406 L80 155 Z" fill-opacity=".13" />
+            </g>
+            <text x="80" y="88.271" font-size="39" dominant-baseline="central">{{ face }}</text>
+          }
+          @default {
+            <g>
+              <path d="M70 6 L132 95 L70 135 L8 95 Z" fill-opacity=".13" />
+              <path d="M70 6 L8 95 L27 91 Z M70 6 L132 95 L113 91 Z" fill-opacity=".22" />
+              <path
+                d="M8 95 L27 91 L70 102 L70 135 Z M132 95 L113 91 L70 102 L70 135 Z"
+                fill-opacity=".07"
+              />
+            </g>
+            <text x="70" y="77" font-size="30">{{ face }}</text>
+          }
+        }
+      </svg>
+    }
+  }
+}

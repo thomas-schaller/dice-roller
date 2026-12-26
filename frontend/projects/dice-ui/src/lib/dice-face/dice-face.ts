@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { DICE_BOUNDS, type DiceType } from '@thomas-schaller/dice-contracts';
 
-import type { DiceLanguage } from './translations';
+import type { DiceLanguage } from '../translations';
+
+import { D8Face } from './faces/d8/d8-face';
 
 const englishNames: Record<DiceType, string> = {
   4: 'Four-sided die',
@@ -33,6 +35,7 @@ export type D6DisplayMode = 'pips' | 'numeric';
     '[attr.aria-label]': 'decorative() ? null : label()',
     '[class.percentile]': 'type() === 100',
   },
+  imports: [D8Face],
   standalone: true,
   templateUrl: './dice-face.html',
   styleUrl: './dice-face.scss',
@@ -43,6 +46,9 @@ export class DiceFace {
   readonly value = input<number>();
   readonly d6DisplayMode = input<D6DisplayMode>('pips');
 
+  protected readonly displayValue = computed(() =>
+    this.isInvalidValue() ? ('?' as const) : this.value(),
+  );
   protected readonly isInvalidValue = computed(() => {
     const value = this.value();
     const { minValue, maxValue } = DICE_BOUNDS[this.type()];
