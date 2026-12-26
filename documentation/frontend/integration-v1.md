@@ -259,8 +259,8 @@ le D6 utilise le mode points par défaut et le D100 affiche deux D10 avec un seu
 nom accessible. Les variables de thème historiques du lanceur sont utilisées
 comme valeurs de repli des couleurs du rendu SVG.
 
-La validation locale de DiceFace avant intégration a été confirmée par le
-développeur. Après intégration, relancer les tests, le build et les parcours
-Playwright ; vérifier visuellement les sept types, les thèmes et le rendu D4
-aux seuils 94 et 95 px. La validation SSR et Android du nouveau rendu reste à
-confirmer. La fusion de S11 n'est pas encore validée.
+Le 26 décembre 2026, le développeur confirme le succès de `pnpm check`,
+Playwright, du rendu D4 aux seuils 94/95 px, des contrôles visuels Web,
+des 17 contrôles manuels Android hors connexion et des tests instrumentés.
+Le packaging et le rendu SSR de DiceFace sont également validés localement.
+La CI distante et la fusion restent à confirmer.
