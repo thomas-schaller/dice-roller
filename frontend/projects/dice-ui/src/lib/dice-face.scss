@@ -1,0 +1,11 @@
+.dice-face-error {
+  rect {
+    fill: var(--dice-face-error-fill, #fee2e2);
+    fill-opacity: 1;
+    stroke: var(--dice-face-error-stroke, #a32626);
+  }
+
+  text {
+    fill: var(--dice-face-error-ink, #7f1d1d);
+  }
+}

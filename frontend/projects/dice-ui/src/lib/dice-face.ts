@@ -19,6 +19,8 @@ export class DiceFace {
     const value = this.value();
     const { minValue, maxValue } = DICE_BOUNDS[this.type()];
 
-    return value !== undefined && (value < minValue || value > maxValue);
+    return (
+      value !== undefined && (!Number.isInteger(value) || value < minValue || value > maxValue)
+    );
   });
 }

@@ -103,31 +103,44 @@ describe('DiceFace', () => {
     },
   );
 
-  it('should display a question mark when D6 value is below minimum', () => {
-    const value = 0;
-    const faces = 6;
-    const fixture = TestBed.createComponent(DiceFace);
-    fixture.componentRef.setInput('type', faces);
-    fixture.componentRef.setInput('value', value);
-    fixture.detectChanges();
+  describe.each(['pips', 'numeric'] as const)('invalid D6 values in %s mode', (mode) => {
+    function render(value: number) {
+      const fixture = TestBed.createComponent(DiceFace);
+      fixture.componentRef.setInput('type', 6);
+      fixture.componentRef.setInput('d6DisplayMode', mode);
+      fixture.componentRef.setInput('value', value);
+      fixture.detectChanges();
 
-    const element = fixture.nativeElement as HTMLElement;
+      const element = fixture.nativeElement as HTMLElement;
+      return { fixture, element };
+    }
 
-    expect(element.querySelector('svg text')?.textContent?.trim()).toBe('?');
-    expect(element.querySelectorAll('svg circle').length).toBe(0);
-  });
+    it.each([0, 7, 2.5, NaN, Infinity, -Infinity])(
+      'should display only a question mark for %s',
+      (value) => {
+        const { element } = render(value);
 
-  it('should display a question mark when D6 value is above maximum', () => {
-    const value = 7;
-    const faces = 6;
-    const fixture = TestBed.createComponent(DiceFace);
-    fixture.componentRef.setInput('type', faces);
-    fixture.componentRef.setInput('value', value);
-    fixture.detectChanges();
+        expect(element.querySelector('svg text')?.textContent?.trim()).toBe('?');
+        expect(element.querySelectorAll('svg circle')).toHaveLength(0);
+      },
+    );
 
-    const element = fixture.nativeElement as HTMLElement;
+    it('should remove the error style and restore the selected mode for a valid value', () => {
+      const { fixture, element } = render(7);
+      expect(element.querySelector('svg.dice-face-error')).not.toBeNull();
 
-    expect(element.querySelector('svg text')?.textContent?.trim()).toBe('?');
-    expect(element.querySelectorAll('svg circle').length).toBe(0);
+      fixture.componentRef.setInput('value', 4);
+      fixture.detectChanges();
+
+      expect(element.querySelector('svg.dice-face-error')).toBeNull();
+      const text = element.querySelector('svg text');
+      if (mode === 'numeric') {
+        expect(text?.textContent?.trim()).toBe('4');
+        expect(element.querySelectorAll('svg circle')).toHaveLength(0);
+      } else {
+        expect(text).toBeNull();
+        expect(element.querySelectorAll('svg circle')).toHaveLength(4);
+      }
+    });
   });
 });
