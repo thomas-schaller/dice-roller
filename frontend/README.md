@@ -103,7 +103,7 @@ publiées et de références `workspace:` résiduelles, la résolution locale ve
 artefacts, les imports ESM, le refus des imports profonds et la compilation AOT du
 consommateur. Les dépendances internes de ce dernier proviennent exclusivement
 des `.tgz`, sans alias vers le workspace ni téléchargement de packages internes.
-Aucun package n’est publié : seule la registry cible GitHub Packages est déclarée.
+Ce contrôle ne publie aucun package ; la publication est effectuée séparément.
 
 Le scénario a été validé sous Linux avec Node 26.15.1. Il utilise aussi l’utilitaire
 `tar`. Le contrôle du packaging ne remplace ni les tests fonctionnels, ni
@@ -174,3 +174,23 @@ Vitest, Playwright et Gradle sont limités à un worker.
 ## Revue technique
 
 Voir [la revue V1 du 22 décembre 2026](../documentation/revue-technique-v1.md) pour les risques et le plan de stabilisation.
+
+## Publication GitHub Packages
+
+Le workflow `publish-packages.yml` publie depuis main les sept bibliothèques
+dans l’ordre de leurs dépendances, après les contrôles frontend complets.
+La version de chaque archive est définie dans `release.json` et dans le
+manifeste source correspondant. Pour déclencher une nouvelle publication,
+modifier les versions concernées puis fusionner la mise à jour de release.json.
+Une exécution manuelle depuis main est également possible. Les applications
+privées Web et Android ne sont pas publiées sur le registre npm.
+
+Pour chaque archive, la version, les exports, les dépendances internes et
+l’intégrité SHA-512 sont contrôlés. Une version différente déjà publiée n’est
+jamais écrasée. Les packages sont liés au dépôt dice-roller ; leur visibilité
+et les autorisations de lecture sont administrées dans GitHub Packages.
+
+Pour consommer ces packages dans un autre dépôt : configurer le registre
+`@thomas-schaller:registry=https://npm.pkg.github.com` et fournir un jeton
+autorisé à lire les packages, sans le versionner. En CI, autoriser le dépôt
+consommateur dans les paramètres d’accès Actions de chaque package si nécessaire.

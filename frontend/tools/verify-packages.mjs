@@ -32,11 +32,15 @@ const command = (args, cwd = root) =>
   execFileSync('pnpm', args, {
     cwd,
     stdio: 'inherit',
-    env: { ...process.env, NG_BUILD_MAX_WORKERS: process.env.NG_BUILD_MAX_WORKERS ?? '1' },
+    env: {
+      ...process.env,
+      NG_BUILD_MAX_WORKERS: process.env.NG_BUILD_MAX_WORKERS ?? '1',
+    },
   });
 const json = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const save = async (path, value) => writeFile(path, JSON.stringify(value, null, 2) + '\n');
 const inputs = {};
+const release = await json(join(root, 'release.json'));
 const config = await json(join(root, 'angular.json'));
 assert.equal(config.projects['dice-app'].projectType, 'application');
 assert.equal(config.projects['dice-android'].projectType, 'application');
@@ -45,7 +49,7 @@ for (const name of libraries) {
   const project = join(root, 'projects', name);
   const source = await json(join(project, 'package.json'));
   const built = await json(join(project, 'dist/package.json'));
-  assert.equal(source.version, '0.1.0');
+  assert.equal(source.version, release[name]);
   assert.equal(built.name, source.name);
   assert.equal(built.version, source.version);
   if (pure.has(name)) {
@@ -66,7 +70,9 @@ for (const name of libraries) {
   command(['--filter', source.name, 'pack', '--pack-destination', archives]);
   const archive = join(archives, `thomas-schaller-${name}-${source.version}.tgz`);
   const packed = JSON.parse(
-    execFileSync('tar', ['-xOf', archive, 'package/package.json'], { encoding: 'utf8' }),
+    execFileSync('tar', ['-xOf', archive, 'package/package.json'], {
+      encoding: 'utf8',
+    }),
   );
   const files = execFileSync('tar', ['-tzf', archive], { encoding: 'utf8' }).trim().split('\n');
   assert(
@@ -234,8 +240,14 @@ console.log('Rendu SSR DiceFace : OK.');
 );
 command(['install'], consumer);
 command(['install', '--frozen-lockfile'], consumer);
-execFileSync(process.execPath, ['verify.mjs'], { cwd: consumer, stdio: 'inherit' });
-execFileSync(process.execPath, ['verify-ssr.mjs'], { cwd: consumer, stdio: 'inherit' });
+execFileSync(process.execPath, ['verify.mjs'], {
+  cwd: consumer,
+  stdio: 'inherit',
+});
+execFileSync(process.execPath, ['verify-ssr.mjs'], {
+  cwd: consumer,
+  stdio: 'inherit',
+});
 command(['build'], consumer);
 console.log(
   `Packaging validé pour ${libraries.length} bibliothèques. Consommateur conservé : ${consumer}`,

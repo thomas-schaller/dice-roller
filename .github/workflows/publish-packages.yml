@@ -1,0 +1,44 @@
+name: Publish dice packages
+on:
+  push:
+    branches: [main]
+    paths:
+      - frontend/release.json
+      - .github/workflows/publish-packages.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dice-packages
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/frontend.yml
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: frontend/.nvmrc
+          package-manager-cache: false
+          registry-url: https://npm.pkg.github.com
+          scope: '@thomas-schaller'
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.30.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:libs
+      - name: Publish seven libraries and verify registry integrity
+        run: node tools/publish-packages.mjs
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
