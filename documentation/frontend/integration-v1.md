@@ -250,3 +250,17 @@ Il s’agit d’un réglage local du serveur de débogage, pas d’une modificat
 l’application. Les autorisations de transfert et d’installation restent à confirmer
 sur le téléphone ; l’installation avait d’abord été refusée avec
 `INSTALL_FAILED_USER_RESTRICTED`, puis a réussi après confirmation.
+
+## Intégration SVG S11
+
+Le composant public `DiceFace` (ADR 0012) assure désormais le rendu de chaque
+résultat dans `DiceRoller`. Le lanceur transmet le type, la valeur et la langue ;
+le D6 utilise le mode points par défaut et le D100 affiche deux D10 avec un seul
+nom accessible. Les variables de thème historiques du lanceur sont utilisées
+comme valeurs de repli des couleurs du rendu SVG.
+
+La validation locale de DiceFace avant intégration a été confirmée par le
+développeur. Après intégration, relancer les tests, le build et les parcours
+Playwright ; vérifier visuellement les sept types, les thèmes et le rendu D4
+aux seuils 94 et 95 px. La validation SSR et Android du nouveau rendu reste à
+confirmer. La fusion de S11 n'est pas encore validée.
