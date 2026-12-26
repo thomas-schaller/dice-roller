@@ -1,0 +1,9 @@
+{
+  "dice-contracts": "0.1.0",
+  "dice-application": "0.1.0",
+  "dice-animation": "0.1.0",
+  "dice-angular": "0.1.0",
+  "dice-ui": "0.1.0",
+  "dice-adapter-http": "0.1.0",
+  "dice-adapter-capacitor": "0.1.0"
+}
