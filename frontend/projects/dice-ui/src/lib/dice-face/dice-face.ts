@@ -2,14 +2,14 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { DICE_BOUNDS, type DiceType } from '@thomas-schaller/dice-contracts';
 
 import type { DiceLanguage } from '../translations';
-
-import { D8Face } from './faces/d8/d8-face';
-import { D12Face } from './faces/d12/d12-face';
-import { D20Face } from './faces/d20/d20-face';
-import { D10Face } from './faces/d10/d10-face';
-import { D100Face } from './faces/d100/d100-face';
+import type { FaceValue } from './faces/face-value';
 import { D4Face } from './faces/d4/d4-face';
 import { D6Face, type D6DisplayMode } from './faces/d6/d6-face';
+import { D8Face } from './faces/d8/d8-face';
+import { D10Face } from './faces/d10/d10-face';
+import { D12Face } from './faces/d12/d12-face';
+import { D20Face } from './faces/d20/d20-face';
+import { D100Face } from './faces/d100/d100-face';
 
 const englishNames: Record<DiceType, string> = {
   4: 'Four-sided die',
@@ -31,7 +31,7 @@ export type { D6DisplayMode } from './faces/d6/d6-face';
     '[attr.aria-label]': 'decorative() ? null : label()',
     '[class.percentile]': 'type() === 100',
   },
-  imports: [D8Face, D12Face, D20Face, D10Face, D100Face, D4Face, D6Face],
+  imports: [D4Face, D6Face, D8Face, D10Face, D12Face, D20Face, D100Face],
   standalone: true,
   templateUrl: './dice-face.html',
   styleUrl: './dice-face.scss',
@@ -42,26 +42,22 @@ export class DiceFace {
   readonly value = input<number>();
   readonly d6DisplayMode = input<D6DisplayMode>('pips');
 
-  protected readonly displayValue = computed(() =>
-    this.isInvalidValue() ? ('?' as const) : this.value(),
-  );
-  protected readonly isInvalidValue = computed(() => {
-    const value = this.value();
-    const { minValue, maxValue } = DICE_BOUNDS[this.type()];
-
-    return (
-      value !== undefined && (!Number.isInteger(value) || value < minValue || value > maxValue)
-    );
-  });
-
   readonly language = input<DiceLanguage>('fr');
   readonly decorative = input(false);
+
+  protected readonly displayValue = computed<FaceValue>(() => {
+    const value = this.value();
+    if (value === undefined) return undefined;
+    const { minValue, maxValue } = DICE_BOUNDS[this.type()];
+    return Number.isInteger(value) && value >= minValue && value <= maxValue ? value : '?';
+  });
 
   protected readonly label = computed(() => {
     const french = this.language() === 'fr';
     const name = french ? `Dé à ${this.type()} faces` : englishNames[this.type()];
-    if (this.value() === undefined) return name;
+    const value = this.displayValue();
+    if (value === undefined) return name;
     const error = french ? 'valeur invalide' : 'invalid value';
-    return name + (french ? ' : ' : ': ') + (this.isInvalidValue() ? error : this.value());
+    return name + (french ? ' : ' : ': ') + (value === '?' ? error : value);
   });
 }

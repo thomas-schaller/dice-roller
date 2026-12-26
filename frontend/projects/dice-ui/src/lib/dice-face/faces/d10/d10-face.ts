@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import type { FaceValue } from '../face-value';
 
 @Component({
   selector: 'dice-d10-face',
@@ -8,5 +9,5 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class D10Face {
-  readonly value = input.required<string>();
+  readonly value = input.required<FaceValue | '00'>();
 }

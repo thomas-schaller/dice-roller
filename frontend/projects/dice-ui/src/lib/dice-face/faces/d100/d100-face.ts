@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, computed } from '@angular/core';
+import type { FaceValue } from '../face-value';
 import { D10Face } from '../d10/d10-face';
+
 @Component({
   selector: 'dice-d100-face',
   standalone: true,
@@ -9,11 +11,15 @@ import { D10Face } from '../d10/d10-face';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class D100Face {
-  readonly value = input.required<number | '?' | undefined>();
-  protected readonly digits = computed<[string, string]>(() => {
+  readonly value = input.required<FaceValue>();
+
+  protected readonly digits = computed(() => {
     const value = this.value();
-    if (value === undefined) return ['10', '0'];
-    if (value === '?') return ['?', '?'];
-    return [Math.floor(value / 10) + '0', String(value % 10)];
+    if (value === undefined) return { tens: 10, units: 0 };
+    if (value === '?') return { tens: '?', units: '?' } as const;
+    return {
+      tens: value < 10 ? '00' : Math.floor(value / 10) * 10,
+      units: value % 10,
+    } as const;
   });
 }

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, computed } from '@angular/core';
+import type { FaceValue } from '../face-value';
 
 @Component({
   selector: 'dice-d4-face',
@@ -8,7 +9,7 @@ import { ChangeDetectionStrategy, Component, input, computed } from '@angular/co
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class D4Face {
-  readonly value = input.required<number | '?' | undefined>();
+  readonly value = input.required<FaceValue>();
   protected readonly secondaryDigits = computed(() => {
     const value = this.value();
     if (typeof value !== 'number') return null;
