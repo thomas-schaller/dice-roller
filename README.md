@@ -2,6 +2,21 @@
 
 Lanceur de dés réutilisable dans Carnet d’aventure et Gestion-personnage, avec une application Android hors connexion prévue.
 
+
+## Aperçu de l’application
+
+Captures de l’interface réelle générées par Playwright avec des données fictives et des réponses API déterministes. La vue mobile est une capture Web responsive, pas de l’APK natif.
+
+### Lanceur Web — bureau
+
+![Lanceur Web — bureau](documentation/screenshots/dice-desktop.png)
+
+### Interface Web en résolution mobile, thème sombre
+
+![Interface Web en résolution mobile, thème sombre](documentation/screenshots/dice-mobile.png)
+
+[Regénérer les captures](documentation/screenshots-tools/README.md).
+
 ## État du projet
 
 Le module Java 17 `dice-domain` implémente les dés standard, les groupes, les expressions et leurs résultats. Les tests unitaires du domaine ont été validés localement. Le module `dice-application` implémente le port entrant, les commandes immuables et le service de lancer avec injection du générateur aléatoire. Les tests du domaine et de l'application ont été validés localement. L'adaptateur REST implémente POST /api/v1/rolls, les DTO, le mapping et les réponses ProblemDetail. Ses 75 tests ont été confirmés verts localement. Le bootstrap Spring Boot est implémenté et ses 20 tests sont validés localement. Le backend REST V1 est exécutable sous forme de JAR autonome ; son démarrage et le packaging ont été validés par le développeur. Le frontend Angular V1 est implémenté, avec hôtes Web et Android, transports explicites et rendu SVG statique. Le parcours Web a été validé avec le vrai backend. Le prototype et l’application Android finale sont validés sur téléphone API 36 ; le démarrage en mode avion et les sept types de dés fonctionnent avec le moteur embarqué. Un essai API 35 et la distribution signée restent à réaliser. La persistance est hors V1.
