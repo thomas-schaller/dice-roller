@@ -10,6 +10,8 @@ La première version Web et Android fonctionne avec des SVG statiques. Améliore
 
 ## Décisions
 
+Les décisions historiques G01 et G02 sont remplacées par l'[ADR 0013](0013-identite-visuelle-dice-roller.md) le 27 décembre 2026.
+
 | Réf. | Décision |
 | --- | --- |
 | G01 | Icône Android définitive : trois D6 blancs et bleus en perspective, aux arêtes arrondies, sur fond bleu nuit avec halo lumineux, sans texte. Visuel matriciel validé sur téléphone. |

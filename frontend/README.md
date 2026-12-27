@@ -194,3 +194,7 @@ Pour consommer ces packages dans un autre dépôt : configurer le registre
 `@thomas-schaller:registry=https://npm.pkg.github.com` et fournir un jeton
 autorisé à lire les packages, sans le versionner. En CI, autoriser le dépôt
 consommateur dans les paramètres d’accès Actions de chaque package si nécessaire.
+
+### Identité visuelle
+
+Le SVG maître partagé est `branding/dice-roller.svg`. Voir l'[ADR 0013](../documentation/adr/0013-identite-visuelle-dice-roller.md) pour les déclinaisons Android, les favicons et leur génération reproductible.

@@ -160,8 +160,8 @@
                 "input": "projects/dice-app/public"
               },
               {
-                "glob": "dice_launcher_art.png",
-                "input": "projects/dice-android/android/app/src/main/res/drawable-nodpi",
+                "glob": "dice-roller.svg",
+                "input": "branding",
                 "output": "/"
               }
             ],
@@ -243,8 +243,8 @@
                 "input": "projects/dice-android/public"
               },
               {
-                "glob": "dice_launcher_art.png",
-                "input": "projects/dice-android/android/app/src/main/res/drawable-nodpi",
+                "glob": "dice-roller.svg",
+                "input": "branding",
                 "output": "/"
               }
             ],

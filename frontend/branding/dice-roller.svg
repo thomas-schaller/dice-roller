@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Dice Roller">
+  <rect x="5" y="5" width="170" height="170" rx="33" fill="#256347"/>
+  <path d="M42 33 H85 C162 33 162 147 85 147 H42 Z" fill="#B7D59B"/>
+  <circle cx="67" cy="59" r="7.5" fill="#256347"/>
+  <circle cx="104" cy="59" r="7.5" fill="#256347"/>
+  <circle cx="85.5" cy="90" r="7.5" fill="#256347"/>
+  <circle cx="67" cy="121" r="7.5" fill="#256347"/>
+  <circle cx="104" cy="121" r="7.5" fill="#256347"/>
+</svg>

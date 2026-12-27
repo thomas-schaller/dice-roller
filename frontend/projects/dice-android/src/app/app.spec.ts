@@ -11,7 +11,7 @@ it('compose le lanceur natif sans lancer automatique', async () => {
   expect((fixture.nativeElement as HTMLElement).querySelector('dice-roller')).not.toBeNull();
   const element = fixture.nativeElement as HTMLElement;
   expect(element.querySelector('.intro, footer, dice-roller header')).toBeNull();
-  expect(element.querySelector('.brand img')?.getAttribute('src')).toBe('dice_launcher_art.png');
+  expect(element.querySelector('.brand img')?.getAttribute('src')).toBe('dice-roller.svg');
 });
 it('actualise le nom, le titre et la langue du document sans rechargement', async () => {
   TestBed.configureTestingModule({ imports: [App], providers: appConfig.providers });
