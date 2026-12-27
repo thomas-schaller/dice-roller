@@ -21,6 +21,11 @@ jobs:
           version: 12.30.1
           cache: true
           cache_dependency_path: frontend/pnpm-lock.yaml
+      - name: Verify generated branding assets
+        run: |
+          python3 -m venv "$RUNNER_TEMP/branding"
+          "$RUNNER_TEMP/branding/bin/pip" install -r branding/requirements.txt
+          "$RUNNER_TEMP/branding/bin/python" tools/generate-branding.py --check
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:libs
       - run: pnpm typecheck

@@ -8,9 +8,3 @@
 **/playwright-report
 .vscode
 projects/dice-android/android/**
-!projects/dice-android/android/app/
-!projects/dice-android/android/app/src/
-!projects/dice-android/android/app/src/main/
-!projects/dice-android/android/app/src/main/res/
-!projects/dice-android/android/app/src/main/res/drawable-nodpi/
-!projects/dice-android/android/app/src/main/res/drawable-nodpi/dice_launcher_art.png

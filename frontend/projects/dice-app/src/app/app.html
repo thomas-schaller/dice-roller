@@ -1,8 +1,6 @@
 <div class="page" [class.dark]="dark()" [attr.lang]="language()">
   <header class="topbar">
-    <a class="brand" href="#main">
-      <img src="dice_launcher_art.png" alt="" /> {{ applicationName() }}
-    </a>
+    <a class="brand" href="#main"> <img src="dice-roller.svg" alt="" /> {{ applicationName() }} </a>
     <nav [attr.aria-label]="language() === 'fr' ? 'Préférences' : 'Preferences'">
       <button
         type="button"

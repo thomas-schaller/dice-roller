@@ -122,7 +122,9 @@ S10, S11 et l’évolution métier des bornes D10/D100 sont intégrées. S13 int
 
 ### S10 — Icône Android et nom localisé — terminé le 23 décembre 2026
 
-La PR #15 est fusionnée dans main. Le visuel définitif représente trois D6 en perspective sur fond bleu lumineux. Les deux Adaptive Icons utilisent la composition matricielle `drawable-nodpi/dice_launcher_art.png` en arrière-plan, un premier plan transparent et une variante monochrome vectorielle distincte. Les anciens PNG de secours sont conservés ; le minimum API 35 reste inchangé.
+Évolution du 27 décembre 2026 : identité E validée, D à cinq points vert sauge sur carré arrondi émeraude, déclinée sur les deux applications. Voir [ADR 0013](adr/0013-identite-visuelle-dice-roller.md). Validation sur appareil de cette nouvelle identité à effectuer.
+
+La PR #15 est fusionnée dans main. Le visuel initial représentait trois D6 en perspective sur fond bleu lumineux. Les deux Adaptive Icons utilisaient la composition matricielle `drawable-nodpi/dice_launcher_art.png` en arrière-plan, un premier plan transparent et une variante monochrome vectorielle distincte. Les anciens PNG de secours étaient conservés ; le minimum API 35 reste inchangé.
 
 Le nom natif est « Lanceur de dés » en français et « Dice Roller » en anglais et par défaut. Les ressources françaises sont dans `values-fr/strings.xml`. La compilation debug et le rendu couleur ont été validés par le développeur sur son téléphone API 36. La commande aapt dump badging a confirmé les libellés français et par défaut ; le nom français est ensuite apparu correctement sur le téléphone. Le rendu monochrome, les autres masques et le changement vers l’anglais sur appareil restent à vérifier en S14. Aucun nouvel essai API 35 ni APK release signé n’est annoncé.
 

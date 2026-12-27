@@ -187,7 +187,13 @@ test('affiche uniquement le bandeau et le lanceur avec leur icône locale', asyn
   expect(
     await icon.evaluate((element) => (element as HTMLImageElement).naturalWidth),
   ).toBeGreaterThan(0);
-  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', 'dice_launcher_art.png');
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', 'dice-roller.svg');
+  await expect(icon).toHaveAttribute('src', 'dice-roller.svg');
+  const logo = await page.request.get('/dice-roller.svg');
+  expect(logo.ok()).toBe(true);
+  expect(await logo.text()).toContain('#256347');
+  await page.getByRole('button', { name: 'Thème sombre' }).click();
+  await expect(icon).toHaveAttribute('src', 'dice-roller.svg');
   await page.route('**/api/v1/rolls', (route) => route.fulfill({ json: response }));
   await page.getByRole('button', { name: 'Lancer les dés' }).click();
   await expect(page.getByTestId('roll-total')).toHaveText('4');

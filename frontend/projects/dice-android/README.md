@@ -25,3 +25,5 @@ restent distinctes de ce build debug. Ne pas remplacer le moteur par un serveur
 local ni par une implémentation TypeScript.
 
 Voir le [guide d’intégration](../../../documentation/frontend/integration-v1.md).
+
+Identité visuelle et régénération des ressources : [ADR 0013](../../../documentation/adr/0013-identite-visuelle-dice-roller.md).
