@@ -22,7 +22,7 @@ test('lanceur Web, affichages bureau et mobile', async ({ page }) => {
   });
   await page.goto('/');
   await expect(page.getByRole('radiogroup', { name: 'Type de dé' })).toBeVisible();
-  await page.getByLabel('Nombre de dés').fill('3');
+  await page.getByLabel('Nombre de dés', { exact: true }).fill('3');
   await page.getByLabel('Modificateur', { exact: true }).fill('2');
   await page.getByRole('button', { name: 'Lancer les dés' }).click();
   await expect(page.getByTestId('roll-total')).toHaveText('15');

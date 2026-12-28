@@ -55,6 +55,7 @@ export class DiceRoller implements OnDestroy {
   readonly busy = computed(() => ['ROLLING', 'ANIMATING'].includes(this.state().phase));
   readonly copy = computed(() => translations[this.language()]);
   readonly faces = DICE_TYPES;
+  readonly numericFields = ['quantity', 'modifier'] as const;
   private readonly model = signal({ faces: '6', quantity: 1, modifier: 0 });
   readonly form = form(this.model, (path) => {
     required(path.faces);
@@ -133,6 +134,26 @@ export class DiceRoller implements OnDestroy {
       if (normalized.code === 'CANCELLED') this.cancelled.emit();
       else this.rollFailed.emit(normalized);
     }
+  }
+  canAdjust(field: 'quantity' | 'modifier', delta: -1 | 1): boolean {
+    const value = this.form[field]().value();
+    const minValue = field === 'quantity' ? DICE_LIMITS.minQuantity : DICE_LIMITS.minModifier;
+    const maxValue = field === 'quantity' ? DICE_LIMITS.maxQuantity : DICE_LIMITS.maxModifier;
+    return (
+      this.editable() &&
+      !this.busy() &&
+      Number.isInteger(value) &&
+      value >= minValue &&
+      value <= maxValue &&
+      value + delta >= minValue &&
+      value + delta <= maxValue
+    );
+  }
+  adjust(field: 'quantity' | 'modifier', delta: -1 | 1): void {
+    if (!this.canAdjust(field, delta)) return;
+    const control = this.form[field]();
+    control.value.set(control.value() + delta);
+    control.markAsTouched();
   }
   private resetForm(request: RollRequest): void {
     const group = request.groups[0]!;

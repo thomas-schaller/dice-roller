@@ -163,14 +163,14 @@ describe('SVG dice', () => {
     [10, 0, 9, '0 0 140 165', 'path', 3],
     [12, 1, 12, '0 0 160 160', 'polygon', 6],
     [20, 1, 20, '0 0 160 160', 'path', 6],
-    [100, 0, 99, '0 0 140 165', 'path', 6],
+    [100, 0, 99, '0 0 140 165', 'path', 3],
   ] as const)(
     'renders D%i geometry and validates its range',
     (type, min, max, box, shape, count) => {
       const { fixture, host, digits } = render(type);
       expect(host.querySelector('svg')?.getAttribute('viewBox')).toBe(box);
       expect(host.querySelectorAll(shape)).toHaveLength(count);
-      expect(digits()).toEqual(type === 100 ? ['10', '0'] : [String(type)]);
+      expect(digits()).toEqual([String(type)]);
       for (const value of [min - 1, max + 1, 1.5, NaN, Infinity, -Infinity]) {
         fixture.componentRef.setInput('value', value);
         fixture.detectChanges();
@@ -211,6 +211,19 @@ describe('SVG dice', () => {
     expect(host.getAttribute('role')).toBe('img');
     expect(host.getAttribute('aria-label')).toBe('Dé à 100 faces : ' + value);
     expect(host.querySelector('[role]')).toBeNull();
+  });
+
+  it('uses a single die for the D100 type and two dice for its result', () => {
+    const { fixture, host, digits } = render(100);
+    expect(host.querySelectorAll('svg')).toHaveLength(1);
+    expect(digits()).toEqual(['100']);
+    expect(host.classList.contains('percentile')).toBe(false);
+
+    fixture.componentRef.setInput('value', 0);
+    fixture.detectChanges();
+    expect(host.querySelectorAll('svg')).toHaveLength(2);
+    expect(digits()).toEqual(['00', '0']);
+    expect(host.classList.contains('percentile')).toBe(true);
   });
 
   it('distinguishes a missing D10 value from zero and restores the missing value', () => {

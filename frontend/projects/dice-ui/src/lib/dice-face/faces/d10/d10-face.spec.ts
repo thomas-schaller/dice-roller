@@ -10,5 +10,6 @@ it('D10Face preserves the double zero on the percentile tens die', () => {
   fixture.componentRef.setInput('value', '00');
   fixture.detectChanges();
   expect(host.querySelector('text')?.textContent?.trim()).toBe('00');
+  expect(host.querySelector('text')?.getAttribute('font-size')).toBe('40');
   expect(host.querySelector('path')?.getAttribute('d')).toContain('L70 135');
 });

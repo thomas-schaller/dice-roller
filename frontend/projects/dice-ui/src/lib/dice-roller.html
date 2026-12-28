@@ -9,7 +9,7 @@
         <span [id]="id + '-faces'">{{ copy().faces }}</span>
         <div class="choices">
           @for (face of faces; track face) {
-            <label class="choice" [class.percentile]="face === 100">
+            <label class="choice">
               <input
                 type="radio"
                 [id]="id + '-face-' + face"
@@ -22,26 +22,41 @@
           }
         </div>
       </div>
-      <label [for]="id + '-quantity'"
-        >{{ copy().quantity
-        }}<input
-          [id]="id + '-quantity'"
-          type="number"
-          [formField]="form.quantity"
-          [attr.aria-invalid]="form.quantity().invalid() && form.quantity().touched()"
-          step="1"
-          [attr.aria-describedby]="id + '-validation'"
-      /></label>
-      <label [for]="id + '-modifier'"
-        >{{ copy().modifier
-        }}<input
-          [id]="id + '-modifier'"
-          type="number"
-          [formField]="form.modifier"
-          [attr.aria-invalid]="form.modifier().invalid() && form.modifier().touched()"
-          step="1"
-          [attr.aria-describedby]="id + '-validation'"
-      /></label>
+      <div class="number-fields">
+        @for (field of numericFields; track field) {
+          <div class="number-field">
+            <label [for]="id + '-' + field">{{ copy()[field] }}</label>
+            <div class="stepper">
+              <button
+                type="button"
+                [attr.aria-label]="copy().decrease + ' ' + copy()[field]"
+                [disabled]="!canAdjust(field, -1)"
+                (click)="adjust(field, -1)"
+              >
+                −
+              </button>
+              <input
+                #numberInput
+                [id]="id + '-' + field"
+                type="number"
+                [formField]="form[field]"
+                [attr.aria-invalid]="form[field]().invalid() && form[field]().touched()"
+                step="1"
+                [attr.aria-describedby]="id + '-validation'"
+                (focus)="numberInput.select()"
+              />
+              <button
+                type="button"
+                [attr.aria-label]="copy().increase + ' ' + copy()[field]"
+                [disabled]="!canAdjust(field, 1)"
+                (click)="adjust(field, 1)"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        }
+      </div>
     </fieldset>
     <p [id]="id + '-validation'" class="hint" [class.error]="form().invalid() && form().touched()">
       @if (form.quantity().invalid() && form.quantity().touched()) {
