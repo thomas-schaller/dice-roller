@@ -102,8 +102,21 @@
         type="submit"
         [disabled]="busy() || invalid() || !!configurationError()"
       >
-        {{ copy().roll }} <span aria-hidden="true">↗</span></button
-      ><button type="button" (click)="reset()" [disabled]="busy()">{{ copy().reset }}</button>
+        {{ copy().roll }} <span aria-hidden="true">↗</span>
+      </button>
+      @if (editable()) {
+        <label class="retain">
+          <input
+            #retainInput
+            type="checkbox"
+            [id]="id + '-retain'"
+            [checked]="retain()"
+            [disabled]="busy() || !!configurationError()"
+            (change)="retain.set(retainInput.checked)"
+          />
+          {{ copy().retain }}
+        </label>
+      }
       @if (busy()) {
         <button type="button" (click)="cancel()">
           {{ state().phase === 'ROLLING' ? copy().cancel : copy().skip }}
@@ -121,7 +134,7 @@
     <p class="hint">{{ copy().warning }}</p>
   }
   <div class="result" [attr.aria-busy]="busy()" aria-live="polite" aria-atomic="true">
-    @if (state().result; as result) {
+    @if (displayedResult(); as result) {
       @for (group of result.groups; track $index) {
         <div class="result-heading">
           <span>

@@ -34,6 +34,13 @@ export type DiceRollerMode = 'simple' | 'modifier' | 'advanced';
 const MODES = ['simple', 'modifier', 'advanced'] as const;
 type EditableGroup = { faces: string; quantity: number; modifier: number };
 const DEFAULT_REQUEST = createRollRequest({ groups: [{ faces: 6, quantity: 1, modifier: 0 }] });
+
+function accumulateResult(previous: RollResult | null, latest: RollResult): RollResult {
+  return previous
+    ? { groups: [...previous.groups, ...latest.groups], total: previous.total + latest.total }
+    : latest;
+}
+
 @Component({
   host: { '[attr.lang]': 'language()' },
   selector: 'dice-roller',
@@ -64,6 +71,15 @@ export class DiceRoller implements OnDestroy {
   readonly configurationFailed = output<DiceError>();
   readonly facade = inject(DiceRollerFacade);
   readonly state = this.facade.state;
+  readonly retain = signal(false);
+  private readonly completedDisplay = signal<RollResult | null>(null);
+  private readonly retainedForRoll = signal<RollResult | null>(null);
+  readonly displayedResult = computed(() => {
+    const { phase, result } = this.state();
+    return phase === 'ANIMATING' && result
+      ? accumulateResult(this.retainedForRoll(), result)
+      : this.completedDisplay();
+  });
   readonly busy = computed(() => ['ROLLING', 'ANIMATING'].includes(this.state().phase));
   readonly copy = computed(() => translations[this.language()]);
   readonly faces = DICE_TYPES;
@@ -194,9 +210,14 @@ export class DiceRoller implements OnDestroy {
       });
     }
     const request = createRollRequest({ groups });
+    const retained = this.editable() && this.retain() ? this.completedDisplay() : null;
+    this.retainedForRoll.set(retained);
     try {
       const result = await this.facade.service.roll(request);
-      if (!this.destroyed) this.rolled.emit(result);
+      if (!this.destroyed) {
+        this.completedDisplay.set(accumulateResult(retained, result));
+        this.rolled.emit(result);
+      }
     } catch (error) {
       if (this.destroyed) return;
       const normalized = normalizeDiceError(error);
@@ -250,6 +271,9 @@ export class DiceRoller implements OnDestroy {
   }
   reset(): void {
     this.facade.service.reset();
+    this.completedDisplay.set(null);
+    this.retainedForRoll.set(null);
+    this.retain.set(false);
     this.resetForm(this.initial);
   }
   cancel(): void {

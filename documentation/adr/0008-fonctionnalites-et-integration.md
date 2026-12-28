@@ -64,3 +64,20 @@ Aucune correction silencieuse. Une erreur de configuration est distincte d'une e
 ## Conséquences
 
 Les modes FREE, PRECONFIGURED et AUTOMATIC initialement envisagés sont remplacés par les propriétés ci-dessus. L'hôte choisit le transport et la présentation. Tests des entrées, événements, indépendance, accessibilité, thème dynamique, groupe unique et conservation du résultat. Les signatures et tokens CSS exacts restent à finaliser. Aucun changement de domaine ni d'OpenAPI.
+
+## Évolution du 28 décembre 2026 — Conservation des lancers
+
+F10 est remplacée pour l'interface : le bouton Réinitialiser disparaît au profit
+d'une case Conserver, décochée par défaut, à côté du bouton de lancer. La méthode
+de réinitialisation reste disponible pour la compatibilité des intégrations.
+
+Dans les trois modes éditables, un nouveau lancer valide remplace le résultat
+affiché, sauf si Conserver est cochée : les groupes sont alors ajoutés dans
+l'ordre des lancers et leurs totaux sont cumulés. Décocher la case ne modifie pas
+l'affichage avant le prochain lancer valide. F07 reste applicable aux erreurs et
+annulations avant acceptation. Les demandes verrouillées ne proposent pas le cumul.
+
+I05 demeure inchangée : chaque événement rolled contient exclusivement le résultat
+immuable du dernier lancer. Le cumul est une projection locale de dice-ui, sans
+changement des contrats, du service applicatif, du moteur Java ni des adaptateurs.
+F14 et I09 restent inchangées : aucun historique persistant ni seuil métier.
