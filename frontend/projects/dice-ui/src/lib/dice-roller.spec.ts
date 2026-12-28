@@ -38,7 +38,8 @@ describe('Lanceur réutilisable', () => {
     const rolled = vi.fn();
     component.rolled.subscribe(rolled);
     expect(roll).not.toHaveBeenCalled();
-    expect(component.form().value()).toEqual({ faces: '6', quantity: 1, modifier: 0 });
+    const { faces, quantity, modifier } = component.form().value();
+    expect({ faces, quantity, modifier }).toEqual({ faces: '6', quantity: 1, modifier: 0 });
     await component.start();
     fixture.detectChanges();
     expect(rolled).toHaveBeenCalledTimes(1);
@@ -292,5 +293,104 @@ describe('Sélecteur visuel', () => {
     });
     expect(element.querySelectorAll('input[type=radio]:disabled')).toHaveLength(7);
     expect(element.querySelector('input[value="20"]:checked')).not.toBeNull();
+  });
+});
+
+describe('Modes de lancer', () => {
+  it('masque le modificateur en mode simple et envoie zéro', async () => {
+    const { component, fixture, element } = await render({
+      mode: 'simple',
+      request: { groups: [{ faces: 6, quantity: 1, modifier: 0 }] },
+    });
+    expect(element.querySelectorAll('input[type="number"]')).toHaveLength(1);
+    expect(element.querySelector('select')).toBeNull();
+    component.form.modifier().value.set(5);
+    await component.start();
+    fixture.detectChanges();
+    expect(roll.mock.calls[0]?.[0]).toEqual({
+      groups: [{ faces: 6, quantity: 1, modifier: 0 }],
+    });
+  });
+  it('lance plusieurs groupes en une seule demande et conserve le résultat global', async () => {
+    const { component, fixture, element } = await render({ mode: 'advanced' });
+    component.form.quantity().value.set(2);
+    component.form.modifier().value.set(1);
+    component.addGroup();
+    fixture.detectChanges();
+    component.groupsForm[1]!.faces().value.set('20');
+    component.groupsForm[1]!.modifier().value.set(-2);
+    roll.mockResolvedValue({
+      groups: [
+        { faces: 6, values: [4, 3], modifier: 1, total: 8 },
+        { faces: 20, values: [12], modifier: -2, total: 10 },
+      ],
+      total: 18,
+    });
+    await component.start();
+    fixture.detectChanges();
+    expect(roll).toHaveBeenCalledTimes(1);
+    expect(roll.mock.calls[0]?.[0]).toEqual({
+      groups: [
+        { faces: 6, quantity: 2, modifier: 1 },
+        { faces: 20, quantity: 1, modifier: -2 },
+      ],
+    });
+    expect(element.querySelectorAll('.result-heading')).toHaveLength(2);
+    expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('18');
+  });
+  it('préserve les champs masqués lors du changement de mode, sans lancer', async () => {
+    const { component, fixture, element } = await render({ showModeSelector: true });
+    component.form.modifier().value.set(3);
+    component.changeMode('advanced');
+    component.addGroup();
+    fixture.detectChanges();
+    component.groupsForm[1]!.faces().value.set('20');
+    component.changeMode('simple');
+    fixture.detectChanges();
+    expect(element.querySelectorAll('input[type="number"]')).toHaveLength(1);
+    component.changeMode('advanced');
+    fixture.detectChanges();
+    expect(component.form.modifier().value()).toBe(3);
+    expect(component.groupsForm[1]!.faces().value()).toBe('20');
+    expect(roll).not.toHaveBeenCalled();
+    component.removeGroup(1);
+    fixture.detectChanges();
+    expect(component.activeGroups()).toHaveLength(1);
+    expect(component.canRemoveGroup()).toBe(false);
+  });
+  it('refuse un groupe avancé invalide et limite le nombre de groupes', async () => {
+    const { component } = await render({ mode: 'advanced' });
+    component.addGroup();
+    component.groupsForm[1]!.quantity().value.set(101);
+    await component.start();
+    expect(roll).not.toHaveBeenCalled();
+    for (let index = 0; index < 25; index++) component.addGroup();
+    expect(component.activeGroups()).toHaveLength(20);
+    expect(component.canAddGroup()).toBe(false);
+  });
+  it('permet le lancer automatique d’une demande avancée imposée par un hôte', async () => {
+    const request = {
+      groups: [
+        { faces: 6, quantity: 1, modifier: 0 },
+        { faces: 20, quantity: 1, modifier: 2 },
+      ],
+    };
+    roll.mockResolvedValue({
+      groups: [
+        { faces: 6, values: [4], modifier: 0, total: 4 },
+        { faces: 20, values: [10], modifier: 2, total: 12 },
+      ],
+      total: 16,
+    });
+    const { component, element } = await render({
+      mode: 'advanced',
+      request,
+      editable: false,
+      autoRoll: true,
+    });
+    expect(component.configurationError()).toBeNull();
+    expect(roll).toHaveBeenCalledTimes(1);
+    expect(roll.mock.calls[0]?.[0]).toEqual(request);
+    expect(element.querySelectorAll('input[type="radio"]:disabled')).toHaveLength(14);
   });
 });

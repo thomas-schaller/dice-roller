@@ -39,6 +39,12 @@ const errorsEn: Record<DiceErrorCode, string> = {
 export const translations = {
   fr: {
     title: 'Lanceur de dés',
+    mode: 'Mode de lancer',
+    modes: { simple: 'Simple', modifier: 'Avec modificateur', advanced: 'Avancé' },
+    group: 'Groupe',
+    addGroup: 'Ajouter un groupe',
+    removeGroup: 'Supprimer le groupe',
+    simpleValidation: 'De 1 à 100 dés.',
     faces: 'Type de dé',
     quantity: 'Nombre de dés',
     modifier: 'Modificateur',
@@ -54,7 +60,7 @@ export const translations = {
     quantityError: 'Choisissez un nombre entier de dés entre 1 et 100.',
     modifierError: 'Choisissez un modificateur entier entre −2147483648 et 2147483647.',
     configuration:
-      'Un seul groupe est accepté ici. Le mode automatique exige un formulaire verrouillé.',
+      'La demande doit correspondre au mode choisi. Le mode automatique exige un formulaire verrouillé.',
     warning: 'Présentation simplifiée : le résultat du moteur est conservé.',
     phases: {
       IDLE: 'Prêt à lancer',
@@ -68,6 +74,12 @@ export const translations = {
   },
   en: {
     title: 'Dice Roller',
+    mode: 'Roll mode',
+    modes: { simple: 'Simple', modifier: 'With modifier', advanced: 'Advanced' },
+    group: 'Group',
+    addGroup: 'Add a group',
+    removeGroup: 'Remove group',
+    simpleValidation: 'From 1 to 100 dice.',
     faces: 'Die type',
     quantity: 'Number of dice',
     modifier: 'Modifier',
@@ -82,7 +94,8 @@ export const translations = {
     validation: 'From 1 to 100 dice. Use a whole-number modifier, positive or negative.',
     quantityError: 'Choose a whole number of dice between 1 and 100.',
     modifierError: 'Choose a whole-number modifier between −2147483648 and 2147483647.',
-    configuration: 'Only one group is supported here. Automatic rolls require locked controls.',
+    configuration:
+      'The request must match the selected mode. Automatic rolls require locked controls.',
     warning: 'Simplified presentation: the engine result is preserved.',
     phases: {
       IDLE: 'Ready to roll',

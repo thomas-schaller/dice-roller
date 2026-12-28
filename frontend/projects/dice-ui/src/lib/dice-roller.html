@@ -5,73 +5,102 @@
   <form (submit)="$event.preventDefault(); start()">
     <fieldset [disabled]="!editable() || busy()">
       <legend class="sr-only">{{ copy().title }}</legend>
-      <div class="selector" role="radiogroup" [attr.aria-labelledby]="id + '-faces'">
-        <span [id]="id + '-faces'">{{ copy().faces }}</span>
-        <div class="choices">
-          @for (face of faces; track face) {
-            <label class="choice">
-              <input
-                type="radio"
-                [id]="id + '-face-' + face"
-                [value]="face.toString()"
-                [formField]="form.faces"
-              />
-              <dice-face [type]="face" [decorative]="true" />
-              <span>D{{ face }}</span>
-            </label>
-          }
+      @if (showModeSelector() && editable()) {
+        <div class="mode">
+          <label [for]="id + '-mode'">{{ copy().mode }}</label>
+          <select #modeSelect [id]="id + '-mode'" (change)="changeMode(modeSelect.value)">
+            @for (mode of modes; track mode) {
+              <option [value]="mode" [selected]="mode === activeMode()">
+                {{ copy().modes[mode] }}
+              </option>
+            }
+          </select>
         </div>
-      </div>
-      <div class="number-fields">
-        @for (field of numericFields; track field) {
-          <div class="number-field">
-            <label [for]="id + '-' + field">{{ copy()[field] }}</label>
-            <div class="stepper">
-              <button
-                type="button"
-                [attr.aria-label]="copy().decrease + ' ' + copy()[field]"
-                [disabled]="!canAdjust(field, -1)"
-                (click)="adjust(field, -1)"
-              >
-                −
-              </button>
-              <input
-                #numberInput
-                [id]="id + '-' + field"
-                type="number"
-                [formField]="form[field]"
-                [attr.aria-invalid]="form[field]().invalid() && form[field]().touched()"
-                step="1"
-                [attr.aria-describedby]="id + '-validation'"
-                (focus)="numberInput.select()"
-              />
-              <button
-                type="button"
-                [attr.aria-label]="copy().increase + ' ' + copy()[field]"
-                [disabled]="!canAdjust(field, 1)"
-                (click)="adjust(field, 1)"
-              >
-                +
-              </button>
+      }
+      @for (group of activeGroups(); track $index; let index = $index) {
+        @let groupId = id + '-group-' + index;
+        <div class="group-fields" [class.group-bordered]="activeMode() === 'advanced'">
+          @if (activeMode() === 'advanced') {
+            <div class="group-heading">
+              <strong>{{ copy().group }} {{ index + 1 }}</strong>
+              @if (editable()) {
+                <button type="button" [disabled]="!canRemoveGroup()" (click)="removeGroup(index)">
+                  {{ copy().removeGroup }} {{ index + 1 }}
+                </button>
+              }
+            </div>
+          }
+          <div class="selector" role="radiogroup" [attr.aria-labelledby]="groupId + '-faces'">
+            <span [id]="groupId + '-faces'">{{ copy().faces }}</span>
+            <div class="choices">
+              @for (face of faces; track face) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    [id]="groupId + '-face-' + face"
+                    [value]="face.toString()"
+                    [formField]="group.faces"
+                  />
+                  <dice-face [type]="face" [decorative]="true" />
+                  <span>D{{ face }}</span>
+                </label>
+              }
             </div>
           </div>
-        }
-      </div>
-    </fieldset>
-    <p [id]="id + '-validation'" class="hint" [class.error]="form().invalid() && form().touched()">
-      @if (form.quantity().invalid() && form.quantity().touched()) {
-        {{ copy().quantityError }}
-      } @else if (form.modifier().invalid() && form.modifier().touched()) {
-        {{ copy().modifierError }}
-      } @else {
-        {{ copy().validation }}
+          <div class="number-fields">
+            @for (field of numericFields(); track field) {
+              <div class="number-field">
+                <label [for]="groupId + '-' + field">{{ copy()[field] }}</label>
+                <div class="stepper">
+                  <button
+                    type="button"
+                    [attr.aria-label]="copy().decrease + ' ' + copy()[field]"
+                    [disabled]="!canAdjust(field, -1, index)"
+                    (click)="adjust(field, -1, index)"
+                  >
+                    −
+                  </button>
+                  <input
+                    #numberInput
+                    [id]="groupId + '-' + field"
+                    type="number"
+                    [formField]="group[field]"
+                    [attr.aria-invalid]="group[field]().invalid() && group[field]().touched()"
+                    step="1"
+                    [attr.aria-describedby]="id + '-validation'"
+                    (focus)="numberInput.select()"
+                  />
+                  <button
+                    type="button"
+                    [attr.aria-label]="copy().increase + ' ' + copy()[field]"
+                    [disabled]="!canAdjust(field, 1, index)"
+                    (click)="adjust(field, 1, index)"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
       }
+      @if (activeMode() === 'advanced' && editable()) {
+        <button class="add-group" type="button" [disabled]="!canAddGroup()" (click)="addGroup()">
+          {{ copy().addGroup }}
+        </button>
+      }
+    </fieldset>
+    <p [id]="id + '-validation'" class="hint" [class.error]="!!validationError()">
+      {{
+        validationError() ??
+          (activeMode() === 'simple' ? copy().simpleValidation : copy().validation)
+      }}
     </p>
     <div class="actions">
       <button
         class="primary"
         type="submit"
-        [disabled]="busy() || form().invalid() || !!configurationError()"
+        [disabled]="busy() || invalid() || !!configurationError()"
       >
         {{ copy().roll }} <span aria-hidden="true">↗</span></button
       ><button type="button" (click)="reset()" [disabled]="busy()">{{ copy().reset }}</button>
@@ -95,10 +124,13 @@
     @if (state().result; as result) {
       @for (group of result.groups; track $index) {
         <div class="result-heading">
-          <span
-            >{{ group.values.length }}D{{ group.faces }} {{ group.modifier >= 0 ? '+' : '−' }}
-            {{ group.modifier < 0 ? -group.modifier : group.modifier }}</span
-          >
+          <span>
+            {{ group.values.length }}D{{ group.faces }}
+            @if (group.modifier !== 0) {
+              {{ group.modifier > 0 ? '+' : '−' }}
+              {{ group.modifier < 0 ? -group.modifier : group.modifier }}
+            }
+          </span>
         </div>
         <ol class="dice-values">
           @for (value of group.values; track $index) {

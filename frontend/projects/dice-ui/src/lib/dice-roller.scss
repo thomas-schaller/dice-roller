@@ -23,7 +23,7 @@
 
 fieldset {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   border: 0;
   padding: 0;
@@ -39,8 +39,49 @@ label {
 }
 
 input,
-button {
+button,
+select {
   font: inherit;
+}
+
+select {
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border: 1px solid var(--dice-border, #d6dfd9);
+  border-radius: 0.65rem;
+  color: inherit;
+  background: var(--dice-field-surface, #f7faf8);
+}
+
+.mode {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 24rem;
+}
+
+.group-fields {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.group-bordered {
+  padding: 0.5rem;
+  border: 1px solid var(--dice-border, #d6dfd9);
+  border-radius: 0.75rem;
+}
+
+.group-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  gap: 0.5rem;
+}
+
+.add-group {
+  justify-self: start;
 }
 
 input[type='number'] {
@@ -107,7 +148,7 @@ fieldset:disabled {
   cursor: default;
 }
 
-:where(input[type='number'], button):focus-visible {
+:where(input[type='number'], button, select):focus-visible {
   outline: 3px solid var(--dice-selection, #cd7d26);
   outline-offset: 3px;
 }
