@@ -221,3 +221,38 @@ test('champs compacts et remplacement après reprise du focus', async ({ page })
   expect(quantityBox?.y).toBe(modifierBox?.y);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('change de mode et lance une seule expression multigroupe', async ({ page }) => {
+  await page.route('**/api/v1/rolls', async (route) => {
+    expect(route.request().postDataJSON()).toEqual({
+      groups: [
+        { faces: 6, quantity: 2, modifier: 0 },
+        { faces: 20, quantity: 1, modifier: 2 },
+      ],
+    });
+    await route.fulfill({
+      json: {
+        groups: [
+          { faces: 6, values: [3, 4], modifier: 0, total: 7 },
+          { faces: 20, values: [12], modifier: 2, total: 14 },
+        ],
+        total: 21,
+      },
+    });
+  });
+  await page.goto('/');
+  const mode = page.getByRole('combobox', { name: 'Mode de lancer' });
+  await expect(mode).toHaveValue('modifier');
+  await mode.selectOption('simple');
+  await expect(page.getByRole('spinbutton')).toHaveCount(1);
+  await mode.selectOption('advanced');
+  await page.getByRole('button', { name: 'Ajouter un groupe' }).click();
+  const groups = page.locator('.group-fields');
+  await expect(groups).toHaveCount(2);
+  await groups.nth(0).getByRole('spinbutton', { name: 'Nombre de dés' }).fill('2');
+  await groups.nth(1).getByRole('radio', { name: 'D20' }).check();
+  await groups.nth(1).getByRole('spinbutton', { name: 'Modificateur' }).fill('2');
+  await page.getByRole('button', { name: 'Lancer les dés' }).click();
+  await expect(page.getByTestId('roll-total')).toHaveText('21');
+  await expect(page.locator('.result-heading')).toHaveCount(2);
+});

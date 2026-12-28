@@ -2,7 +2,7 @@
 
 Le moteur Java reste la seule source des tirages. Le frontend valide les demandes
 et la cohérence des réponses sans remplacer les résultats calculés. Le composant
-V1 expose un seul groupe ; les contrats et transports acceptent de 1 à 20 groupes.
+dispose de trois modes, dont un mode avancé (1 à 20 groupes).
 Le rendu est statique HTML/SVG, sans Three.js ni ressources distantes.
 
 ## Démarrage avec Docker Compose
@@ -68,9 +68,19 @@ applicatif avec état dans l’injecteur racine.
 
 `request` vaut 1D6 sans modificateur par défaut ; `editable=true` et
 `autoRoll=false`. Les entrées `editable=true` et `autoRoll=true` ensemble sont
-refusées, ainsi que toute expression multigroupe dans l’UI. L’automatisme lance
+refusées. Le mode par défaut reste `modifier` (un groupe), comme auparavant.
+Une demande multigroupe impose `mode="advanced"`. Le mode `simple` impose
+un groupe sans modificateur. L’automatisme lance
 une seule fois à chaque activation false → true, ou lors de la première création
 avec autoRoll=true. Changer la langue ne relance pas les dés.
+
+Le type public `DiceRollerMode` accepte `simple`, `modifier` et `advanced`.
+Par défaut, le sélecteur est masqué : l’hôte fixe le mode via l’entrée `mode`.
+Web et Android activent explicitement `[showModeSelector]="true"`. Le mode
+simple masque le modificateur et envoie zéro ; le mode avancé autorise jusqu’à
+20 groupes avec un modificateur signé par groupe. Le changement de mode
+n'effectue aucun lancer et préserve les groupes et valeurs temporairement masqués.
+Réinitialiser restaure la demande initiale dans le mode courant.
 
 `rolled` transporte une copie profondément figée du résultat après présentation
 normale ou de secours. `rollFailed` transporte une `DiceError` avec code stable,

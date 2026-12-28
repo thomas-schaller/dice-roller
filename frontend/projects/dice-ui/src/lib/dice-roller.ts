@@ -8,12 +8,13 @@ import {
   computed,
   effect,
   inject,
+  linkedSignal,
   input,
   output,
   signal,
   untracked,
 } from '@angular/core';
-import { form, FormField, required, min, max, validate } from '@angular/forms/signals';
+import { applyEach, form, FormField, required, min, max, validate } from '@angular/forms/signals';
 import { DiceRollerFacade, provideDiceRollerInstance } from '@thomas-schaller/dice-angular';
 import {
   createRollRequest,
@@ -23,11 +24,15 @@ import {
   normalizeDiceError,
   isDiceType,
   validateRollRequest,
+  type RollGroupRequest,
   type RollRequest,
   type RollResult,
 } from '@thomas-schaller/dice-contracts';
 import { translations, type DiceLanguage } from './translations';
 import { DiceFace } from './dice-face/dice-face';
+export type DiceRollerMode = 'simple' | 'modifier' | 'advanced';
+const MODES = ['simple', 'modifier', 'advanced'] as const;
+type EditableGroup = { faces: string; quantity: number; modifier: number };
 const DEFAULT_REQUEST = createRollRequest({ groups: [{ faces: 6, quantity: 1, modifier: 0 }] });
 @Component({
   host: { '[attr.lang]': 'language()' },
@@ -46,6 +51,13 @@ export class DiceRoller implements OnDestroy {
   readonly editable = input(true, { transform: booleanAttribute });
   readonly autoRoll = input(false, { transform: booleanAttribute });
   readonly language = input<DiceLanguage>('fr');
+  readonly mode = input<DiceRollerMode>('modifier');
+  readonly showModeSelector = input(false, { transform: booleanAttribute });
+  private readonly selectedMode = linkedSignal(() => this.mode());
+  readonly activeMode = computed(() =>
+    this.showModeSelector() ? this.selectedMode() : this.mode(),
+  );
+  readonly modes = MODES;
   readonly rolled = output<RollResult>();
   readonly rollFailed = output<DiceError>();
   readonly cancelled = output<void>();
@@ -55,30 +67,79 @@ export class DiceRoller implements OnDestroy {
   readonly busy = computed(() => ['ROLLING', 'ANIMATING'].includes(this.state().phase));
   readonly copy = computed(() => translations[this.language()]);
   readonly faces = DICE_TYPES;
-  readonly numericFields = ['quantity', 'modifier'] as const;
-  private readonly model = signal({ faces: '6', quantity: 1, modifier: 0 });
-  readonly form = form(this.model, (path) => {
-    required(path.faces);
-    validate(path.faces, ({ value }) =>
-      DICE_TYPES.some((faces) => String(faces) === value()) ? null : { kind: 'diceType' },
-    );
-    required(path.quantity);
-    min(path.quantity, 1);
-    max(path.quantity, 100);
-    validate(path.quantity, ({ value }) =>
-      Number.isInteger(value()) ? null : { kind: 'integer' },
-    );
-    required(path.modifier);
-    min(path.modifier, DICE_LIMITS.minModifier);
-    max(path.modifier, DICE_LIMITS.maxModifier);
-    validate(path.modifier, ({ value }) =>
-      Number.isInteger(value()) ? null : { kind: 'integer' },
-    );
+  readonly numericFields = computed(() =>
+    this.activeMode() === 'simple'
+      ? (['quantity'] as const)
+      : (['quantity', 'modifier'] as const),
+  );
+  private readonly model = signal<EditableGroup[]>([{ faces: '6', quantity: 1, modifier: 0 }]);
+  readonly groupsForm = form(this.model, (path) => {
+    applyEach(path, (group) => {
+      required(group.faces);
+      validate(group.faces, ({ value }) =>
+        DICE_TYPES.some((faces) => String(faces) === value()) ? null : { kind: 'diceType' },
+      );
+      required(group.quantity);
+      min(group.quantity, DICE_LIMITS.minQuantity);
+      max(group.quantity, DICE_LIMITS.maxQuantity);
+      validate(group.quantity, ({ value }) =>
+        Number.isInteger(value()) ? null : { kind: 'integer' },
+      );
+      required(group.modifier);
+      min(group.modifier, DICE_LIMITS.minModifier);
+      max(group.modifier, DICE_LIMITS.maxModifier);
+      validate(group.modifier, ({ value }) =>
+        Number.isInteger(value()) ? null : { kind: 'integer' },
+      );
+    });
   });
+  get form() {
+    return this.groupsForm[0]!;
+  }
+  readonly activeGroups = computed(() => {
+    const count = this.activeMode() === 'advanced' ? this.model().length : 1;
+    return Array.from({ length: count }, (_, index) => this.groupsForm[index]!);
+  });
+  readonly invalid = computed(() =>
+    this.activeGroups().some(
+      (group) =>
+        group.faces().invalid() ||
+        group.quantity().invalid() ||
+        (this.activeMode() !== 'simple' && group.modifier().invalid()),
+    ),
+  );
+  readonly validationError = computed(() => {
+    for (const group of this.activeGroups()) {
+      if (group.quantity().invalid() && group.quantity().touched())
+        return this.copy().quantityError;
+      if (this.activeMode() !== 'simple' && group.modifier().invalid() && group.modifier().touched())
+        return this.copy().modifierError;
+    }
+    return null;
+  });
+  readonly canAddGroup = computed(
+    () =>
+      this.editable() &&
+      !this.busy() &&
+      this.activeMode() === 'advanced' &&
+      this.model().length < DICE_LIMITS.maxGroups,
+  );
+  readonly canRemoveGroup = computed(
+    () =>
+      this.editable() &&
+      !this.busy() &&
+      this.activeMode() === 'advanced' &&
+      this.model().length > DICE_LIMITS.minGroups,
+  );
   readonly configurationError = computed(() => {
     try {
       validateRollRequest(this.request());
-      if (this.request().groups.length !== 1 || (this.editable() && this.autoRoll()))
+      if (
+        !MODES.some((mode) => mode === this.mode()) ||
+        (this.mode() !== 'advanced' && this.request().groups.length !== 1) ||
+        (this.mode() === 'simple' && this.request().groups[0]!.modifier !== 0) ||
+        (this.editable() && this.autoRoll())
+      )
         throw new DiceError('INVALID_CONFIGURATION');
       return null;
     } catch (error) {
@@ -117,14 +178,20 @@ export class DiceRoller implements OnDestroy {
   }
   async start(): Promise<void> {
     if (this.destroyed || this.busy() || this.configurationError()) return;
-    this.form().markAsTouched();
-    if (this.form().invalid()) return;
-    const value = this.form().value();
-    const faces = Number(value.faces);
-    if (!isDiceType(faces)) return;
-    const request = createRollRequest({
-      groups: [{ faces, quantity: value.quantity, modifier: value.modifier }],
-    });
+    for (const group of this.activeGroups()) group().markAsTouched();
+    if (this.invalid()) return;
+    const groups: RollGroupRequest[] = [];
+    for (const group of this.activeGroups()) {
+      const value = group().value();
+      const faces = Number(value.faces);
+      if (!isDiceType(faces)) return;
+      groups.push({
+        faces,
+        quantity: value.quantity,
+        modifier: this.activeMode() === 'simple' ? 0 : value.modifier,
+      });
+    }
+    const request = createRollRequest({ groups });
     try {
       const result = await this.facade.service.roll(request);
       if (!this.destroyed) this.rolled.emit(result);
@@ -135,8 +202,23 @@ export class DiceRoller implements OnDestroy {
       else this.rollFailed.emit(normalized);
     }
   }
-  canAdjust(field: 'quantity' | 'modifier', delta: -1 | 1): boolean {
-    const value = this.form[field]().value();
+  changeMode(value: string): void {
+    if (!this.showModeSelector() || !this.editable() || this.busy()) return;
+    const mode = MODES.find((entry) => entry === value);
+    if (mode) this.selectedMode.set(mode);
+  }
+  addGroup(): void {
+    if (!this.canAddGroup()) return;
+    this.model.update((groups) => [...groups, { faces: '6', quantity: 1, modifier: 0 }]);
+  }
+  removeGroup(index: number): void {
+    if (!this.canRemoveGroup() || index < 0 || index >= this.model().length) return;
+    this.model.update((groups) => groups.filter((_, position) => position !== index));
+  }
+  canAdjust(field: 'quantity' | 'modifier', delta: -1 | 1, index = 0): boolean {
+    const group = this.activeGroups()[index];
+    if (!group || !this.numericFields().some((entry) => entry === field)) return false;
+    const value = group[field]().value();
     const minValue = field === 'quantity' ? DICE_LIMITS.minQuantity : DICE_LIMITS.minModifier;
     const maxValue = field === 'quantity' ? DICE_LIMITS.maxQuantity : DICE_LIMITS.maxModifier;
     return (
@@ -149,19 +231,20 @@ export class DiceRoller implements OnDestroy {
       value + delta <= maxValue
     );
   }
-  adjust(field: 'quantity' | 'modifier', delta: -1 | 1): void {
-    if (!this.canAdjust(field, delta)) return;
-    const control = this.form[field]();
+  adjust(field: 'quantity' | 'modifier', delta: -1 | 1, index = 0): void {
+    if (!this.canAdjust(field, delta, index)) return;
+    const control = this.activeGroups()[index]![field]();
     control.value.set(control.value() + delta);
     control.markAsTouched();
   }
   private resetForm(request: RollRequest): void {
-    const group = request.groups[0]!;
-    this.form().reset({
-      faces: String(group.faces),
-      quantity: group.quantity,
-      modifier: group.modifier,
-    });
+    this.groupsForm().reset(
+      request.groups.map((group) => ({
+        faces: String(group.faces),
+        quantity: group.quantity,
+        modifier: group.modifier,
+      })),
+    );
   }
   reset(): void {
     this.facade.service.reset();
