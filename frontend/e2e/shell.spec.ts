@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test';
 const response = { groups: [{ faces: 6, values: [4], modifier: 0, total: 4 }], total: 4 };
-test('lance avec le serveur, conserve le résultat après erreur et réinitialise', async ({
-  page,
-}, testInfo) => {
+test('lance avec le serveur et conserve le résultat après erreur', async ({ page }, testInfo) => {
   let requests = 0;
   await page.route('**/api/v1/rolls', async (route) => {
     requests++;
@@ -25,9 +23,35 @@ test('lance avec le serveur, conserve le résultat après erreur et réinitialis
   await expect(page.getByRole('alert')).toContainText('moteur');
   await expect(page.getByTestId('roll-total')).toHaveText('4');
   expect(requests).toBe(2);
-  await page.getByRole('button', { name: 'Réinitialiser' }).click();
-  await expect(page.getByTestId('roll-total')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Réinitialiser' })).toHaveCount(0);
 });
+test('cumule les dés à la demande puis remplace le résultat, y compris sur mobile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.route('**/api/v1/rolls', (route) => route.fulfill({ json: response }));
+  await page.goto('/');
+  const retain = page.getByRole('checkbox', { name: 'Conserver' });
+  const button = page.getByRole('button', { name: 'Lancer les dés' });
+  await expect(retain).not.toBeChecked();
+  const retainBox = await retain.boundingBox();
+  const buttonBox = await button.boundingBox();
+  expect(retainBox!.y).toBeGreaterThanOrEqual(buttonBox!.y);
+  expect(retainBox!.y + retainBox!.height).toBeLessThanOrEqual(buttonBox!.y + buttonBox!.height);
+  await button.click();
+  await expect(page.getByTestId('roll-total')).toHaveText('4');
+  await retain.check();
+  await button.click();
+  await expect(page.getByTestId('roll-total')).toHaveText('8');
+  await expect(page.locator('.result dice-face')).toHaveCount(2);
+  await retain.uncheck();
+  await expect(page.getByTestId('roll-total')).toHaveText('8');
+  await button.click();
+  await expect(page.getByTestId('roll-total')).toHaveText('4');
+  await expect(page.locator('.result dice-face')).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('change de langue et de thème sans lancer, fonctionne au clavier sur mobile', async ({
   page,
 }, testInfo) => {

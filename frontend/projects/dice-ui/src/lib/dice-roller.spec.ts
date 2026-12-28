@@ -146,6 +146,122 @@ describe('Lanceur réutilisable', () => {
     await component.start();
     expect(roll).not.toHaveBeenCalled();
   });
+  it.each(['simple', 'modifier', 'advanced'] as const)(
+    'cumule les lancers en mode %s sans cumuler les événements',
+    async (mode) => {
+      const { component, fixture, element } = await render({ mode });
+      const rolled = vi.fn();
+      component.rolled.subscribe(rolled);
+      const retain = element.querySelector<HTMLInputElement>('input[type="checkbox"]')!;
+      expect(retain.checked).toBe(false);
+      expect(element.textContent).not.toContain('Réinitialiser');
+
+      await component.start();
+      fixture.detectChanges();
+      expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('4');
+
+      retain.click();
+      fixture.detectChanges();
+      const second = {
+        groups: [{ faces: 8 as const, values: [5], modifier: 0, total: 5 }],
+        total: 5,
+      };
+      component.form.faces().value.set('8');
+      roll.mockResolvedValue(second);
+      await component.start();
+      fixture.detectChanges();
+      expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('9');
+      expect(element.querySelectorAll('.result dice-face')).toHaveLength(2);
+      expect(rolled).toHaveBeenNthCalledWith(2, second);
+      expect(component.state().result).toEqual(second);
+
+      await component.start();
+      fixture.detectChanges();
+      expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('14');
+      expect(rolled).toHaveBeenNthCalledWith(3, second);
+
+      retain.click();
+      fixture.detectChanges();
+      expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('14');
+      await component.start();
+      fixture.detectChanges();
+      expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('5');
+      expect(element.querySelectorAll('.result dice-face')).toHaveLength(1);
+      expect(rolled).toHaveBeenCalledTimes(4);
+      expect(rolled).toHaveBeenNthCalledWith(4, second);
+    },
+  );
+  it('préserve le cumul en cas d’échec ou d’annulation avant acceptation', async () => {
+    const { component, fixture, element } = await render();
+    await component.start();
+    fixture.detectChanges();
+    const retain = element.querySelector<HTMLInputElement>('input[type="checkbox"]')!;
+    retain.click();
+    fixture.detectChanges();
+    await component.start();
+    fixture.detectChanges();
+    expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('8');
+
+    roll.mockRejectedValueOnce(new DiceError('NETWORK_ERROR'));
+    await component.start();
+    fixture.detectChanges();
+    expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('8');
+
+    roll.mockReturnValueOnce(new Promise(() => {}));
+    const operation = component.start();
+    fixture.detectChanges();
+    expect(retain.disabled).toBe(true);
+    expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('8');
+    component.cancel();
+    await operation;
+    fixture.detectChanges();
+    expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('8');
+
+    await component.start();
+    fixture.detectChanges();
+    expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('12');
+  });
+  it('cumule les groupes et modificateurs et accepte de passer la présentation', async () => {
+    const { component, fixture, element } = await render({ mode: 'advanced' });
+    await component.start();
+    fixture.detectChanges();
+    element.querySelector<HTMLInputElement>('input[type="checkbox"]')!.click();
+    fixture.detectChanges();
+
+    component.form.modifier().value.set(-2);
+    component.addGroup();
+    fixture.detectChanges();
+    component.groupsForm[1]!.faces().value.set('20');
+    component.groupsForm[1]!.modifier().value.set(1);
+    const latest = {
+      groups: [
+        { faces: 6 as const, values: [4], modifier: -2, total: 2 },
+        { faces: 20 as const, values: [10], modifier: 1, total: 11 },
+      ],
+      total: 13,
+    };
+    roll.mockResolvedValueOnce(latest);
+    animate.mockReturnValueOnce(new Promise(() => {}));
+    const rolled = vi.fn();
+    component.rolled.subscribe(rolled);
+
+    const operation = component.start();
+    await vi.waitFor(() => expect(component.state().phase).toBe('ANIMATING'));
+    fixture.detectChanges();
+    expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('17');
+    expect(element.querySelectorAll('.result-heading')).toHaveLength(3);
+    expect(rolled).not.toHaveBeenCalled();
+
+    component.cancel();
+    await operation;
+    fixture.detectChanges();
+    expect(element.querySelector('[data-testid="roll-total"]')?.textContent).toBe('17');
+    expect(rolled).toHaveBeenCalledExactlyOnceWith(latest);
+  });
+  it('masque la conservation pour une demande imposée par un hôte', async () => {
+    const { element } = await render({ editable: false });
+    expect(element.querySelector('input[type="checkbox"]')).toBeNull();
+  });
   it('conserve le dernier résultat après une erreur et le supprime à la réinitialisation', async () => {
     const { component, fixture, element } = await render();
     await component.start();
@@ -246,6 +362,7 @@ describe('Lanceur réutilisable', () => {
   it('traduit les contrôles en anglais', async () => {
     const { element } = await render({ language: 'en' });
     expect(element.textContent).toContain('Roll the dice');
+    expect(element.textContent).toContain('Keep');
     expect(element.lang).toBe('en');
   });
 });

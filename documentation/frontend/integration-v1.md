@@ -80,10 +80,12 @@ Web et Android activent explicitement `[showModeSelector]="true"`. Le mode
 simple masque le modificateur et envoie zéro ; le mode avancé autorise jusqu’à
 20 groupes avec un modificateur signé par groupe. Le changement de mode
 n'effectue aucun lancer et préserve les groupes et valeurs temporairement masqués.
-Réinitialiser restaure la demande initiale dans le mode courant.
+Le bouton Réinitialiser est supprimé. La méthode publique `reset()` reste
+disponible pour les intégrations existantes.
 
 `rolled` transporte une copie profondément figée du résultat après présentation
-normale ou de secours. `rollFailed` transporte une `DiceError` avec code stable,
+normale ou de secours. Il ne contient que le dernier lancer, même lorsque
+l’affichage cumule plusieurs lancers. `rollFailed` transporte une `DiceError` avec code stable,
 paramètres structurés et cause technique facultative. Les messages techniques
 ne sont pas affichés directement. `configurationFailed` est distinct des erreurs
 de lancer. `cancelled` concerne uniquement l’abandon avant acceptation du résultat.
@@ -99,8 +101,15 @@ peuvent pas interrompre le lancer. La façade Angular adapte l’état en signal
 
 Aucun lancer concurrent dans une instance, aucun retry automatique. Le dernier
 résultat reste affiché pendant un nouveau lancer ou après son échec, et est
-remplacé seulement après validation d’un nouveau résultat. Réinitialiser restaure
-l’expression initiale et efface le résultat. Pendant l’attente moteur, annuler
+remplacé seulement après validation d’un nouveau résultat. Dans les trois modes
+éditables, la case **Conserver** (décochée par défaut) ajoute les groupes et totaux
+des nouveaux lancers acceptés au résultat affiché. Décocher la case n’efface rien
+immédiatement : le prochain lancer valide remplace le cumul. Un refus ou une
+annulation avant acceptation ne le modifie pas. Les demandes verrouillées
+n’offrent pas cette option. Le cumul est local à l’instance de `dice-ui` ; il
+n’est ni transmis au moteur ni émis par `rolled`. Les seuils restent du ressort
+de l’hôte ou du joueur. La méthode `reset()` restaure l’expression initiale,
+efface le résultat et décoche la case. Pendant l’attente moteur, annuler
 abandonne l’attente ; le calcul distant peut continuer. Après acceptation, passer
 la présentation termine normalement avec le même résultat. Une erreur ou un délai
 graphique conserve le résultat et renseigne `state.warning`.
