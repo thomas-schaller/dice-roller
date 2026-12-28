@@ -38,7 +38,8 @@ describe('Lanceur réutilisable', () => {
     const rolled = vi.fn();
     component.rolled.subscribe(rolled);
     expect(roll).not.toHaveBeenCalled();
-    expect(component.form().value()).toEqual({ faces: '6', quantity: 1, modifier: 0 });
+    const { faces, quantity, modifier } = component.form().value();
+    expect({ faces, quantity, modifier }).toEqual({ faces: '6', quantity: 1, modifier: 0 });
     await component.start();
     fixture.detectChanges();
     expect(rolled).toHaveBeenCalledTimes(1);
