@@ -29,7 +29,7 @@ export type { D6DisplayMode } from './faces/d6/d6-face';
     '[attr.role]': "decorative() ? null : 'img'",
     '[attr.aria-hidden]': 'decorative() || null',
     '[attr.aria-label]': 'decorative() ? null : label()',
-    '[class.percentile]': 'type() === 100',
+    '[class.percentile]': 'type() === 100 && value() !== undefined',
   },
   imports: [D4Face, D6Face, D8Face, D10Face, D12Face, D20Face, D100Face],
   standalone: true,

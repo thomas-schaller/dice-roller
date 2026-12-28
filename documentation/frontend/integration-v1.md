@@ -189,7 +189,7 @@ Le formulaire utilise Signal Forms (`@angular/forms/signals`), dont les API `for
 et `FormField` sont stables depuis Angular 22.0 dans la version 22.3.4 retenue.
 Le modèle signal constitue la source de vérité ; le schéma fournit validation et
 attributs natifs min/max. Le sélecteur S12 regroupe sept boutons radio natifs.
-Chaque option associe un libellé de D4 à D100 à un `DiceFace` décoratif sans valeur.
+Chaque option associe un libellé de D4 à D100 à un `DiceFace` décoratif sans valeur. Le D100 sans valeur affiche un seul dé marqué 100 ; le résultat conserve les deux D10. Quantité et modificateur sont sur une ligne avec boutons +/− et sélection du champ numérique à la prise de focus.
 La touche Tab place le focus sur le choix actif et les flèches changent le type
 sans lancer les dés. Le groupe est désactivé pendant le lancer, l’animation et
 en lecture seule. La réinitialisation restaure le type de la requête initiale.

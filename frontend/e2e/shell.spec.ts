@@ -199,3 +199,25 @@ test('affiche uniquement le bandeau et le lanceur avec leur icône locale', asyn
   await expect(page.getByTestId('roll-total')).toHaveText('4');
   await expect(page.locator('.result-heading')).not.toContainText('Groupe');
 });
+
+test('champs compacts et remplacement après reprise du focus', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/');
+  const quantity = page.getByRole('spinbutton', { name: 'Nombre de dés' });
+  const modifier = page.getByRole('spinbutton', { name: 'Modificateur' });
+  await expect(page.getByRole('button', { name: 'Diminuer Nombre de dés' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Augmenter Nombre de dés' }).click();
+  await expect(quantity).toHaveValue('2');
+  await page.getByRole('button', { name: 'Diminuer Modificateur' }).click();
+  await expect(modifier).toHaveValue('-1');
+  await quantity.focus();
+  await page.keyboard.type('8');
+  await expect(quantity).toHaveValue('8');
+  await modifier.focus();
+  await page.keyboard.type('3');
+  await expect(modifier).toHaveValue('3');
+  const quantityBox = await quantity.boundingBox();
+  const modifierBox = await modifier.boundingBox();
+  expect(quantityBox?.y).toBe(modifierBox?.y);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

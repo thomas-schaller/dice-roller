@@ -113,6 +113,24 @@ describe('Lanceur réutilisable', () => {
     await component.start();
     expect(roll).not.toHaveBeenCalled();
   });
+  it('incrémente et décrémente sans lancer les dés et respecte les bornes', async () => {
+    const { component, fixture, element } = await render();
+    const buttons = element.querySelectorAll<HTMLButtonElement>('.stepper button');
+    expect(buttons).toHaveLength(4);
+    expect(buttons[0]?.disabled).toBe(true);
+    buttons[1]?.click();
+    buttons[2]?.click();
+    fixture.detectChanges();
+    expect(component.form.quantity().value()).toBe(2);
+    expect(component.form.modifier().value()).toBe(-1);
+    component.form.quantity().value.set(100);
+    fixture.detectChanges();
+    expect(buttons[1]?.disabled).toBe(true);
+    component.form.modifier().value.set(-2147483648);
+    fixture.detectChanges();
+    expect(buttons[2]?.disabled).toBe(true);
+    expect(roll).not.toHaveBeenCalled();
+  });
   it('refuse une saisie numérique vide avec Signal Forms en zoneless', async () => {
     const { component, fixture, element } = await render();
     const input = element.querySelector<HTMLInputElement>('input[type="number"]')!;
@@ -253,6 +271,9 @@ describe('Sélecteur visuel', () => {
     expect(Array.from(radios, (r) => r.value)).toEqual(['4', '6', '8', '10', '12', '20', '100']);
     expect(element.querySelectorAll('label dice-face[aria-hidden=true]')).toHaveLength(7);
     expect(radios[1]?.checked).toBe(true);
+    const percentile = element.querySelector('label:has(input[value="100"])');
+    expect(percentile?.querySelectorAll('svg')).toHaveLength(1);
+    expect(percentile?.querySelector('svg text')?.textContent?.trim()).toBe('100');
     for (const radio of radios) {
       radio.click();
       fixture.detectChanges();

@@ -1,2 +1,6 @@
-<dice-d10-face [value]="digits().tens" />
-<dice-d10-face [value]="digits().units" />
+@if (value() === undefined) {
+  <dice-d10-face [value]="100" />
+} @else {
+  <dice-d10-face [value]="digits().tens" />
+  <dice-d10-face [value]="digits().units" />
+}

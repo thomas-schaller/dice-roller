@@ -20,7 +20,7 @@ Les décisions historiques G01 et G02 sont remplacées par l'[ADR 0013](0013-ide
 | G04 | Mutualiser les représentations SVG entre le sélecteur et l'affichage animé dans dice-ui ; HTML natif et CDK si nécessaire, couleurs via variables CSS du contrat public. Aucun couplage Android ou Three.js. |
 | G05 | Animation 2D : défilement rapide des valeurs, ralentissement progressif, puis affichage exact du résultat accepté. Durée initiale 1,5 seconde, configurable, compatible avec les délais ADR 0007. |
 | G06 | Le moteur Java reste seul responsable du résultat métier. Les valeurs intermédiaires sont décoratives ; aucun nouveau lancer métier ni modification du résultat. Préserver valeurs, ordre, modificateurs et total. |
-| G07 | D100 représenté par deux D10 (dizaines et unités, 0 = 00 et 0 ; maximum 99). Conserver le rendu statique comme repli et respecter la réduction de mouvement. |
+| G07 | Résultat D100 représenté par deux D10 (dizaines et unités, 0 = 00 et 0 ; maximum 99). Conserver le rendu statique comme repli et respecter la réduction de mouvement. |
 | G08 | Animation 2D pérenne, sélectionnable indépendamment de la future 3D. Conserver le port DiceAnimationPort, le NoOp et la composition explicite par l'hôte. Isoler les ressources et l'état par instance avant toute animation stateful. |
 
 | G09 | Nom Android localisé par les ressources natives : « Lanceur de dés » en français, « Dice Roller » en anglais et par défaut. Le manifeste référence `app_name` et `title_activity_main`. |
@@ -43,7 +43,7 @@ Décision validée le 23 décembre 2026, non implémentée à cette date. Elle r
 | D20 | 1 | 20 |
 | D100 | 0 | 99 |
 
-Le nombre de faces et les identifiants de types ne changent pas. Le moteur Java reste la source du résultat ; le zéro est valide uniquement pour les valeurs individuelles D10 et D100. Les modificateurs et totaux conservent leurs règles. Exemples D100 : 0 = 00 et 0 ; 3 = 00 et 3 ; 10 = 10 et 0 ; 47 = 40 et 7 ; 99 = 90 et 9. Aucun résultat individuel de 100. L'identification du D100 sans valeur (10 et 0) n'est pas un résultat de lancer.
+Le nombre de faces et les identifiants de types ne changent pas. Le moteur Java reste la source du résultat ; le zéro est valide uniquement pour les valeurs individuelles D10 et D100. Les modificateurs et totaux conservent leurs règles. Exemples D100 : 0 = 00 et 0 ; 3 = 00 et 3 ; 10 = 10 et 0 ; 47 = 40 et 7 ; 99 = 90 et 9. Aucun résultat individuel de 100. L'identification du D100 sans valeur (un seul dé marqué 100) n'est pas un résultat de lancer.
 
 Avant S11, faire évoluer en TCRDD le domaine Java (génération et validation par type), les tests applicatifs, REST/OpenAPI, le contrat et les validations TypeScript, les affichages existants et les tests des transports HTTP et Capacitor. Cette modification est incompatible avec l'ancienne sémantique des résultats D10/D100 : coordonner les versions des producteurs et consommateurs, sans conversion silencieuse. Implémentation réalisée et validée localement le 24 décembre 2026 ; voir le bilan du prérequis dans la feuille de route.
 

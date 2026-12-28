@@ -17,14 +17,14 @@ Mutualiser les représentations statiques pour les résultats, le sélecteur S12
 | SVG03 | Géométrie propre à chaque type ; références validées dans [dice-svg](../frontend/dice-svg/). |
 | SVG04 | Valeur facultative fournie par le parent ; absence = identification numérique du type ; zéro distinct de l'absence. |
 | SVG05 | D6 à points par défaut pour un résultat valide, mode numérique configurable ; absence = chiffre 6. |
-| SVG06 | D100 : deux D10 ; absence = 10 et 0 ; résultat 0 = 00 et 0, 3 = 00 et 3, 10 = 10 et 0, 99 = 90 et 9. |
+| SVG06 | D100 : absence = un seul dé marqué 100 ; résultat = deux D10 ; résultat 0 = 00 et 0, 3 = 00 et 3, 10 = 10 et 0, 99 = 90 et 9. |
 | SVG07 | Personnalisation via variables CSS. |
 | SVG08 | Dimensions adaptables au conteneur. |
 | SVG09 | Présentation uniquement, sans état métier ni tirage aléatoire. |
 | SVG10 | Accessibilité et compatibilité SSR. |
 | SVG11 | Solution B : vérifier entier et bornes DICE_BOUNDS ; valeur invalide = ? et style d'erreur, libellé traduit ; aucune correction silencieuse ; retour au rendu normal dès valeur valide. |
 | SVG12 | Solution A : aucun output ni effet de bord. |
-| SVG13 | Solution C : dimensions CSS uniquement, ratio 1:1 par dé, 2:1 pour D100 ; conserver les proportions SVG. |
+| SVG13 | Solution C : dimensions CSS uniquement, ratio 1:1 par dé, 2:1 pour un résultat D100 ; conserver les proportions SVG. |
 | SVG14 | Solution A : neuf variables CSS publiques avec valeurs par défaut ; aucun input graphique. |
 | SVG15 | Solution C : informatif par défaut, décoratif sur demande ; FR/EN, un seul libellé D100, pas de focus ni aria-live propre ; D4 annonce uniquement le résultat réel. |
 | SVG16 | Solution B : D4 détaillé uniquement pour résultat valide et largeur >= 95 px ; absence = 4 seul ; invalide = ? seul. |
@@ -51,7 +51,7 @@ Variables publiques : `--dice-face-fill`, `--dice-face-stroke`, `--dice-face-str
 
 ## Géométries
 
-Voir les spécifications [D4](../frontend/dice-svg/d4.md), [D6](../frontend/dice-svg/d6.md), [D8](../frontend/dice-svg/d8.md), [D10 et D100](../frontend/dice-svg/d10.md), [D12](../frontend/dice-svg/d12.md), [D20](../frontend/dice-svg/d20.md). D4 : container query CSS à 95 px, sans ResizeObserver. D8 : sommets latéraux (18,62) et (122,62). D10/D100 : sommet inférieur (70,135). D12 : rayon central 50, chiffre 50. D20 : largeur centrale 94, sommet Y=34, chiffre 39.
+Voir les spécifications [D4](../frontend/dice-svg/d4.md), [D6](../frontend/dice-svg/d6.md), [D8](../frontend/dice-svg/d8.md), [D10 et D100](../frontend/dice-svg/d10.md), [D12](../frontend/dice-svg/d12.md), [D20](../frontend/dice-svg/d20.md). D4 : container query CSS à 95 px, sans ResizeObserver. D8 : sommets latéraux (18,62) et (122,62), chiffre 48. D10/D100 : sommet inférieur (70,135), chiffre 40 (32 pour 100). D12 : rayon central 50, chiffre 50. D20 : largeur centrale 94, sommet Y=34, chiffre 39.
 
 ## Accessibilité
 
