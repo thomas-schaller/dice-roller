@@ -16,7 +16,35 @@ Le logo E validé est un carré arrondi vert émeraude `#256347`, contenant un D
 - Démarrage natif : logo centré (carré arrondi conservé) sur un fond fixe vert sombre `#16231E`. Le drawable vectoriel de 288 dp est contenu dans le cercle de sécurité de 192 dp. Le thème AndroidX SplashScreen l'utilise explicitement ; les anciens PNG de démarrage, portrait et paysage, sont également régénérés.
 - Le script de génération n'ajoute pas de dépendance à l'exécution de l'application. Les sorties sont versionnées et vérifiées en CI ; pas de génération requise pour un build courant.
 
-Depuis `frontend/` :
+### Génération automatique (GitHub Actions)
+
+Sur une branche du dépôt autre que `main`, modifier uniquement le SVG maître,
+commiter et pousser. Le workflow `Branding assets` se déclenche sur les changements
+du SVG, du générateur, de ses dépendances ou du workflow lui-même. Il installe
+Python/Pillow sur le runner, génère les ressources, exécute `--check` puis, si
+nécessaire, crée un commit des seules ressources dérivées sur la même branche.
+
+Aucune installation Python locale ni aucun secret supplémentaire ne sont requis.
+Le commit automatique utilise le `GITHUB_TOKEN` et un push normal (jamais forcé).
+Les ressources générées ne font pas partie des chemins déclencheurs : la
+génération est idempotente et ne crée pas de boucle. Le workflow demande
+explicitement une nouvelle exécution de `CI` sur la branche après le push,
+car les événements issus du `GITHUB_TOKEN` ne relancent pas les workflows
+`push`/`pull_request`. Le premier contrôle du commit source peut être rouge
+pendant la régénération ; attendre le contrôle du commit généré avant de fusionner.
+
+Le contrôle strict dans `frontend.yml` reste inchangé pour toutes les
+exécutions de CI et de publication. Le workflow de génération ne pousse
+jamais sur `main` ni sur les branches de forks. En cas de conflit avec un
+push concurrent ou d'échec, relancer `Branding assets` depuis l'onglet
+Actions en sélectionnant la branche de travail. Cette exécution manuelle
+est disponible après intégration du workflow dans `main`. Si le commit a
+déjà été poussé mais que le lancement de CI a échoué, relancer `CI`
+manuellement sur cette branche.
+
+### Génération locale facultative
+
+Depuis `frontend/` (uniquement si Python est disponible) :
 
 ```bash
 python3 -m venv /tmp/dice-branding

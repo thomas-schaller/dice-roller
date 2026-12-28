@@ -1,0 +1,57 @@
+name: Branding assets
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - frontend/branding/dice-roller.svg
+      - frontend/branding/requirements.txt
+      - frontend/tools/generate-branding.py
+      - .github/workflows/branding.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: branding-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref_type == 'branch' && github.ref_name != 'main' && !github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+      - name: Generate and verify branding
+        working-directory: frontend
+        run: |
+          python3 -m venv "$RUNNER_TEMP/branding"
+          "$RUNNER_TEMP/branding/bin/pip" install -r branding/requirements.txt
+          "$RUNNER_TEMP/branding/bin/python" tools/generate-branding.py
+          "$RUNNER_TEMP/branding/bin/python" tools/generate-branding.py --check
+      - name: Commit generated resources
+        id: commit
+        run: |
+          git add -- frontend/projects/dice-android/android/app/src/main/res \
+            frontend/projects/dice-app/public/favicon.ico \
+            frontend/projects/dice-android/public/favicon.ico
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: regenerate Dice Roller branding"
+          git push origin "HEAD:$GITHUB_REF"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Run CI on the generated commit
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"

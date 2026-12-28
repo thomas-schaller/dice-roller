@@ -161,13 +161,16 @@ def matches(path, data):
     if path.suffix not in (".png", ".ico"):
         return path.read_bytes() == data
     # Compare decoded pixels rather than compression implementation details.
-    with Image.open(path) as actual, Image.open(io.BytesIO(data)) as expected:
-        if path.suffix == ".ico":
-            return actual.ico.sizes() == expected.ico.sizes() and all(
-                actual.ico.getimage(size).tobytes() == expected.ico.getimage(size).tobytes()
-                for size in expected.ico.sizes()
-            )
-        return actual.size == expected.size and actual.mode == expected.mode and actual.tobytes() == expected.tobytes()
+    try:
+        with Image.open(path) as actual, Image.open(io.BytesIO(data)) as expected:
+            if path.suffix == ".ico":
+                return actual.ico.sizes() == expected.ico.sizes() and all(
+                    actual.ico.getimage(size).tobytes() == expected.ico.getimage(size).tobytes()
+                    for size in expected.ico.sizes()
+                )
+            return actual.size == expected.size and actual.mode == expected.mode and actual.tobytes() == expected.tobytes()
+    except (OSError, ValueError):
+        return False
 
 
 def main():
@@ -179,7 +182,7 @@ def main():
         if args.check:
             if not matches(destination, data):
                 drift.append(destination.relative_to(FRONTEND))
-        else:
+        elif not matches(destination, data):
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(data)
     if drift:

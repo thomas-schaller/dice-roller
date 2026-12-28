@@ -198,3 +198,10 @@ consommateur dans les paramètres d’accès Actions de chaque package si néces
 ### Identité visuelle
 
 Le SVG maître partagé est `branding/dice-roller.svg`. Voir l'[ADR 0013](../documentation/adr/0013-identite-visuelle-dice-roller.md) pour les déclinaisons Android, les favicons et leur génération reproductible.
+
+Pour changer le logo, modifier le SVG maître puis pousser sur une branche de
+travail : le workflow GitHub Actions `Branding assets` régénère et versionne
+automatiquement les ressources dérivées, puis relance la CI. Aucun Python
+local n'est nécessaire. Récupérer le commit généré avant de poursuivre les
+modifications locales (`git pull --ff-only`). Après intégration du workflow
+dans main, une exécution manuelle est aussi disponible dans Actions.
