@@ -54,9 +54,9 @@ export class DiceRoller implements OnDestroy {
   readonly mode = input<DiceRollerMode>('modifier');
   readonly showModeSelector = input(false, { transform: booleanAttribute });
   private readonly selectedMode = linkedSignal(() => this.mode());
-  readonly activeMode = computed(() =>
-    this.showModeSelector() ? this.selectedMode() : this.mode(),
-  );
+  readonly activeMode = computed(() => {
+    return this.showModeSelector() ? this.selectedMode() : this.mode();
+  });
   readonly modes = MODES;
   readonly rolled = output<RollResult>();
   readonly rollFailed = output<DiceError>();
@@ -67,11 +67,10 @@ export class DiceRoller implements OnDestroy {
   readonly busy = computed(() => ['ROLLING', 'ANIMATING'].includes(this.state().phase));
   readonly copy = computed(() => translations[this.language()]);
   readonly faces = DICE_TYPES;
-  readonly numericFields = computed(() =>
-    this.activeMode() === 'simple'
-      ? (['quantity'] as const)
-      : (['quantity', 'modifier'] as const),
-  );
+  readonly numericFields = computed(() => {
+    if (this.activeMode() === 'simple') return ['quantity'] as const;
+    return ['quantity', 'modifier'] as const;
+  });
   private readonly model = signal<EditableGroup[]>([{ faces: '6', quantity: 1, modifier: 0 }]);
   readonly groupsForm = form(this.model, (path) => {
     applyEach(path, (group) => {
@@ -110,10 +109,13 @@ export class DiceRoller implements OnDestroy {
   );
   readonly validationError = computed(() => {
     for (const group of this.activeGroups()) {
-      if (group.quantity().invalid() && group.quantity().touched())
+      if (group.quantity().invalid() && group.quantity().touched()) {
         return this.copy().quantityError;
-      if (this.activeMode() !== 'simple' && group.modifier().invalid() && group.modifier().touched())
+      }
+      const modifier = group.modifier();
+      if (this.activeMode() !== 'simple' && modifier.invalid() && modifier.touched()) {
         return this.copy().modifierError;
+      }
     }
     return null;
   });
